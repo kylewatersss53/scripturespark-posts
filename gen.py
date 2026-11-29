@@ -273,6 +273,14 @@ def build():
     add_quiz(posts, schedule, Qs, hist)
     add_redletter(posts, schedule)
     add_topic_quiz(posts, schedule, Qs, T)
+    # 2026-11-28: Finish the Verse quizzes lead with their shortest verse (slide 2 is the first thing
+    # read after the cover; the breakouts opened with 12-17 word verses, most flops with 15-31).
+    # Same 4 questions, only the order changes; days already published keep their order.
+    for p in posts:
+        if p["t"] == "Q" and p.get("f") == "F" and p["date"] >= SHORT_FIRST_FROM:
+            qs = p["qs"]
+            i = min(range(len(qs)), key=lambda j: (len(Qs[qs[j]]["q"].split()), j))
+            p["qs"] = [qs[i]] + qs[:i] + qs[i + 1:]
     lib = {
         "meta": {"translation": "Berean Standard Bible (BSB)", "start": START.isoformat(), "days": len(schedule),
                  "built": dt.datetime.now().isoformat(timespec="minutes")},
@@ -334,6 +342,7 @@ QUIZ_TITLES = {   # 2026-11-17: "Can you finish all 4 without looking?" = 14,505
     "B": [("Guess the Book", "Can you name all 4 without looking?")],
 }
 
+SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with their shortest question
 LATE_FROM = "2026-11-26"   # first day a new question cycle may include "late" questions
 
 def add_quiz(posts, schedule, Qs, hist=()):
