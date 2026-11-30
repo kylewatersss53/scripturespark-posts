@@ -149,30 +149,31 @@ SINGLE_HOOKS = [
     "A verse to hold on to.",
 ]
 
+# 2026-11-30 (owner: replicate winners): every stack title uses the "Save these for ..." form of the best
+# stack so far ("Save these for your hardest days", 4,403 views, 81 shares; other stack titles 70).
 STACK_CHAPTER_HOOKS = {
-    "any": ["If you want to start reading the Bible, start here", "Bible chapters for every season of life",
-            "Not sure where to read in the Bible? Start here", "Bible chapters for whatever you're going through",
-            "Save this for your next Bible study", "Where to read in the Bible when life happens"],
-    "mind": ["Bible chapters for when your mind won't rest", "Read these when your thoughts get loud"],
-    "heart": ["Bible chapters for when life gets hard", "Save these for your hardest days"],
-    "love": ["Bible chapters for every relationship in your life", "Chapters to read with the people you love"],
-    "family": ["Bible chapters every family should read", "Chapters for every season of family life"],
-    "faith": ["Bible chapters that will grow your faith", "Read these to fall in love with God's Word"],
-    "life": ["Bible chapters for real life", "Chapters for work, money, and everything in between"],
-    "study": ["Bible chapters every Christian should read", "Start your Bible study with these"],
+    "any": ["Save these for your hardest days", "Save these for whatever you're going through",
+            "Save these Bible chapters for when life gets hard", "Save these for the day you need them",
+            "Save these for your next Bible study", "Save these for when life happens"],
+    "mind": ["Save these for when your mind won't rest", "Save these for your anxious days"],
+    "heart": ["Save these for your hardest days", "Save these for when life gets hard"],
+    "love": ["Save these for the people you love", "Save these for your relationships"],
+    "family": ["Save these for your family", "Save these for every season of family life"],
+    "faith": ["Save these for when your faith feels weak", "Save these to grow your faith"],
+    "life": ["Save these for real life", "Save these for work, money, and everything in between"],
+    "study": ["Save these for your Bible study", "Save these Bible chapters for your quiet time"],
 }
 STACK_VERSE_HOOKS = {
-    "any": ["Bible verses for whatever you're going through", "Save this. You'll need one of these soon.",
-            "Find the verse for what you're facing right now", "Bible verses for every season of life",
-            "A verse for every situation", "Screenshot the one you need today"],
-    "mind": ["Bible verses for your mental health", "Verses for when your mind won't slow down"],
-    "heart": ["Bible verses for when life breaks your heart", "Verses for your hardest seasons"],
-    "love": ["Bible verses for every relationship", "Verses for the people you love"],
-    "family": ["Bible verses to pray over your family", "Verses for every season of family life"],
-    "faith": ["Bible verses to grow your faith", "Verses every believer should know"],
-    "life": ["Bible verses for everyday life", "Verses for work, school, and real life"],
+    "any": ["Save these verses for your hardest days", "Save these. You'll need one of these soon.",
+            "Save these verses for whatever you're going through", "Save these for the day you need them",
+            "Save these verses for every season of life", "Save the one you need today"],
+    "mind": ["Save these verses for your anxious days", "Save these for when your mind won't slow down"],
+    "heart": ["Save these verses for your hardest days", "Save these for when life breaks your heart"],
+    "love": ["Save these verses for the people you love", "Save these for every relationship"],
+    "family": ["Save these verses to pray over your family", "Save these for your family"],
+    "faith": ["Save these verses for when your faith feels weak", "Save these verses every believer should know"],
+    "life": ["Save these verses for real life", "Save these for work, school, and real life"],
 }
-
 
 def build():
     topics = library.load_topics()
@@ -270,9 +271,12 @@ def build():
     Qs, qprobs = quiz.load()
     if qprobs:
         raise SystemExit("Fix quiz problems first (python3 quiz.py):\n" + "\n".join(qprobs))
-    add_quiz(posts, schedule, Qs, hist)
+    q2 = add_quiz(posts, schedule, Qs, hist)
     add_redletter(posts, schedule)
     add_topic_quiz(posts, schedule, Qs, T)
+    for day, p in zip(schedule, q2):   # schedule index 8 (only from QUIZ2_FROM)
+        if p:
+            posts.append(p); day.append(p["id"])
     # 2026-11-28: Finish the Verse quizzes lead with their shortest verse (slide 2 is the first thing
     # read after the cover; the breakouts opened with 12-17 word verses, most flops with 15-31).
     # Same 4 questions, only the order changes; days already published keep their order.
@@ -343,6 +347,7 @@ QUIZ_TITLES = {   # 2026-11-17: "Can you finish all 4 without looking?" = 14,505
 }
 
 SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with their shortest question
+QUIZ2_FROM = "2026-12-01"   # 2026-11-30 (owner: replicate winners): 12:00 = a second Finish the Verse quiz (Q2:<date>, schedule index 8)
 LATE_FROM = "2026-11-26"   # first day a new question cycle may include "late" questions
 
 def add_quiz(posts, schedule, Qs, hist=()):
@@ -355,6 +360,7 @@ def add_quiz(posts, schedule, Qs, hist=()):
     late = {f: sorted(k for k, q in Qs.items() if q["f"] == f and q.get("late")) for f in "TFWB"}
     queues = {f: [] for f in pools}
     today = [None]
+    q2 = []
 
     def take(f):
         out, skipped = [], []
@@ -387,6 +393,12 @@ def add_quiz(posts, schedule, Qs, hist=()):
         pid = f"Q:{d}"
         posts.append({"id": pid, "t": "Q", "date": d, "f": f, "qs": take(f), "ti": ti, "kick": kicker, "head": head})
         day.append(pid)
+        if d >= QUIZ2_FROM:   # noon quiz: always Finish the Verse (every breakout over 3,000 views was F), same F cycle so no repeats
+            k2, h2 = pick(QUIZ_TITLES["F"], "Q2" + d)
+            q2.append({"id": f"Q2:{d}", "t": "Q", "date": d, "f": "F", "qs": take("F"), "ti": f"{k2}: {h2}", "kick": k2, "head": h2})
+        else:
+            q2.append(None)
+    return q2
 
 
 # ---------------- Red Letter (07:00 video since 2026-11-16): short sayings of Jesus ----------------

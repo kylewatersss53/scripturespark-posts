@@ -108,6 +108,8 @@ def match(node, L, byid):
     first = _norm((node.get("text") or "").split("\n")[0])
     day = L["schedule"][i]
     cands = []
+    if hhmm == "12:00" and len(day) > 8:   # 12:00 = second quiz (schedule index 8) from 2026-12-01
+        cands.append((day[8], hhmm))
     if hhmm in SLOT_BY_TIME and SLOT_BY_TIME[hhmm] < len(day):
         cands.append((day[SLOT_BY_TIME[hhmm]], hhmm))
     cands += [(pid, hhmm) for pid in day]
@@ -120,7 +122,7 @@ def match(node, L, byid):
     if first:
         for label, style in QUIZ_LABELS:
             if first.startswith(label):
-                want = "QT:" if hhmm == "07:00" else "Q:"
+                want = "QT:" if hhmm == "07:00" else "Q2:" if (hhmm == "12:00" and len(day) > 8) else "Q:"
                 for pid in day:
                     if pid.startswith(want):
                         p = dict(byid[pid])

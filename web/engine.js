@@ -665,7 +665,14 @@
   }
 
   // ---------- render ----------
-  function paletteFor(post) { return PALETTES[hash(post.id) % PALETTES.length]; }
+  // 2026-11-30: every Finish the Verse breakout (3,286 / 18,565 / 3,386 / 19,133 views) used a warm gold or
+  // peach (Dawn, Sand, Honey) or the Ocean palette; the lilac, pink, mint and grey quizzes all stayed under 400.
+  // Quizzes from 2026-12-01 use only those palettes (days already posted keep theirs).
+  const QUIZ_PALS = ["Dawn", "Sand", "Honey", "Ocean", "Butter"].map(n => PALETTES.findIndex(p => p.name === n));
+  function paletteFor(post) {
+    if (post.t === "Q" && post.date >= "2026-12-01") return PALETTES[QUIZ_PALS[hash(post.id) % QUIZ_PALS.length]];
+    return PALETTES[hash(post.id) % PALETTES.length];
+  }
   function paletteForSlide(post, index) {
     const h = hash(post.id), mode = h % 10;
     if (index === 0 || mode < 4) return PALETTES[h % PALETTES.length];            // same color all the way through
