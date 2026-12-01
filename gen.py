@@ -313,6 +313,19 @@ def load_tuning():
         return []
     return sorted(hist, key=lambda t: t["effective_from"])
 
+def load_published():
+    """post id -> first date it was published, from analytics/performance.csv (empty without it)."""
+    out = {}
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "analytics", "performance.csv")
+    if os.path.exists(path):
+        import csv
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            p, d = r.get("post", ""), r.get("date", "")
+            if p and d and (p not in out or d < out[p]):
+                out[p] = d
+    return out
+
+
 def tuning_for(d, hist):
     """The tuning step in effect on date d (the latest one whose effective_from <= d), or None."""
     cur = None
@@ -348,6 +361,7 @@ QUIZ_TITLES = {   # 2026-11-17: "Can you finish all 4 without looking?" = 14,505
 
 SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with their shortest question
 QUIZ2_FROM = "2026-12-01"   # 2026-11-30 (owner: replicate winners): 12:00 = a second Finish the Verse quiz (Q2:<date>, schedule index 8)
+NO_REPEAT_FROM = "2026-12-03"   # 2026-11-30 review: from this day a list post already published (analytics/performance.csv) is never picked again
 LATE_FROM = "2026-11-26"   # first day a new question cycle may include "late" questions
 
 def add_quiz(posts, schedule, Qs, hist=()):
@@ -558,6 +572,8 @@ def make_schedule(posts, T, hist=()):
                 single_order.append(singles[k][idx[k]]); idx[k] += 1
     s_cur = [0]
     recent = []
+    published = load_published()
+    block = set()   # list posts already published before the day being scheduled (from NO_REPEAT_FROM)
 
     def take_list(avoid, pattern=pattern, tw=None, win=12):
         # win: how many eligible posts to compare when tuning prefers better topics (tuning step "topic_window")
@@ -567,7 +583,7 @@ def make_schedule(posts, T, hist=()):
             found = []
             for look in range(min(max(40, 2 * win) if tw else 25, len(pool))):
                 j = (cur[typ] + look) % len(pool)
-                if not set(tops(pool[j])) & avoid:
+                if not set(tops(pool[j])) & avoid and pool[j] not in block:
                     found.append(j)
                     if not tw or len(found) >= win:
                         break
@@ -636,6 +652,8 @@ def make_schedule(posts, T, hist=()):
         if pinned_a is None and not no_pins and d.weekday() == 6 and i % 42 < 7:
             pinned_a = "V:sunday" if (i // 42) % 2 == 0 else "C:sunday"
         avoid = set(recent)
+        ds = d.isoformat()
+        block = {p for p, pd in published.items() if pd < ds} if ds >= NO_REPEAT_FROM else set()
         tn = tuning_for(d, hist)
         pat, tw = pattern, None
         win = int(tn.get("topic_window", 12)) if tn else 12

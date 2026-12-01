@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-11-30 (night review) · Never re-post a list that already went out (from 2026-12-03)
+- **Data (102 posts tracked, 98 with stats, metrics as of 11-30 ~16:45 CT; today's posts not measured yet):** last 8 days top: 11-24 16:00 Finish the Verse **19,502**, KC stack "Save these for your hardest days" 4,797 (11-22), "10 Best Bible Verses for When Money Is Tight" 1,635, 07:00 topic quiz 1,281 (11-28), "If God Feels Far Away" 1,116, KC "Chapters for work, money, and everything in between" 1,106 (11-29). Bottom (aged 1+ day): Trauma chapters 63, Lost Your Spouse chapters 64, Doubting chapters 69, KC "thoughts get loud" 73. The exact re-post of the 4,797 stack (KC:11, 11-28) made 173 (28x lower), like the promote re-runs (7-40x lower). Seasonal lists flop (Thanksgiving 119/129, Advent 100).
+- **Change (gen.py, `NO_REPEAT_FROM` = 2026-12-03):** a list post id already published (analytics/performance.csv) before the day being scheduled is never picked again. Cause: gen.py regenerates the schedule each night and its pool cursor follows the regenerated history, not what was really posted, so posts can come back; tonight's schedule had KC:11 again on 12-05 (now KC:127 "Best Chapters to Read When Life Feels Unfair", rendered and checked). Checked: 12-01..12-04 unchanged; 0 already-published lists in 12-03..01-31 (was 1).
+- **Not changed:** tuning (tonight's auto step from 12-03 keeps F 3.0, B 1.2, KC 3.0, KV 1.5, V 0.5, C 0.6; owner's topic boosts in force), titles, quiz content; the owner's 12-01 changes (noon F quiz, warm palettes, stack titles) start tomorrow and need clean data, so nothing else moves tonight. No queued posts replaced (none in a cut format or style).
+- **Note:** with 12:00 now a quiz (schedule index 8), the date-pinned list slot (index 1) is no longer posted, so Advent/Christmas pinned lists (12-06, 12-19, 12-22, 12-24, 12-25) won't run. Seasonal lists have been the weakest category (median 110), so left as is.
+- **Watch:** stack and list views from 12-05 (no verbatim repeats).
+- **Judge after:** 2026-12-10.
+- **Verdict:** pending.
+- **Past entries:** 2026-11-24 stacks (judge 12-02): leaning **kept**: KC median 640 vs single lists ~125 (4,797 / 1,106 / 173 repeat / 73). 2026-11-28 short-first F quizzes and 2026-11-30 owner changes: start 12-01, pending.
+
 ## 2026-11-30 (owner session) · Replicate the winners, drop the losers (owner: "minimum 5k views per video")
 - **Evidence (posts 11-14..11-27):** every post over 3,000 views was a Finish the Verse quiz (18,565 / 19,133 / 3,386 / 3,286) or the "Save these for your hardest days" stack (4,403). The 12:00 list slot never broke 1,000 in 14 posts (median ~110). All 4 F breakouts used a warm gold or peach palette (Dawn, Sand, Honey) or Ocean; the 8 F quizzes in lilac, pink, mint or grey stayed under 400.
 - **Change 1 (slot swap, make_site.py, gen.py, perf.py, effective 2026-12-01):** 12:00 is now a second Finish the Verse quiz (`Q2:<date>`, schedule index 8, same F question cycle so no repeats; same winning headline). Day = 07:00 topic quiz, 12:00 F quiz, 16:00 quiz (F about 4 of 5 days), 19:00 and 21:00 lists. F bank 152 questions; at ~2 F quizzes a day a full cycle is ~3 weeks before questions come back.
