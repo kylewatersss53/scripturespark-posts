@@ -29,6 +29,7 @@ Most eyeballs on the Scripture Spark brand (views first), then shares, comments 
 - Because the nightly task pushes analytics commits to `main`, merge `main` into a working branch before fast-forwarding `main` again.
 
 ## Buffer
+- Three channels share the organization since 2026-12-01; see `CHANNELS.md`. This repo and the nightly task own only the main TikTok (`6af36f7962b70b94b0e7bd92`); Instagram and the second TikTok (@searchscripturespark) belong to a separate product-video chat. Main TikTok budget: at most 6 queued posts.
 - Org "My organization" `6af36ee396c2cde5badc9174`, TikTok channel `scripturesparkapp` `6af36f7962b70b94b0e7bd92`. Free plan: max 10 scheduled posts, 10 images per TikTok photo post.
 - Posts are created with `schedulingType: automatic`, `mode: customScheduled`. Daily slots (manifest has `video`): one video asset by URL. Carousel slots: image assets by URL. Buffer copies images at publish time, but scheduled posts reference the raw URLs until then, so the images branch must always cover every queued slot (today + 2 days; we publish 3).
 - A daily scheduled task (8:37pm Central) runs `publish_images.sh <today> 3` and fills free slots up to 10 (with 5 posts/day the queue covers about 2 days).
