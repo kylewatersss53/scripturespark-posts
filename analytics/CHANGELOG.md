@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-02 (owner session) · YouTube Shorts launched: 3 a day
+- Owner: a "God is saying to you today" Short got ~2,000 views on YouTube, more than most TikToks. Now 2 of those a day (morning + early afternoon) plus 1 yellow-text line over an open Bible (daytime), all with birdsong. Code in youtube/, published to the `youtube` branch, queued by the nightly task (YouTube max 3 queued; main TikTok cut from 6 to 5 queued to make room).
+- Test week 12-02..08: 4 generated backgrounds x overlay 0.30 / 0.55 on the word videos; Bible clip with overlay 0.30 / 0.55 on the line videos; posting times walk through morning 06:30-09:00, afternoon 12:00-15:00, daytime 10:00-19:00. Judge 12-09 from analytics/YOUTUBE.md and write analytics/youtube_tuning.json (best bg, overlay, time windows).
+- First posts: 12-02 12:03 "Your body is not your enemy" (posted right away), 14:00 "Keep your eyes on Jesus", 16:30 "Joy is coming".
+
 ## 2026-12-01 (night review) · Fewer single lists, more stacks (from 2026-12-04)
 - **Data (107 posts tracked, 102 with stats, metrics as of 12-01 ~17:24 CT):** last 8 days top: 11-24 16:00 Finish the Verse **19,609**, "10 Best Bible Verses for When Money Is Tight" 1,641 (11-23), 07:00 topic quiz 1,284 (11-28), KC "Chapters for work, money, and everything in between" 1,272 (11-29), "If God Feels Far Away" 1,123, 07:00 topic quiz 1,004 (11-26), F 996 (11-29). Bottom (aged 1+ day): Doubting chapters 71, Lost Your Spouse chapters 75, KC "thoughts get loud" 76, F 84 (11-26). Single V/C lists since 11-20: median ~118 over 25 posts (2 over 1,000); stacks since 11-22: median ~290 (4,797 / 1,272 / 399 / 178 / 173 repeat / 76). First owner-change data: 12-01 noon F quiz (Q2) 473 views and 15.7 s watch after ~8 h, already 4x the old noon list median (~110).
 - **Anomaly:** 11-30 07:00 topic quiz and 11-30 12:00 "Miss Your Mom or Dad" show 0 views with metrics last refreshed 11-29 (before they went out): Buffer marks them sent but has no TikTok stats; they may not have published. Excluded from medians.

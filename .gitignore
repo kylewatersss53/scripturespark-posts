@@ -4,3 +4,4 @@ _render/
 __pycache__/
 web/library.json
 audio/worship_src/
+yt_site/

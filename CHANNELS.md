@@ -1,18 +1,18 @@
 # Buffer channels: who owns what
 
-One Buffer organization ("My organization", `6af36ee396c2cde5badc9174`) holds three channels. Two separate Claude chats post to it.
-Each chat only touches its own channels.
+One Buffer organization ("My organization", `6af36ee396c2cde5badc9174`, free plan: 3 channels, **10 scheduled posts for the whole organization**) holds three channels. Two separate Claude chats post to it. Each chat only touches its own channels.
 
-| Channel | Buffer id | Owner | Content |
-|---|---|---|---|
-| TikTok @scripturesparkapp (main) | `6af36f7962b70b94b0e7bd92` | This repo + the nightly task (8:37pm Central) | Quiz and list photo carousels, 5 a day (07:00, 12:00, 16:00, 19:00, 21:00 Central) |
-| Instagram sctipuresparkapp | `6b0e6a758541f09ecb04b5af` | Product-video chat | Its own product videos (nothing from this repo) |
-| TikTok @searchscripturespark | `6b0e6a868541f09ecb04b60a` | Product-video chat | Its own product videos (nothing from this repo) |
+| Channel | Buffer id | Owner | Content | Queue budget |
+|---|---|---|---|---|
+| TikTok @scripturesparkapp (main) | `6af36f7962b70b94b0e7bd92` | This repo + nightly task (8:37pm Central) | Quiz and list photo carousels, 5 a day (07:00, 12:00, 16:00, 19:00, 21:00) | at most 5 queued |
+| YouTube "Scripture Spark" (Shorts) | `6b105a688541f09ecb20188d` | This repo + nightly task (since 2026-12-02) | 3 Shorts a day: 2 "God is saying to you today" videos (morning, early afternoon) and 1 yellow-text line over an open Bible (a daytime slot). See `youtube/` | at most 3 queued |
+| Instagram sctipuresparkapp | `6b0e6a758541f09ecb04b5af` | Product-video chat | Its own product videos (nothing from this repo) | at most 2 queued |
+
+(The second TikTok, @searchscripturespark, was disconnected on 2026-12-02 to make room for YouTube.)
 
 ## Rules for both chats
 - Never create, edit or delete a post on a channel you don't own. Filter `list_posts` by `channelIds`.
-- Analytics: each chat reads only its own channels (`list_posts` with `channelIds`).
-- Queue budget: the free plan allows **10 scheduled posts for the whole organization** (shown as an org limit; if Buffer turns out to count it per channel, raise the budgets). The main TikTok keeps **at most 6** queued (tonight's 21:00 plus tomorrow's 5). The product-video chat may keep **at most 4** queued across Instagram and the second TikTok. Neither pushes the total above 10.
-- Posting times can overlap across channels. A time taken on another channel doesn't block yours.
-- Don't post the same video or carousel on two TikTok accounts. TikTok holds back duplicate content.
-- Both chats end every caption with the App Store line so every view points to the app.
+- Analytics: each chat reads only its own channels. The nightly task also reads Instagram (read only) for the owner's report.
+- Never push the organization total above 10 scheduled posts. Posting right away (`shareNow`) doesn't use the queue.
+- Posting times can overlap across channels.
+- Every caption or description points to the app (App Store line or #scripturespark).

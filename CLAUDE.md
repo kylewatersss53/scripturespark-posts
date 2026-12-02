@@ -21,6 +21,13 @@ Most eyeballs on the Scripture Spark brand (views first), then shares, comments 
 - `publish_images.sh START DAYS`: force-pushes `site/` to the orphan `images` branch. Public URLs: `https://raw.githubusercontent.com/kylewatersss53/scripturespark-posts/images/<key>/<NN>.jpg`.
 - `build_app.py` → `build/app/` (Post Studio web app, published as a claude.ai artifact: manual daily view, library search, save slides, copy captions).
 
+## YouTube Shorts (since 2026-12-02, channel "Scripture Spark" `6b105a688541f09ecb20188d`)
+- 3 Shorts a day (`youtube/shorts.py`): two "God is saying to you today" videos (w1 morning, w2 early afternoon: big yellow Bebas Neue date, white DM Sans wall of text from `daily/messages.txt` with the BSB verse, 13 s) and one yellow-text line (lf, a daytime slot: Lexend yellow over the open-Bible clip `youtube/bg/bible.mp4`, 6 s; lines in `youtube/lifts.txt`, picked by date/season/weekday). Birdsong from the owner's `audio/yt_birds_source.wav` (-> `web/yt_birds.m4a`).
+- Backgrounds for the word videos are generated (`youtube/backgrounds.py`: golden, night, dawn, rays; photo sites are blocked from the build machine). Week 1 (12-02..08) rotates background x overlay (0.30 / 0.55) and walks through posting times; `analytics/youtube_tuning.json` then fixes bg, overlay and time windows. The Bible clip is the owner's video with its caption inpainted out (`youtube/bible_bg.py`, needs OpenCV; result committed).
+- `publish_youtube.sh START DAYS` renders into `yt_site/` and force-pushes the `youtube` branch (published keys frozen; `FRESH_KEYS=` to re-render). URLs: `https://raw.githubusercontent.com/kylewatersss53/scripturespark-posts/youtube/<key>/video.mp4`.
+- Buffer metadata: `{"youtube": {"type": "short", "title", "categoryId": "22", "privacy": "public", "madeForKids": false, "notifySubscribers": true}}`; description = hashtags. Titles short and simple ("He has a plan for you").
+- Analytics: `youtube/yt_perf.py ingest|report` -> `analytics/youtube.csv`, `analytics/YOUTUBE.md` (by type, background, overlay, slot, hour, weekday). The nightly task queues YouTube (max 3) and reviews it.
+
 ## Analytics loop
 - Buffer gives per-post TikTok stats (views, likes, comments, shares, reach, watch time; no saves), refreshed about daily.
 - The nightly task saves the last 8 days of sent posts with metrics to JSON and runs `python3 perf.py ingest <file>` → `analytics/performance.csv` (each post matched to its schedule slot by time + title), then `python3 perf.py report` → `analytics/REPORT.md` (by format, slot, quiz style, title style, category, topic, weekday; top/weakest posts). It commits `analytics/` to `main`.
@@ -29,10 +36,10 @@ Most eyeballs on the Scripture Spark brand (views first), then shares, comments 
 - Because the nightly task pushes analytics commits to `main`, merge `main` into a working branch before fast-forwarding `main` again.
 
 ## Buffer
-- Three channels share the organization since 2026-12-01; see `CHANNELS.md`. This repo and the nightly task own only the main TikTok (`6af36f7962b70b94b0e7bd92`); Instagram and the second TikTok (@searchscripturespark) belong to a separate product-video chat. Main TikTok budget: at most 6 queued posts.
+- Three channels share the organization since 2026-12-01; see `CHANNELS.md`. This repo and the nightly task own only the main TikTok (`6af36f7962b70b94b0e7bd92`); It also owns the YouTube channel. Instagram belongs to a separate product-video chat. Budgets: main TikTok 5 queued, YouTube 3, Instagram 2.
 - Org "My organization" `6af36ee396c2cde5badc9174`, TikTok channel `scripturesparkapp` `6af36f7962b70b94b0e7bd92`. Free plan: max 10 scheduled posts, 10 images per TikTok photo post.
 - Posts are created with `schedulingType: automatic`, `mode: customScheduled`. Daily slots (manifest has `video`): one video asset by URL. Carousel slots: image assets by URL. Buffer copies images at publish time, but scheduled posts reference the raw URLs until then, so the images branch must always cover every queued slot (today + 2 days; we publish 3).
-- A daily scheduled task (8:37pm Central) runs `publish_images.sh <today> 3` and fills main-TikTok slots up to 6 queued (organization total never above 10). It also reads the Instagram and second-TikTok analytics (read only) into `analytics/OTHER_CHANNELS.md` and reports all three channels.
+- A daily scheduled task (8:37pm Central) runs `publish_images.sh <today> 3` and fills main-TikTok slots up to 5 queued and YouTube up to 3 (organization total never above 10). It also reads the Instagram and second-TikTok analytics (read only) into `analytics/OTHER_CHANNELS.md` and reports all three channels.
 - A daily review (every night, after analytics) follows `REVIEW.md`: reads `analytics/REPORT.md`, judges past changes in `analytics/CHANGELOG.md`, researches what is getting views, makes up to 3 improvements, and logs them.
 - Published slots are frozen: `publish_images.sh` clones the `images` branch and `make_site.py` keeps any slot already published (same images, video, caption), so content edits never change queued posts. `FRESH=1` re-renders everything; `FRESH_KEYS=key,key` re-renders specific slots (only ones not queued in Buffer, or where post and caption are unchanged).
 

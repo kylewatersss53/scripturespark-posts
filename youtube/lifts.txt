@@ -1,0 +1,62 @@
+# Third daily YouTube Short: one short, encouraging line in yellow (no Scripture quoted, so nothing to verify).
+# when | title | line
+# when: MM-DD (that exact date wins), a season tag, or "any".
+#   seasons: advent (Dec 1-23), christmas (Dec 24-31), newyear (Jan 1-14), winter (Jan 15-Feb), lent (Ash Wednesday-Easter, add when needed)
+#   weekday tags: mon, fri, sun (used on that weekday about half the time)
+# Each line is used once per cycle; add more any time.
+
+12-24 | Christmas Eve | Tonight, remember: God didn't send a message. He came Himself.
+12-25 | Merry Christmas | He came for the lonely, the tired, and the far away. That means He came for you. Merry Christmas.
+12-26 | After Christmas | The decorations come down. The hope He brought stays.
+12-31 | Before the new year | Don't carry this year's regrets into next year. Hand them to Him tonight.
+01-01 | Happy New Year | New year, same faithful God. He walked you through last year. He'll walk you through this one.
+advent | Waiting on God | Waiting is not wasted when you're waiting on God.
+advent | He is coming | The world waited hundreds of years for a promise. God kept it. He'll keep His promise to you too.
+advent | Hope is here | In the busiest month of the year, make room for the One it's all about.
+advent | Light in the dark | The nights are long this month. The Light still came into the darkness.
+advent | Not forgotten | God hasn't forgotten what He promised you. His timing just isn't the same as ours.
+advent | Slow down | Before the shopping lists and the parties, take a minute to be still with Him today.
+advent | He sees you | If this season is hard for you, you're not alone. God is close to the brokenhearted.
+advent | Peace this season | You don't have to make this December perfect. He came for the imperfect ones.
+advent | The best gift | The best gift you'll get this year was given 2,000 years ago, and it's still yours.
+advent | Prepare your heart | Make room in your heart before you make room under the tree.
+advent | Joy is coming | Whatever you're walking through this December, joy is still on its way.
+advent | Emmanuel | Emmanuel means God with us. Not God far away. With you, today.
+christmas | He came for you | The King of heaven came as a baby so you would never have to wonder if He cares.
+christmas | Rest this week | Let this week be slow. Rest in what He has already done.
+christmas | Keep the wonder | Don't pack away the wonder with the lights. He's still with you in January.
+newyear | Start with Him | Before the goals and the resolutions, start this year with Him.
+newyear | Fresh start | His mercies are new every morning, not just every January.
+newyear | One step | You don't need the whole year planned. Just take the next step with God.
+newyear | Not too late | It's not too late to start reading your Bible this year. Start with one chapter today.
+winter | He's still working | Even in the winter season, God is still growing something in you.
+winter | Hold on | The cold season doesn't last forever. Neither does this one.
+mon | New week | New week, same faithful God. You've got this, because He's got you.
+mon | Monday | Give Him the first minute of your week, before the to-do list takes the rest.
+fri | You made it | You made it through the week. God carried you more than you know.
+fri | Rest well | Rest this weekend isn't laziness. It's trust.
+sun | Sunday | Sunday reminder: you don't have to earn your place at His table.
+sun | Rest day | Take a breath today. God is not in a hurry with you.
+any | He has a plan for you | If God led you to it, He'll lead you through it and bring you out of it.
+any | Keep going | You're not behind. You're right where God can use you.
+any | You are loved | God doesn't love the version of you that has it all together. He loves you right now.
+any | Don't give up | The prayer you almost stopped praying? Keep praying it.
+any | He's not finished | God is not finished with you. Not even close.
+any | Trust Him | You can't see the whole road. You don't have to. He can.
+any | It's not over | What looks like the end might be where God starts something new.
+any | Lay it down | You weren't made to carry all of this by yourself. Lay it down.
+any | Still faithful | He was faithful yesterday. He'll be faithful tomorrow. He's faithful right now.
+any | One day at a time | You only need strength for today. God will meet you in tomorrow when it gets here.
+any | Quiet doesn't mean absent | If God feels quiet, that doesn't mean He's gone. He's still working.
+any | You are not alone | You're not alone in this. You never were.
+any | Worth it | Reading even one verse today is worth it. Start small. Start today.
+any | He hears you | Every prayer you've whispered has been heard.
+any | Small steps | Small steps of faith still move you forward.
+any | Breathe | Breathe. God is bigger than what you're worried about today.
+any | Your story | Your story isn't over. God writes the last chapter.
+any | Grace for today | Yesterday's mistakes don't cancel today's grace.
+any | Hold on to hope | Hold on. The answer may be closer than you think.
+any | Chosen | You are not an accident. You were chosen on purpose.
+any | Peace | Peace doesn't come from having every answer. It comes from knowing who holds them.
+any | Show up | You don't have to feel strong to show up. Show up, and let God be strong.
+any | Someone needs this | Someone needs to hear this today: God is not mad at you. He's waiting for you.
