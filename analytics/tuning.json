@@ -4981,13 +4981,13 @@
    "effective_from": "2026-12-04",
    "made": "2026-12-01",
    "posts": 102,
-   "by": "perf.py tune (nightly)",
+   "by": "hand (night review 2026-12-01: single lists down, stacks lead) on perf.py tune (nightly)",
    "no_weekday_pins": true,
    "topic_window": 40,
    "promote": [],
    "list_types": {
-    "V": 0.5,
-    "C": 0.6,
+    "V": 0.3,
+    "C": 0.35,
     "P": 0.15,
     "KC": 3.0,
     "KV": 1.5
