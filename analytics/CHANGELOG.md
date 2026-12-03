@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-03 (owner session) · TikTok 19:00: "my wife and I" app story (views -> downloads)
+- Research: apps that turn TikTok views into installs put the app inside a relatable story (problem -> fix), not only on the last slide. Our posts are general faith content with the app at the end; they get views but rarely say why someone would want Scripture Spark.
+- Change: from 12-05 the 19:00 single-list slot (median ~120 views, 1 of 13 over 1k) becomes an app story: the owner's real story (he and his wife kept falling off reading the Bible, so they built a way to read together). 6 stories in story/app_stories.txt (origin, why couples quit, POV routine, alone vs together, what we wish we knew, 7-day couples challenge), one palette per post, hook + 5 story slides + app promo slide. Caption asks a question and names what the app does.
+- Judge 12-12 (7 posts): views vs the old 19:00 list (~120 median) and, more important, daily downloads (owner's App Store numbers) on story days. Add stories that work; drop angles that don't.
+
 ## 2026-12-03 (owner session) · YouTube: 2 Shorts a day (1 word video + 1 yellow-text)
 - Owner: the second word video on 12-02 (14:00 "Keep your eyes on Jesus") did poorly; keep one word video a day. Also, Buffer's free plan sends at most 2 YouTube posts per channel per 24 h: the 12-03 08:00 post and a retry failed with "daily posting limit reached" after 3 posts on 12-02 (both deleted; the owner posted by hand instead).
 - From 12-04: word video in the morning (06:30, +20 min a day), yellow-text video later (16:35, +20 min a day); slot times never move earlier than the day before (24 h limit). Test (background x overlay for word videos, overlay for yellow-text) runs to 12-11. YouTube budget 2 queued; main TikTok back to 6.

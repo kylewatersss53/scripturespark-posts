@@ -277,6 +277,7 @@ def build():
     for day, p in zip(schedule, q2):   # schedule index 8 (only from QUIZ2_FROM)
         if p:
             posts.append(p); day.append(p["id"])
+    add_app_stories(posts, schedule)
     fresh_stack_titles(schedule, {p["id"]: p for p in posts})
     # 2026-11-28: Finish the Verse quizzes lead with their shortest verse (slide 2 is the first thing
     # read after the cover; the breakouts opened with 12-17 word verses, most flops with 15-31).
@@ -415,6 +416,45 @@ SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with
 QUIZ2_FROM = "2026-12-01"   # 2026-11-30 (owner: replicate winners): 12:00 = a second Finish the Verse quiz (Q2:<date>, schedule index 8)
 NO_REPEAT_FROM = "2026-12-03"   # 2026-11-30 review: from this day a list post already published (analytics/performance.csv) is never picked again
 LATE_FROM = "2026-11-26"   # first day a new question cycle may include "late" questions
+
+APP_STORY_FROM = "2026-12-05"   # 2026-11-30 (owner: "the wife and I" story): 19:00 = an app story (A:<date>, schedule index 9)
+
+
+def load_app_stories():
+    out, cur = [], None
+    for line in open(os.path.join(HERE, "story", "app_stories.txt"), encoding="utf-8"):
+        line = line.rstrip("\n")
+        if line.startswith("@"):
+            sid, hook = [x.strip() for x in line[1:].split("|", 1)]
+            cur = {"s": sid, "ti": hook, "sl": [], "ask": ""}; out.append(cur)
+        elif cur and line.startswith("- "):
+            cur["sl"].append(line[2:].strip())
+        elif cur and line.startswith("> "):
+            cur["ask"] = line[2:].strip()
+    for x in out:
+        if not 3 <= len(x["sl"]) <= 7:
+            raise SystemExit(f"story/app_stories.txt: {x['s']} needs 3-7 slides")
+    return out
+
+
+def add_app_stories(posts, schedule):
+    """One app story a day from APP_STORY_FROM, appended as schedule index 9 (days from QUIZ2_FROM have 9 entries).
+    Stories cycle in a shuffled order without repeats; new stories join the next cycle."""
+    stories = load_app_stories()
+    rng = random.Random(53); order = []
+    for i, day in enumerate(schedule):
+        d = (START + dt.timedelta(i)).isoformat()
+        if d < APP_STORY_FROM:
+            continue
+        if not order:
+            order = list(range(len(stories))); rng.shuffle(order)
+        x = stories[order.pop(0)]
+        pid = f"A:{d}"
+        posts.append({"id": pid, "t": "A", "date": d, "s": x["s"], "ti": x["ti"], "sl": x["sl"], "ask": x["ask"]})
+        while len(day) < 9:   # keep the index fixed even if an earlier index is missing
+            day.append(day[-1])
+        day.append(pid)
+
 
 def add_quiz(posts, schedule, Qs, hist=()):
     """One quiz post per day. Each style's questions cycle in shuffled order, so a question

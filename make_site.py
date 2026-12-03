@@ -15,6 +15,7 @@ days = int(sys.argv[2]) if len(sys.argv) > 2 else 5
 VERSE_LAUNCH = dt.date(2026, 11, 10)
 REDLETTER_FROM = dt.date(2026, 11, 16)
 TOPIC_QUIZ_FROM = dt.date(2026, 11, 18)   # Red Letter killed after 131 views / 1.1 s watch; 07:00 = topic "without looking" quiz   # 07:00 switched from the daily word video to Red Letter
+APP_STORY_FROM = dt.date(2026, 12, 5)   # 19:00 single lists -> "my wife and I" app story (index 9)
 QUIZ2_FROM = dt.date(2026, 12, 1)   # 12:00 lists (median ~110 views, 0 of 14 over 1k) -> second Finish the Verse quiz (index 8)
 SLOTS = [(0, "07:00"), (1, "12:00"), (5, "16:00"), (2, "19:00"), (4, "21:00")]   # (schedule index, Central time); 5 = quiz, 4 = third list (9pm verse video retired 2026-11-13: lowest views and ~2 s watch time)
 L = json.load(open(os.path.join(HERE, "build", "library.json")))
@@ -36,7 +37,7 @@ jobs = []
 for k in range(days):
     d = start_day + dt.timedelta(k); i = (d - s0).days
     for slot, hhmm in SLOTS:
-        idx = 7 if (hhmm == "07:00" and d >= TOPIC_QUIZ_FROM) else 6 if (hhmm == "07:00" and d >= REDLETTER_FROM) else 8 if (hhmm == "12:00" and d >= QUIZ2_FROM) else slot
+        idx = 7 if (hhmm == "07:00" and d >= TOPIC_QUIZ_FROM) else 6 if (hhmm == "07:00" and d >= REDLETTER_FROM) else 8 if (hhmm == "12:00" and d >= QUIZ2_FROM) else 9 if (hhmm == "19:00" and d >= APP_STORY_FROM) else slot
         jobs.append((d, hhmm, L["schedule"][i][idx], f"{d.isoformat()}-{hhmm.replace(':', '')}"))
 jobs.sort(key=lambda j: (j[0], j[1]))
 todo = sorted({pid for d, hhmm, pid, key in jobs if key not in prev})

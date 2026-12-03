@@ -7,6 +7,9 @@ Read `CLAUDE.md` first. It describes the pipeline, the validators and the rules 
 ## The winning hook (owner, 2026-11-17)
 "Can you finish all 4 without looking?" got 14,505 views, 4x the next best post. Every night, ask: where else can this challenge wording ("Can you ___ without looking?") go? Test it on new formats and titles before inventing new hooks, and don't drift away from it.
 
+## App stories (owner, 2026-12-03)
+19:00 is the "my wife and I" app story (`story/app_stories.txt`), the format meant to turn views into downloads. Judge it on downloads as well as views when the owner shares download numbers. You may write new stories in the same honest voice (the owner's real experience; no invented results, numbers or testimonials; only features the app has: reading the same chapter together, a shared streak, Discuss Together, Today's Reflection, 14-day plans) and drop angles that lose.
+
 ## 1. Look back
 - `git pull`, then `python3 perf.py report` and read `analytics/REPORT.md`. Also skim `analytics/performance.csv` for the posts behind the numbers.
 - Read `analytics/CHANGELOG.md`. For each change made 1–3 weeks ago, compare the metric it was meant to move (same slot or format, before vs after). Write the verdict under that entry: **kept** (it helped), **reverted** (it hurt; undo it), or **inconclusive** (not enough posts yet; keep watching).

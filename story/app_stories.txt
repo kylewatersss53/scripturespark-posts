@@ -1,0 +1,56 @@
+# "My wife and I" app stories (TikTok 19:00 since 2026-12-05): the owner's real story (he and his wife kept falling
+# off reading the Bible, so they built Scripture Spark to read together). Photo carousel: hook slide, story slides,
+# then the app promo slide (it shows the real app: same chapter, shared streak, Discuss Together, 14-day plans).
+# Honest only: no invented results, numbers or testimonials. Features named must be in the app.
+#
+# @id | hook (cover slide; also the caption's first line and the TikTok title)
+# - one slide of text (3-6 of them)
+# > caption question (one line, ends the caption's first paragraph)
+
+@origin | My wife and I kept saying we'd read the Bible more. Here's what actually worked.
+- We'd do really well for a few days.
+- Then we'd miss one day…
+- …and fall off completely. Every single time.
+- It wasn't a motivation problem. We were each trying to do it alone.
+- So we built a way to read the same chapter together, keep a streak, and talk about it after.
+> Do you read the Bible with your spouse or a friend?
+
+@why_quit | Why couples stop reading the Bible together (and what helped us)
+- Reason 1: no plan. You open it and don't know where to start.
+- Reason 2: different schedules. One of you reads, the other forgets.
+- Reason 3: nobody notices when you stop.
+- What helped us: one chapter a day, a streak we share, and one thing to talk about after.
+- We built Scripture Spark around those three things.
+> Which one is you? Comment 1, 2 or 3.
+
+@pov | POV: you and your spouse finally have a Bible routine
+- Same chapter. Same day.
+- A streak neither of you wants to break.
+- One question to talk about at dinner.
+- A few minutes a day. That's it.
+- Read Scripture with someone.
+> Tag the person you'd read with.
+
+@alone_vs | Reading the Bible alone vs. reading it with someone
+- Alone: you start strong… and quietly stop in week two.
+- With someone: they notice when you miss a day.
+- Alone: you read it and move on.
+- With someone: you talk about it, and it sticks.
+- That's why my wife and I built Scripture Spark.
+> Are you team alone or team together?
+
+@wish_knew | What my wife and I wish we'd known before reading the Bible together
+- Start small. One chapter is plenty.
+- Pick the same time every day.
+- Don't skip the talking part. That's where it sticks.
+- Missing a day is normal. Just pick back up tomorrow.
+- We built Scripture Spark to make all of this easier.
+> What would you add to this list?
+
+@seven_days | Couples: try reading the Bible together for 7 days
+- Pick a book together. The Gospel of John is a great first one.
+- Read one chapter a day, at the same time.
+- After you read, each share one line that stood out.
+- If one of you misses a day, the other reads it out loud tomorrow.
+- Scripture Spark keeps you on the same chapter and keeps your streak going.
+> Who are you starting with? Tag them.

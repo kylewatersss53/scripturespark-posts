@@ -110,6 +110,8 @@ def match(node, L, byid):
     cands = []
     if hhmm == "12:00" and len(day) > 8:   # 12:00 = second quiz (schedule index 8) from 2026-12-01
         cands.append((day[8], hhmm))
+    if hhmm == "19:00" and len(day) > 9:   # 19:00 = app story (schedule index 9) from 2026-12-05
+        cands.append((day[9], hhmm))
     if hhmm in SLOT_BY_TIME and SLOT_BY_TIME[hhmm] < len(day):
         cands.append((day[SLOT_BY_TIME[hhmm]], hhmm))
     cands += [(pid, hhmm) for pid in day]

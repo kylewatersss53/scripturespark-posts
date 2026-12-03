@@ -272,6 +272,16 @@
     footer(ctx, pal, s.foot || "SWIPE  →");
   }
 
+  function drawStory(ctx, pal, s) {
+    const t = fit(ctx, s.text, { family: SERIF, weight: 500, maxW: CW, maxH: 700, max: 108, min: 60, lh: 1.12 });
+    const y = Math.max(240, H * 0.43 - t.height / 2);
+    font(ctx, SANS, 30, 600); ctx.fillStyle = pal.acc; ctx.textAlign = "left";
+    spaced(ctx, `${s.n} / ${s.of}`, M, y - 70, 2.5);
+    ctx.fillStyle = pal.ink; font(ctx, SERIF, t.size, 500);
+    ctx.save(); ctx.letterSpacing = "-0.5px"; drawLines(ctx, t.lines, M, y, t.size, 1.12); ctx.restore();
+    footer(ctx, pal, s.n < s.of ? "SWIPE  →" : "ONE MORE  →");
+  }
+
   function drawVerse(ctx, pal, s) {
     const body = fit(ctx, s.text, { family: SERIF, weight: 400, maxW: CW, maxH: 780, max: 74, min: 40, lh: 1.32 });
     const total = body.height + 110;
@@ -521,6 +531,12 @@
       ];
     }
     if (post.t === "R") return [{ kind: "redletter", id: post.id, w: post.w, r: post.r }];
+    if (post.t === "A") {   // "my wife and I" app story: hook, story slides, the app promo (shows the real app)
+      const slides = [{ kind: "hook", text: post.ti, sub: "Read Scripture with someone." }];
+      post.sl.forEach((t, i) => slides.push({ kind: "story", text: t, n: i + 1, of: post.sl.length }));
+      slides.push(PROMO_SLIDE);
+      return slides;
+    }
     if (post.t === "Q") {
       const slides = [{ kind: "quizcover", kicker: post.kick, head: post.head }];
       post.qs.forEach((qid, i) => {
@@ -563,6 +579,9 @@
     }
     if (post.t === "R") {
       return `“${redLetterText(post.w)}” Jesus, ${post.r} ❤️\n\nHis words, in red. Save this for the day you need to hear it, and send it to someone who does.\n\nNew words of Jesus every morning. Follow so you don't miss tomorrow's.\n\nWant someone to read the Bible with? Search “Scripture Spark” in the App Store.\n\n#jesus #wordsofjesus #jesuslovesyou #bibleverse #christian #scripturespark #christiantiktok`;
+    }
+    if (post.t === "A") {
+      return `${post.ti} 🤍\n\n${post.ask} 👇\n\nScripture Spark: read the same chapter together, keep a streak, and talk about it after. Search “Scripture Spark” in the App Store.\n\n#christiancouple #christianmarriage #biblestudy #bible #christian #jesus #scripturespark #christiantiktok`;
     }
     if (post.t === "Q") {
       const ftag = { T: "#bibletrivia", F: "#finishtheverse", W: "#whosaidit", B: "#bookofthebible" }[post.f];
@@ -689,7 +708,7 @@
     const tall = !!opts.tall && slide.kind === "daily";
     const c = document.createElement("canvas"); c.width = W; c.height = tall ? TALL_H : H;
     const ctx = c.getContext("2d");
-    const pal = opts.palette != null ? PALETTES[opts.palette] : post.t === "Q" ? paletteFor(post) : paletteForSlide(post, index);
+    const pal = opts.palette != null ? PALETTES[opts.palette] : (post.t === "Q" || post.t === "A") ? paletteFor(post) : paletteForSlide(post, index);
     if (slide.kind === "redletter") { drawRedLetter(ctx, slide); return c; }
     if (slide.kind === "daily") {
       const h = hash(post.id), night = h % 5 < 3;
@@ -706,6 +725,7 @@
     else if (slide.kind === "pairs") drawPairs(ctx, pal, slide, opts);
     else if (slide.kind === "hook") drawHook(ctx, pal, slide, opts);
     else if (slide.kind === "verse") drawVerse(ctx, pal, slide, opts);
+    else if (slide.kind === "story") drawStory(ctx, pal, slide, opts);
     else if (slide.kind === "cta") drawCta(ctx, pal, slide, opts);
     else if (slide.kind === "stack") drawStackCover(ctx, pal, slide, opts);
     else if (slide.kind === "promo") drawPromo(ctx, pal);
