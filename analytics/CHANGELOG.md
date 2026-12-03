@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-03 (owner session) · YouTube: 2 Shorts a day (1 word video + 1 yellow-text)
+- Owner: the second word video on 12-02 (14:00 "Keep your eyes on Jesus") did poorly; keep one word video a day. Also, Buffer's free plan sends at most 2 YouTube posts per channel per 24 h: the 12-03 08:00 post and a retry failed with "daily posting limit reached" after 3 posts on 12-02 (both deleted; the owner posted by hand instead).
+- From 12-04: word video in the morning (06:30, +20 min a day), yellow-text video later (16:35, +20 min a day); slot times never move earlier than the day before (24 h limit). Test (background x overlay for word videos, overlay for yellow-text) runs to 12-11. YouTube budget 2 queued; main TikTok back to 6.
+
 ## 2026-12-02 (night review) · Stack titles no longer repeat within 10 days (from 2026-12-05)
 - **Data (112 posts tracked, 107 with stats, metrics as of 12-02 ~14:47 CT):** last 8 days top: 12-01 12:00 Finish the Verse (first noon quiz, warm palette) **1,850** in ~1 day, KC "Chapters for work, money, and everything in between" 1,336 (11-29), 07:00 topic quiz "tempted" 1,292 (11-28), "If God Feels Far Away" chapters 1,124, 07:00 topic quiz "lost a baby" 1,004. Bottom: 11-30 07:00 and 12:00 still 0 (no TikTok stats since before they went out; see 12-01 anomaly), 12-02 posts only hours old. TikTok views by post date: 11,846 for 11-26..12-02 vs 34,868 for 11-19..11-25 (that week held the 19,609 F breakout; without it the weeks are close).
 - **Problem:** stack titles came back within days: "Save these for whatever you're going through" ran 12-01 and 12-02 at 19:00, and "Save these for your hardest days" was due 4 times in 12-06..12-11. CLAUDE.md: content must not feel stale. A stack's title is its caption's first line and TikTok title (the slides show the topic titles), so repeats also waste search keywords.

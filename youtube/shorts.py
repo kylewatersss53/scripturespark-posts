@@ -1,6 +1,6 @@
-"""YouTube Shorts for the Scripture Spark channel: three simple videos a day.
+"""YouTube Shorts for the Scripture Spark channel: two simple videos a day (three on 12-02 and 12-03).
 
-  w1 (morning) and w2 (early afternoon): "God is saying to you today" - big yellow date at the top and a wall of
+  w1 (morning; until 12-03 also w2 in the early afternoon): "God is saying to you today" - big yellow date at the top and a wall of
       text (daily/messages.txt: opener, body, turn, BSB verse, close), 13 s, birdsong.
   lf (a random daytime slot): one short encouraging line in yellow (youtube/lifts.txt, chosen for the date or
       season), 7 s, birdsong.
@@ -23,7 +23,8 @@ sys.path.insert(0, HERE)
 import backgrounds  # noqa: E402
 
 START = dt.date(2026, 12, 2)
-TEST_END = dt.date(2026, 12, 8)          # last day of the background/overlay test
+TWO_FROM = dt.date(2026, 12, 4)          # owner 2026-12-03: 1 word video + 1 yellow-text video a day (was 2 + 1)
+TEST_END = dt.date(2026, 12, 11)         # last day of the background/overlay test (1 word video a day from 12-04)
 FONTS = os.path.join(HERE, "fonts")
 BIRDS_SRC = os.path.join(ROOT, "audio", "yt_birds_source.wav")
 BIRDS = os.path.join(ROOT, "web", "yt_birds.m4a")
@@ -111,6 +112,8 @@ def plan(start, days):
 
     combo_order = COMBOS[:]; random.Random(47).shuffle(combo_order)
     out, n = [], 0
+    prev = [None, None]   # last word / lift time in minutes (from TWO_FROM)
+    wn = 0                # word videos since TWO_FROM (background x overlay rotation)
     d = START
     while d < start + dt.timedelta(days):
         k = (d - START).days
@@ -127,19 +130,38 @@ def plan(start, days):
             li = take(s)
         else:
             li = take("any")
-        mo = tn.get("morning") or MORNING
-        af = tn.get("afternoon") or AFTERNOON
-        dy = tn.get("daytime") or DAYTIME
-        t1, t2 = mo[k % len(mo)], af[k % len(af)]
         mins = lambda t: int(t[:2]) * 60 + int(t[3:])
-        cands = [t for t in dy if all(abs(mins(t) - mins(x)) >= 75 for x in (t1, t2))]
-        t3 = cands[k % len(cands)] if cands else dy[k % len(dy)]
+        hhmm = lambda m: f"{m // 60:02d}:{m % 60:02d}"
+        if d < TWO_FROM:
+            mo, af, dy = MORNING, AFTERNOON, DAYTIME
+            t1, t2 = mo[k % len(mo)], af[k % len(af)]
+            cands = [t for t in dy if all(abs(mins(t) - mins(x)) >= 75 for x in (t1, t2))]
+            t3 = cands[k % len(cands)] if cands else dy[k % len(dy)]
+            slots = (("w1", t1), ("w2", t2), ("lf", t3))
+        else:
+            # Buffer's free plan sends at most 2 YouTube posts per channel in any 24 hours, so with 2 posts a day
+            # each slot must go out at least a little later than the same slot the day before (+2 min). Test
+            # weeks sweep the slot later by 20 min a day; afterwards it holds at the tuned time (it can move
+            # later at once, but only drifts back earlier never, so pick tuned times with that in mind).
+            j = (d - TWO_FROM).days
+            want_w = mins(tn["word_time"]) if tn.get("word_time") else min(mins("06:30") + 20 * j, mins("10:30"))
+            want_l = mins(tn["lift_time"]) if tn.get("lift_time") else min(mins("16:35") + 20 * j, mins("19:35"))
+            tw = max(want_w, prev[0] + 2) if prev[0] is not None else want_w
+            tl = max(want_l, prev[1] + 2) if prev[1] is not None else want_l
+            tw, tl = min(tw, 13 * 60), min(tl, 23 * 60)
+            prev[:] = [tw, tl]
+            slots = (("w1", hhmm(tw)), ("lf", hhmm(tl)))
         day = []
-        for slot, tm in (("w1", t1), ("w2", t2), ("lf", t3)):
+        for slot, tm in slots:
             if tn.get("bg") and d > TEST_END and d.isoformat() >= tn.get("from", ""):
                 bg, ov = tn["bg"], float(tn.get("overlay", 0.5))
             else:
                 bg, ov = combo_order[n % len(combo_order)]
+            if d >= TWO_FROM:   # separate rotations, so each type gets both overlays
+                if slot == "lf":
+                    ov = (0.30, 0.55)[k % 2] if not (tn.get("lift_overlay") and d > TEST_END) else float(tn["lift_overlay"])
+                elif not (tn.get("bg") and d > TEST_END and d.isoformat() >= tn.get("from", "")):
+                    bg, ov = combo_order[wn % len(combo_order)]; wn += 1
             n += 1
             e = {"key": f"{d.isoformat()}-{slot}", "date": d.isoformat(), "time": tm, "slot": slot, "bg": bg, "overlay": ov}
             if slot == "lf":
