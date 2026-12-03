@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-03 (owner session) · Real app screens on every carousel
+- The end slide (web/promo.jpg) showed an outdated mockup. Rebuilt from the owner's real screens of the current app (design canvas "Scripture Spark - Core Screens"): "Read Scripture together." + the Home screen (story/make_app_slides.py; old one kept as web/promo_old_2026-11.jpg). Applies to every slot rendered from now on; published slots keep theirs.
+- App stories get a "How it works" slide (Connect, Read, Reflect, Unlock, from the app's onboarding screens) before the end slide, and their wording now matches the current app (one chapter a day together, a couple of questions, unlock each other's answers, shared streak).
+- Captions only name plans confirmed in the current app ("Overcoming Anxiety Through God's Promises"); "Relationships in Christ" and "Finding Purpose" removed.
+
 ## 2026-12-03 (owner session) · TikTok 19:00: "my wife and I" app story (views -> downloads)
 - Research: apps that turn TikTok views into installs put the app inside a relatable story (problem -> fix), not only on the last slide. Our posts are general faith content with the app at the end; they get views but rarely say why someone would want Scripture Spark.
 - Change: from 12-05 the 19:00 single-list slot (median ~120 views, 1 of 13 over 1k) becomes an app story: the owner's real story (he and his wife kept falling off reading the Bible, so they built a way to read together). 6 stories in story/app_stories.txt (origin, why couples quit, POV routine, alone vs together, what we wish we knew, 7-day couples challenge), one palette per post, hook + 5 story slides + app promo slide. Caption asks a question and names what the app does.

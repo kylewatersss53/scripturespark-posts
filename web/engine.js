@@ -483,9 +483,9 @@
   }
 
   const PROMO_SLIDE = { kind: "promo" };
-  const APP_PLANS = { anxiety: "Overcoming Anxiety", overthinking: "Overcoming Anxiety", panic: "Overcoming Anxiety", stress: "Overcoming Anxiety",
-    couples: "Relationships in Christ", marriage: "Relationships in Christ", dating: "Relationships in Christ", engaged: "Relationships in Christ",
-    marriagestruggles: "Relationships in Christ", purpose: "Finding Purpose", career: "Finding Purpose", unqualified: "Finding Purpose", stuck: "Finding Purpose" };
+  // plan names in the current app (owner's screens, 2026-12-03); add others only once their exact names are confirmed
+  const APP_PLANS = { anxiety: "Overcoming Anxiety Through God's Promises", overthinking: "Overcoming Anxiety Through God's Promises",
+    panic: "Overcoming Anxiety Through God's Promises", stress: "Overcoming Anxiety Through God's Promises" };
   function even(arr, per) {
     // fewest slides of at most `per`, split evenly (10 -> 4,3,3)
     const k = Math.ceil(arr.length / per), out = [];
@@ -534,7 +534,7 @@
     if (post.t === "A") {   // "my wife and I" app story: hook, story slides, the app promo (shows the real app)
       const slides = [{ kind: "hook", text: post.ti, sub: "Read Scripture with someone." }];
       post.sl.forEach((t, i) => slides.push({ kind: "story", text: t, n: i + 1, of: post.sl.length }));
-      slides.push(PROMO_SLIDE);
+      slides.push({ kind: "image", name: "app_steps" }, PROMO_SLIDE);
       return slides;
     }
     if (post.t === "Q") {
@@ -581,7 +581,7 @@
       return `“${redLetterText(post.w)}” Jesus, ${post.r} ❤️\n\nHis words, in red. Save this for the day you need to hear it, and send it to someone who does.\n\nNew words of Jesus every morning. Follow so you don't miss tomorrow's.\n\nWant someone to read the Bible with? Search “Scripture Spark” in the App Store.\n\n#jesus #wordsofjesus #jesuslovesyou #bibleverse #christian #scripturespark #christiantiktok`;
     }
     if (post.t === "A") {
-      return `${post.ti} 🤍\n\n${post.ask} 👇\n\nScripture Spark: read the same chapter together, keep a streak, and talk about it after. Search “Scripture Spark” in the App Store.\n\n#christiancouple #christianmarriage #biblestudy #bible #christian #jesus #scripturespark #christiantiktok`;
+      return `${post.ti} 🤍\n\n${post.ask} 👇\n\nScripture Spark: read one chapter a day together, answer a couple of questions, and unlock each other's answers. Search “Scripture Spark” in the App Store.\n\n#christiancouple #christianmarriage #biblestudy #bible #christian #jesus #scripturespark #christiantiktok`;
     }
     if (post.t === "Q") {
       const ftag = { T: "#bibletrivia", F: "#finishtheverse", W: "#whosaidit", B: "#bookofthebible" }[post.f];
@@ -671,6 +671,17 @@
   function loadPromo(src) {
     return new Promise(res => { const im = new Image(); im.onload = () => { PROMO = im; res(true); }; im.onerror = () => res(false); im.src = src; });
   }
+  // full-slide images (web/app_steps.jpg: "How it works" from real app screens, story/make_app_slides.py)
+  const IMAGES = {};
+  function loadImage(name, src) {
+    return new Promise(res => { const im = new Image(); im.onload = () => { IMAGES[name] = im; res(true); }; im.onerror = () => res(false); im.src = src; });
+  }
+  function drawImage(ctx, pal, s) {
+    const im = IMAGES[s.name];
+    if (!im) { drawPromo(ctx, pal); return; }
+    const k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k;
+    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  }
   function drawPromo(ctx, pal) {
     if (PROMO) {
       const s = Math.max(W / PROMO.width, H / PROMO.height);
@@ -729,6 +740,7 @@
     else if (slide.kind === "cta") drawCta(ctx, pal, slide, opts);
     else if (slide.kind === "stack") drawStackCover(ctx, pal, slide, opts);
     else if (slide.kind === "promo") drawPromo(ctx, pal);
+    else if (slide.kind === "image") drawImage(ctx, pal, slide);
     else if (slide.kind === "quizcover") drawQuizCover(ctx, pal, slide, opts);
     else if (slide.kind === "quizq") drawQuizQ(ctx, pal, slide, opts);
     else if (slide.kind === "quiza") drawQuizA(ctx, pal, slide, opts);
@@ -904,5 +916,5 @@
     font(ctx, SANS, 30, 600); ctx.fillStyle = "rgba(60,40,30,.6)"; spaced(ctx, ("— Jesus · " + s.r).toUpperCase(), W / 2, y0 + lines.length * lh + 70, 3, "center");
   }
 
-  root.ScriptureEngine = { W, H, PALETTES, loadFonts, loadPromo, setPromo, buildSlides, caption, renderSlide, renderVerseVideo, renderRedLetter, paletteFor, hash };
+  root.ScriptureEngine = { W, H, PALETTES, loadFonts, loadPromo, loadImage, setPromo, buildSlides, caption, renderSlide, renderVerseVideo, renderRedLetter, paletteFor, hash };
 })(typeof window !== "undefined" ? window : globalThis);

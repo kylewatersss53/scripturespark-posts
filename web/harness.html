@@ -4,6 +4,7 @@
 window.ready = (async () => {
   await ScriptureEngine.loadFonts("fonts/");
   await ScriptureEngine.loadPromo("promo.jpg");
+  await ScriptureEngine.loadImage("app_steps", "app_steps.jpg");
   await document.fonts.ready;
   window.LIB = await (await fetch("library.json")).json();
   return true;

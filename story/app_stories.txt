@@ -1,6 +1,6 @@
 # "My wife and I" app stories (TikTok 19:00 since 2026-12-05): the owner's real story (he and his wife kept falling
 # off reading the Bible, so they built Scripture Spark to read together). Photo carousel: hook slide, story slides,
-# then the app promo slide (it shows the real app: same chapter, shared streak, Discuss Together, 14-day plans).
+# a "how it works" slide (Connect, Read, Reflect, Unlock: real app screens) and the app promo slide (the real Home screen).
 # Honest only: no invented results, numbers or testimonials. Features named must be in the app.
 #
 # @id | hook (cover slide; also the caption's first line and the TikTok title)
@@ -12,21 +12,21 @@
 - Then we'd miss one day…
 - …and fall off completely. Every single time.
 - It wasn't a motivation problem. We were each trying to do it alone.
-- So we built a way to read the same chapter together, keep a streak, and talk about it after.
+- So we built a way to read one chapter a day together, answer a couple of questions, and see each other's answers.
 > Do you read the Bible with your spouse or a friend?
 
 @why_quit | Why couples stop reading the Bible together (and what helped us)
 - Reason 1: no plan. You open it and don't know where to start.
 - Reason 2: different schedules. One of you reads, the other forgets.
 - Reason 3: nobody notices when you stop.
-- What helped us: one chapter a day, a streak we share, and one thing to talk about after.
+- What helped us: one chapter a day, a streak we share, and a couple of questions to answer together.
 - We built Scripture Spark around those three things.
 > Which one is you? Comment 1, 2 or 3.
 
 @pov | POV: you and your spouse finally have a Bible routine
 - Same chapter. Same day.
 - A streak neither of you wants to break.
-- One question to talk about at dinner.
+- A couple of questions, then you unlock each other's answers.
 - A few minutes a day. That's it.
 - Read Scripture with someone.
 > Tag the person you'd read with.
