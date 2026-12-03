@@ -277,6 +277,7 @@ def build():
     for day, p in zip(schedule, q2):   # schedule index 8 (only from QUIZ2_FROM)
         if p:
             posts.append(p); day.append(p["id"])
+    fresh_stack_titles(schedule, {p["id"]: p for p in posts})
     # 2026-11-28: Finish the Verse quizzes lead with their shortest verse (slide 2 is the first thing
     # read after the cover; the breakouts opened with 12-17 word verses, most flops with 15-31).
     # Same 4 questions, only the order changes; days already published keep their order.
@@ -358,6 +359,57 @@ QUIZ_TITLES = {   # 2026-11-17: "Can you finish all 4 without looking?" = 14,505
     "W": [("Who Said It?", "Can you get all 4 without looking?")],
     "B": [("Guess the Book", "Can you name all 4 without looking?")],
 }
+
+# 2026-12-02 review: stack titles must not feel stale. With stacks at ~1.3 a day the same "Save these ..."
+# title came back within days ("whatever you're going through" 12-01 and 12-02; "your hardest days" 4 times
+# in 12-06..12-11). From this day a stack whose title already ran in the last STACK_TITLE_GAP days gets
+# another title from its category (or the general list). Titles only; the stacks themselves don't change.
+# The extra titles live here (not in STACK_*_HOOKS) because changing those lists reshuffles every stack id.
+FRESH_TITLES_FROM = "2026-12-05"
+STACK_TITLE_GAP = 10
+LIST_SLOTS = (2, 4)   # posted list slots (19:00, 21:00) once the daily post is inserted at index 0
+EXTRA_STACK_HOOKS = {
+    "KC": {"any": ["Save these for the season you're in", "Save these for when you don't know what to read",
+                   "Save these Bible chapters for the hard weeks", "Save these for a heavy week"],
+           "mind": ["Save these for when your thoughts get loud", "Save these chapters for your anxious nights"],
+           "heart": ["Save these for when your heart is heavy", "Save these chapters for the hard seasons"],
+           "family": ["Save these chapters for your home"], "faith": ["Save these for when God feels quiet"],
+           "life": ["Save these chapters for the week ahead"], "love": ["Save these chapters for your people"],
+           "study": ["Save these for your next quiet time"]},
+    "KV": {"any": ["Save these verses for the season you're in", "Save these verses for a heavy week",
+                   "Save these verses for when you need a word", "Save these for the hard weeks"],
+           "mind": ["Save these verses for when your thoughts get loud", "Save these verses for your anxious nights"],
+           "heart": ["Save these verses for when your heart is heavy", "Save these verses for the hard seasons"],
+           "family": ["Save these verses for your home"], "faith": ["Save these verses for when God feels quiet"],
+           "life": ["Save these verses for the week ahead"], "love": ["Save these verses for your people"]},
+}
+
+def fresh_stack_titles(schedule, byid):
+    """Re-title stacks (KC/KV) from FRESH_TITLES_FROM so no stack title repeats within STACK_TITLE_GAP days."""
+    seen = {}   # title -> last day index it ran
+    early = set()   # ids that ran before FRESH_TITLES_FROM keep their title
+    first = (dt.date.fromisoformat(FRESH_TITLES_FROM) - START).days
+    for i, day in enumerate(schedule):
+        for idx in LIST_SLOTS:
+            if idx >= len(day):
+                continue
+            p = byid.get(day[idx])
+            if not p or p["t"] not in ("KC", "KV"):
+                continue
+            if i < first:
+                early.add(p["id"])
+            elif p["id"] not in early and seen.get(p["ti"], -99) > i - STACK_TITLE_GAP:
+                base = STACK_CHAPTER_HOOKS if p["t"] == "KC" else STACK_VERSE_HOOKS
+                cat = p.get("cat", "any")
+                opts = (base.get(cat, []) + EXTRA_STACK_HOOKS[p["t"]].get(cat, [])
+                        + base["any"] + EXTRA_STACK_HOOKS[p["t"]]["any"])
+                opts = list(dict.fromkeys(opts))
+                k = h(p["id"]) % len(opts)
+                opts = opts[k:] + opts[:k]
+                free = [o for o in opts if seen.get(o, -99) <= i - STACK_TITLE_GAP]
+                if free:
+                    p["ti"] = free[0]
+            seen[p["ti"]] = i
 
 SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with their shortest question
 QUIZ2_FROM = "2026-12-01"   # 2026-11-30 (owner: replicate winners): 12:00 = a second Finish the Verse quiz (Q2:<date>, schedule index 8)

@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-02 (night review) · Stack titles no longer repeat within 10 days (from 2026-12-05)
+- **Data (112 posts tracked, 107 with stats, metrics as of 12-02 ~14:47 CT):** last 8 days top: 12-01 12:00 Finish the Verse (first noon quiz, warm palette) **1,850** in ~1 day, KC "Chapters for work, money, and everything in between" 1,336 (11-29), 07:00 topic quiz "tempted" 1,292 (11-28), "If God Feels Far Away" chapters 1,124, 07:00 topic quiz "lost a baby" 1,004. Bottom: 11-30 07:00 and 12:00 still 0 (no TikTok stats since before they went out; see 12-01 anomaly), 12-02 posts only hours old. TikTok views by post date: 11,846 for 11-26..12-02 vs 34,868 for 11-19..11-25 (that week held the 19,609 F breakout; without it the weeks are close).
+- **Problem:** stack titles came back within days: "Save these for whatever you're going through" ran 12-01 and 12-02 at 19:00, and "Save these for your hardest days" was due 4 times in 12-06..12-11. CLAUDE.md: content must not feel stale. A stack's title is its caption's first line and TikTok title (the slides show the topic titles), so repeats also waste search keywords.
+- **Change (gen.py, `FRESH_TITLES_FROM` = 2026-12-05):** a stack (KC/KV) in a posted list slot whose title already ran in the last 10 days gets another title from its category list or the general list, plus 22 new titles in the same "Save these ..." voice (`EXTRA_STACK_HOOKS`, kept apart from `STACK_*_HOOKS` so no stack id reshuffles). Checked: schedule identical with and without the change, only `ti` of 164 KC/KV posts differs, no published post touched, days through 12-04 unchanged; library.py and quiz.py 0 problems. Slides unchanged (stack titles are caption-only), so no render needed; sample stacks rendered anyway and fine.
+- **Research:** one search (TikTok carousel caption keywords, faith content 2026); general church-social guides, nothing with numbers.
+- **Not changed:** tuning (tonight's auto step from 12-05: KC 3.0, KV 1.5, V 0.3, C 0.35, F 3.0, B 1.2; T/W/P killed), quiz content, palettes. The owner's 12-01 changes have 2 days of data. No queued posts replaced (none in a cut format or style).
+- **Watch:** stack median views 12-05..12-14 vs 12-01..12-04; whether any new title (e.g. "Save these for a heavy week") beats the reused ones.
+- **Judge after:** 2026-12-12.
+- **Verdict:** pending.
+- **Past entries:** 2026-11-30 owner changes (judge 12-07): early, leaning **kept** for the noon quiz (12-01 noon F 1,850 vs old noon list median ~110; 12-02 noon 43 after a few hours). 2026-11-23 dare list covers (judge 12-03): **inconclusive** (118 and 113 views over 2 posts, both near the single-list median; no further dare covers planned since stack titles took over). 2026-11-28 short-first F (judge 12-08): pending.
+
+### YouTube (2026-12-02 night)
+- Test week day 1: 5 Shorts so far (3 ours, 2 posted on YouTube directly) all at 0-2 views a few hours after posting; no change tonight. Judge 12-09 as planned.
+
 ## 2026-12-02 (owner session) · YouTube Shorts launched: 3 a day
 - Owner: a "God is saying to you today" Short got ~2,000 views on YouTube, more than most TikToks. Now 2 of those a day (morning + early afternoon) plus 1 yellow-text line over an open Bible (daytime), all with birdsong. Code in youtube/, published to the `youtube` branch, queued by the nightly task (YouTube max 3 queued; main TikTok cut from 6 to 5 queued to make room).
 - Test week 12-02..08: 4 generated backgrounds x overlay 0.30 / 0.55 on the word videos; Bible clip with overlay 0.30 / 0.55 on the line videos; posting times walk through morning 06:30-09:00, afternoon 12:00-15:00, daytime 10:00-19:00. Judge 12-09 from analytics/YOUTUBE.md and write analytics/youtube_tuning.json (best bg, overlay, time windows).
