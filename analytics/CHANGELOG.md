@@ -2,6 +2,21 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-03 (night review) · Topic quizzes never give the same answer twice (from 2026-12-06)
+- **Data (117 posts tracked, 112 with stats, metrics as of 12-03 ~20:39 CT):** posts from the last 7 days drew 11,467 views (last 24 h: 324, mostly hours old). Top 8 days: 12-01 12:00 Finish the Verse **2,482** (first noon quiz), KC "Chapters for work, money, and everything in between" 1,366, 07:00 topic quiz 1,295 (11-28), "If God Feels Far Away" chapters 1,127, 07:00 topic quiz 1,004 (11-26), 16:00 F 1,000 (11-29). Bottom (1+ day old): 11-30 07:00 and 12:00 still 0 (known no-stats anomaly), 12-02 noon F 51, KC "thoughts get loud" 77, "Lost Your Spouse" chapters 77. Stacks keep beating single lists (12-01 21:00 521, 11-30 21:00 512, 12-02 19:00 393 vs singles ~110). Noon F after the breakout: 51 and 108, so the noon slot is a lottery like 16:00.
+- **Problem:** looking at rendered upcoming posts, the 12-05 07:00 topic quiz ("forgotten") asks 4 questions whose answers are forgotten / forgotten / known / forget: once you know Q1, Q2 is given away and the "without looking" challenge goes flat. 250 of 1,096 scheduled topic quizzes (23%) repeat an answer word.
+- **Change (gen.py `add_topic_quiz`, `DISTINCT_ANSWERS_FROM` = 2026-12-06):** the 4 questions are the next ones in the topic's cycle whose answers differ in their first 4 letters (so forget/forgotten and heals/healed count as the same); only when a topic has fewer than 4 distinct answers does it fall back to a repeat. Repeats from 12-06: 43 of 1,070 (4%, was ~23%). Checked: schedule identical, only QT posts change, first changed day 12-09 (nothing published or queued touched); library.py and quiz.py 0 problems. Sample QT:2026-12-09 (healing: medicine / heals / sickness / healed) rendered and checked.
+- **Research:** none tonight (decision rests on our own slides).
+- **Not changed:** tuning (tonight's auto step from 12-06: KC 3.0, KV 1.5, V 0.3, C 0.35, P 0.15; F 3.0, B 1.2, T/W 0.15), headlines, palettes, the owner's 12-03 app story (first one 12-05, slides checked and fine). Several experiments are mid-flight (12-01 owner changes, 12-02 stack titles, 12-05 app stories), so nothing else moves tonight.
+- **Watch:** 07:00 topic quiz median views and average watch 12-09..12-16 vs 12-01..12-08 (~236).
+- **Judge after:** 2026-12-16.
+- **Verdict:** pending.
+- **Past entries:** 2026-11-20 Guess the Book boost (judge 12-01): **kept** at 1.2 (B median 290 over 3 posts vs F 184; F stays the main style for its breakouts). 2026-11-25 topic boosts (judge 12-05): pending.
+
+### YouTube (2026-12-03 night)
+- Ours so far: "Joy is coming" (yellow-text, Bible clip, overlay 0.30) 1,222 views, 137 likes; "Your body is not your enemy" (word, rays, 0.30) 834; "Keep your eyes on Jesus" (word, golden, 0.55) 0 with metrics never refreshed since 2 min after posting; "He is coming" (yellow-text, 0.55) minutes old. Overlay 0.30 leads 2-0 but n=1 each. The 2-a-day test (word from 06:30, yellow-text from 16:35, +20 min a day) starts 12-04. No change tonight; tuning file from 12-12 as planned.
+- Removed the owner's hand-posted Shorts (`via: network`) from analytics/youtube.csv: they are not part of the test and skewed the weekday/hour tables.
+
 ## 2026-12-03 (owner session) · Real app screens on every carousel
 - The end slide (web/promo.jpg) showed an outdated mockup. Rebuilt from the owner's real screens of the current app (design canvas "Scripture Spark - Core Screens"): "Read Scripture together." + the Home screen (story/make_app_slides.py; old one kept as web/promo_old_2026-11.jpg). Applies to every slot rendered from now on; published slots keep theirs.
 - App stories get a "How it works" slide (Connect, Read, Reflect, Unlock, from the app's onboarding screens) before the end slide, and their wording now matches the current app (one chapter a day together, a couple of questions, unlock each other's answers, shared streak).

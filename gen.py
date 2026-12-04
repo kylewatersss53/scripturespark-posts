@@ -414,6 +414,7 @@ def fresh_stack_titles(schedule, byid):
 
 SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with their shortest question
 QUIZ2_FROM = "2026-12-01"   # 2026-11-30 (owner: replicate winners): 12:00 = a second Finish the Verse quiz (Q2:<date>, schedule index 8)
+DISTINCT_ANSWERS_FROM = "2026-12-06"   # 2026-12-03 review: a topic quiz never repeats an answer word (same first 4 letters)
 NO_REPEAT_FROM = "2026-12-03"   # 2026-11-30 review: from this day a list post already published (analytics/performance.csv) is never picked again
 LATE_FROM = "2026-11-26"   # first day a new question cycle may include "late" questions
 
@@ -572,10 +573,21 @@ def add_topic_quiz(posts, schedule, Qs, T):
         if i and i % len(order) == 0:
             rng.shuffle(order)
         qs = by_topic[tid]
-        pick = [qs[(pos[tid] + j) % len(qs)] for j in range(4)]
+        d = (START + dt.timedelta(i)).isoformat()
+        if d >= DISTINCT_ANSWERS_FROM:
+            # 2026-12-03: 1 in 4 topic quizzes had the same answer twice (forgotten / forgotten / forget), which
+            # gives the later question away. Take the next questions in the cycle whose answers differ.
+            stem = lambda q: Qs[q]["o"][Qs[q]["a"]].lower()[:4]
+            ring = [qs[(pos[tid] + j) % len(qs)] for j in range(len(qs))]
+            pick, seen = [], set()
+            for q in ring:
+                if len(pick) < 4 and stem(q) not in seen:
+                    pick.append(q); seen.add(stem(q))
+            pick += [q for q in ring if q not in pick][:4 - len(pick)]
+        else:
+            pick = [qs[(pos[tid] + j) % len(qs)] for j in range(4)]
         pos[tid] = (pos[tid] + 4) % len(qs)
         label = " ".join(w if w in ("I", "God", "God's", "Jesus", "Christ") else w.lower() for w in T[tid]["when"].split())
-        d = (START + dt.timedelta(i)).isoformat()
         posts.append({"id": f"QT:{d}", "t": "Q", "f": "F", "k": tid, "date": d, "qs": pick,
                       "kick": "Verses for " + label, "head": "Can you finish all 4 without looking?",
                       "ti": f"Can you finish all 4 without looking? Bible verses for {label}"})  # 2026-11-17: lead with the exact winning words
