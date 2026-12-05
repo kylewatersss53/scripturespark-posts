@@ -414,6 +414,9 @@ def fresh_stack_titles(schedule, byid):
 
 SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with their shortest question
 QUIZ2_FROM = "2026-12-01"   # 2026-11-30 (owner: replicate winners): 12:00 = a second Finish the Verse quiz (Q2:<date>, schedule index 8)
+Q2_VARIANT_FROM = "2026-12-07"   # 2026-12-04 review: noon F quiz leads with the hook + its own kicker (12:00 and 16:00 had identical titles/captions)
+Q2_KICKERS = ["Famous Bible verses", "Bible verses you've heard all your life", "Verses you should know by heart",
+              "The Bible verses everyone quotes"]
 DISTINCT_ANSWERS_FROM = "2026-12-06"   # 2026-12-03 review: a topic quiz never repeats an answer word (same first 4 letters)
 NO_REPEAT_FROM = "2026-12-03"   # 2026-11-30 review: from this day a list post already published (analytics/performance.csv) is never picked again
 LATE_FROM = "2026-11-26"   # first day a new question cycle may include "late" questions
@@ -502,7 +505,11 @@ def add_quiz(posts, schedule, Qs, hist=()):
         day.append(pid)
         if d >= QUIZ2_FROM:   # noon quiz: always Finish the Verse (every breakout over 3,000 views was F), same F cycle so no repeats
             k2, h2 = pick(QUIZ_TITLES["F"], "Q2" + d)
-            q2.append({"id": f"Q2:{d}", "t": "Q", "date": d, "f": "F", "qs": take("F"), "ti": f"{k2}: {h2}", "kick": k2, "head": h2})
+            ti2 = f"{k2}: {h2}"
+            if d >= Q2_VARIANT_FROM:   # 2026-12-04 review: noon no longer repeats the 16:00 caption word for word
+                k2 = Q2_KICKERS[(dt.date.fromisoformat(d) - dt.date.fromisoformat(Q2_VARIANT_FROM)).days % len(Q2_KICKERS)]
+                ti2 = f"{h2} {k2}"
+            q2.append({"id": f"Q2:{d}", "t": "Q", "date": d, "f": "F", "qs": take("F"), "ti": ti2, "kick": k2, "head": h2})
         else:
             q2.append(None)
     return q2

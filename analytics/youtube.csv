@@ -1,5 +1,7 @@
 buffer_id,key,date,time,weekday,slot,kind,bg,overlay,title,views,likes,comments,shares,avg_watch_sec,metrics_updated
-6b105d77bf816da50706eb68,2026-12-02-w1,2026-12-02,12:03,Wed,w1,word,rays,0.3,Your body is not your enemy,834,79,1,0,,2026-12-03T19:06:17.399Z
+6b105d77bf816da50706eb68,2026-12-02-w1,2026-12-02,12:03,Wed,w1,word,rays,0.3,Your body is not your enemy,1158,81,1,0,,2026-12-04T21:39:11.120Z
 6b105d9831ffad8380f7ecaa,2026-12-02-w2,2026-12-02,14:00,Wed,w2,word,golden,0.55,Keep your eyes on Jesus,0,0,0,0,,2026-12-02T20:03:04.456Z
-6b105d9c7a7c298e2e5bf782,2026-12-02-lf,2026-12-02,16:30,Wed,lf,lift,bible,0.3,Joy is coming,1222,137,4,0,,2026-12-03T19:06:17.399Z
-6b105ec89413c837ec007904,2026-12-03-lf,2026-12-03,16:30,Thu,lf,lift,bible,0.55,He is coming,0,0,0,0,,2026-12-03T22:31:58.039Z
+6b105d9c7a7c298e2e5bf782,2026-12-02-lf,2026-12-02,16:30,Wed,lf,lift,bible,0.3,Joy is coming,1277,142,4,0,,2026-12-04T21:39:11.120Z
+6b105ec89413c837ec007904,2026-12-03-lf,2026-12-03,16:30,Thu,lf,lift,bible,0.55,He is coming,1309,73,1,0,,2026-12-04T21:39:11.120Z
+6b1227ee2171fcbd6b020a67,2026-12-04-w1,2026-12-04,06:30,Fri,w1,word,rays,0.3,"Today, choose peace over being right",394,41,2,0,,2026-12-04T21:39:11.120Z
+6b1227ef714919c4a85e6d72,2026-12-04-lf,2026-12-04,16:35,Fri,lf,lift,bible,0.3,Rest well,0,0,0,0,,2026-12-04T22:36:24.943Z
