@@ -49,7 +49,7 @@ def library():
 def title_style(post):
     ti = post.get("ti", "")
     if post["t"] == "Q":
-        return "quiz:" + post["f"]
+        return "quiz:" + post["f"] + (":loop" if post.get("loop") else "")
     if post["t"] == "D":
         return "daily"
     if "Without Looking" in ti or "How Many Have You Read" in ti:

@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-06 (owner session) · 16:00 quiz "loop" test (problem -> answer -> bigger problem)
+- Owner idea from retention research: open a loop, close it fast, open a bigger one. Quizzes already loop (question -> answer); the test stretches it.
+- From 2026-12-09, on alternate days (12-09, 12-11, 12-13, ...), the 16:00 quiz gets: "Bet you can't get #4." on the cover and in the caption; questions ordered shortest verse first to longest last; answer slides say "Next one's harder" / "Last one. The hardest". Other days unchanged. No stats or claims invented (a dare, not a number).
+- perf.py marks these posts title_style "quiz:<style>:loop". Judge 12-20 (6 loop vs 6 plain at 16:00): median views and average watch seconds; keep if loop wins on both or clearly on views.
+
 ## 2026-12-05 (night review) · No content change tonight (four experiments mid-flight)
 - **Data (127 posts tracked, 121 with stats, metrics as of 12-05 ~11:50 CT; today's posts not measured yet):** posts from the last 7 days drew 12,004 views (last 24 h: 561, mostly not refreshed). Top 8 days: 12-01 12:00 Finish the Verse **2,701**, KC "Chapters for work, money, and everything in between" 1,540 (11-29), 07:00 topic quiz "tempted" 1,301 (11-28). Bottom (1+ day old): 12-02 noon F 56, KC "thoughts get loud" 77, "Lost Your Spouse" chapters 78; 11-30 07:00/12:00 still 0 (known anomaly). The 07:00 topic quiz is the steadiest slot: 1,301 / 313 / 249 / 158 / 820 / 417 (12-05, ~5 h of stats), median ~365 vs 16:00 F ~230 and noon F ~190 excluding its 2,701 breakout. Stacks 12-01..12-04: 548 / 456 / 144 / 130; single lists 103-158.
 - **Decision:** no change. The noon title variants start 12-07, the first app story went out tonight (19:00, no stats yet), stack-title freshness started today, and distinct topic-quiz answers start 12-09; another change now would muddy all four. Tonight's auto tuning step (from 12-08: KC 3.0, KV 1.5, V 0.3, C 0.35, P 0.15; F 3.0, B 1.2, T/W 0.15) left as is.

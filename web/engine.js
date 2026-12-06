@@ -407,7 +407,8 @@
     y += t.height + 56; rule(ctx, pal, M, y, 120); y += 44;
     font(ctx, SERIF, 52, 400, "italic"); ctx.fillStyle = hexA(pal.ink, 0.78); ctx.textAlign = "left";
     ctx.fillText("4 questions. No looking it up.", M, y + 40);
-    ctx.fillText("Comment your score at the end.", M, y + 112);
+    if (s.loop) { ctx.fillStyle = pal.acc; ctx.fillText("Bet you can't get #4.", M, y + 112); }
+    else ctx.fillText("Comment your score at the end.", M, y + 112);
     // four empty score dots
     for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(M + 34 + i * 92, y + 196, 30, 0, 7); ctx.lineWidth = 5; ctx.strokeStyle = hexA(pal.acc, 0.55); ctx.stroke(); }
     footer(ctx, pal, "SWIPE TO START  →");
@@ -445,7 +446,8 @@
     rule(ctx, pal, M, y, 70); y += 46;
     drawRich(ctx, R, M, y, o, pal.ink, pal.acc);
     font(ctx, SANS, 30, 600); ctx.fillStyle = pal.acc; spaced(ctx, (s.r + " · BSB").toUpperCase(), M, y + R.height + 52, 2.5);
-    footer(ctx, pal, s.n < s.of ? "NEXT QUESTION  →" : "HOW MANY DID YOU GET?  COMMENT BELOW");
+    const next = !s.loop ? "NEXT QUESTION  →" : s.n === s.of - 1 ? "LAST ONE. THE HARDEST  →" : "NEXT ONE'S HARDER  →";
+    footer(ctx, pal, s.n < s.of ? next : "HOW MANY DID YOU GET?  COMMENT BELOW");
   }
 
   // ---------- content: post spec -> slides ----------
@@ -538,9 +540,9 @@
       return slides;
     }
     if (post.t === "Q") {
-      const slides = [{ kind: "quizcover", kicker: post.kick, head: post.head }];
+      const slides = [{ kind: "quizcover", kicker: post.kick, head: post.head, loop: !!post.loop }];
       post.qs.forEach((qid, i) => {
-        const q = lib.quiz[qid], base = { ...q, n: i + 1, of: post.qs.length };
+        const q = lib.quiz[qid], base = { ...q, n: i + 1, of: post.qs.length, loop: !!post.loop };
         slides.push({ kind: "quizq", ...base }, { kind: "quiza", ...base });
       });
       slides.push(PROMO_SLIDE);
@@ -585,7 +587,7 @@
     }
     if (post.t === "Q") {
       const ftag = { T: "#bibletrivia", F: "#finishtheverse", W: "#whosaidit", B: "#bookofthebible" }[post.f];
-      return `${post.ti} 🧠\n\n4 questions, with the answer right after each one. No Googling! Comment your score out of 4 👇\n\nSend this to the friend who thinks they know the Bible best.\n\nWant to know your Bible better? Scripture Spark lets you read the Bible together with a friend or your spouse. Search “Scripture Spark” in the App Store.\n\n${[...new Set([ftag, "#biblequiz", "#bibletrivia", "#bible", "#christian", "#jesus", "#scripturespark", "#christiantiktok"])].join(" ")}`;
+      return `${post.ti} 🧠\n\n4 questions, with the answer right after each one. No Googling!${post.loop ? " Bet you can't get #4 👀" : ""} Comment your score out of 4 👇\n\nSend this to the friend who thinks they know the Bible best.\n\nWant to know your Bible better? Scripture Spark lets you read the Bible together with a friend or your spouse. Search “Scripture Spark” in the App Store.\n\n${[...new Set([ftag, "#biblequiz", "#bibletrivia", "#bible", "#christian", "#jesus", "#scripturespark", "#christiantiktok"])].join(" ")}`;
     }
     if (post.t === "V") body = `${cap} 🔖\n\nSave this so it's here the next time you need it. Which one can you quote without looking? Comment the number.`;
     else if (post.t === "C") body = `${cap} 📖\n\nHow many of these have you already read? Comment your number. Save this for your next quiet time.`;

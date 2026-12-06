@@ -287,6 +287,13 @@ def build():
             qs = p["qs"]
             i = min(range(len(qs)), key=lambda j: (len(Qs[qs[j]]["q"].split()), j))
             p["qs"] = [qs[i]] + qs[:i] + qs[i + 1:]
+    # 2026-12-06 (owner: retention loops): on alternate days from LOOP_FROM the 16:00 quiz is a "loop" test: a dare on the
+    # cover ("Bet you can't get #4"), questions ordered shortest verse first to longest last, and "Next one's harder"
+    # on the answer slides. The other days stay as they are, so the nightly review compares the two in the same slot.
+    for p in posts:
+        if p["id"].startswith("Q:") and p["date"] >= LOOP_FROM and dt.date.fromisoformat(p["date"]).toordinal() % 2 == 1:
+            p["loop"] = True
+            p["qs"] = sorted(p["qs"], key=lambda q: (len(Qs[q]["q"].split()), p["qs"].index(q)))
     lib = {
         "meta": {"translation": "Berean Standard Bible (BSB)", "start": START.isoformat(), "days": len(schedule),
                  "built": dt.datetime.now().isoformat(timespec="minutes")},
@@ -412,6 +419,7 @@ def fresh_stack_titles(schedule, byid):
                     p["ti"] = free[0]
             seen[p["ti"]] = i
 
+LOOP_FROM = "2026-12-09"   # first day of the 16:00 "loop" quiz test (alternate days)
 SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with their shortest question
 QUIZ2_FROM = "2026-12-01"   # 2026-11-30 (owner: replicate winners): 12:00 = a second Finish the Verse quiz (Q2:<date>, schedule index 8)
 Q2_VARIANT_FROM = "2026-12-07"   # 2026-12-04 review: noon F quiz leads with the hook + its own kicker (12:00 and 16:00 had identical titles/captions)
