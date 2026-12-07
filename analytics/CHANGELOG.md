@@ -2,6 +2,21 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-06 (night review) · Christmas noon quizzes (12-19, 21, 23, 24, 25)
+- **Data (132 posts tracked, 126 with stats, metrics as of 12-06 ~10:51 CT; today's 12:00/16:00/19:00 not measured yet):** posts from the last 7 days drew **20,167** views (last 24 h: 1,485), up from 12,004 a night ago. Driver: 12-05 12:00 Finish the Verse **7,142** (11.1 s avg watch), the account's 2nd-best post ever. Top 8 days: that 7,142, 12-01 12:00 F 2,784, KC "Chapters for work, money, and everything in between" 1,688. Bottom (1+ day old): 12-02 noon F 57, "Lost Your Spouse" chapters 79, 12-03 19:00 "Feel Stuck" chapters 103. First app story (12-05 19:00) 345 views, ~2.5x the old 19:00 list median (~138); stack "Save these for a heavy week" (12-05 21:00) 976.
+- **Problem:** every Christmas pin in gen.py (P/C/V:christmas, V:prophecies) lands in schedule index 1, which nobody posts since the noon quiz took over (12-01). As scheduled, the account would post nothing about Christmas on 12-24 or 12-25. Cross-channel signal: the owner's nativity myth-buster video is #2 on Instagram (1,380) and did 1,287 on YouTube.
+- **Change (quiz/christmas.txt, quiz.py, gen.py `XMAS_*`, engine.js caption):** 20 Christmas-story Finish the Verse questions (Luke 2, Matthew 1-2, Isaiah 7/9, Micah 5:2, John 1, Galatians 4:4, 2 Cor 9:15; quiz.py 0 problems; flagged `xmas`, kept out of the regular rotation). On 12-19, 12-21, 12-23, 12-24 and 12-25 the noon quiz uses them, titled "Can you finish all 4 without looking? Christmas Bible verses" (winning hook first, "Christmas" for search), hashtags #finishtheverse #christmas #biblequiz ... Checked: schedule identical; only quizzes from 12-19 change (the F cycle shifts; nothing published or queued touched); Q2:2026-12-19 and 12-24 rendered and checked. The noon title test (12-07..12-13) and the 16:00 loop test are untouched.
+- **Research:** none new tonight; the decision rests on our schedule gap plus the Christmas reel results on the other channels.
+- **Not changed:** tonight's auto tuning step (from 12-09: KC 3.0, KV 1.5, V 0.3, C 0.35, P 0.15; F 3.0, B 1.2, T/W 0.15).
+- **Watch:** the 5 Christmas noon quizzes vs noon F median (~220 for 12-01..12-05); comments/shares.
+- **Judge after:** 2026-12-27.
+- **Verdict:** pending.
+- **Past entries:** 2026-11-30 owner changes (judge 12-07): noon quiz **kept**: noon F 12-01..12-05 = 2,784 / 57 / 171 / 220 / 7,142 (median 220, two breakouts) vs the old noon list median ~110-121. 2026-12-03 app story (judge 12-12): early, 345 on the first post vs ~138.
+
+### YouTube (2026-12-06 night)
+- Ours (metrics as of 12-06 17:23 CT): "He is coming" (lift 0.55) 3,379; "Joy is coming" (lift 0.30) 1,283; "Today, choose peace over being right" (word rays 0.30) 1,204; "Rest well" (lift 0.30) 1,192; "Your body is not your enemy" (word rays 0.30) 1,156; "God is your refuge" (word golden 0.55) 1,076; "Small steps" (lift 0.55) 844; "God sees your faithfulness" (word night 0.30, 07:10) 682 after ~10 h; "Rest day" (lift 0.30, 17:15) 47 minutes after posting. Lift median 1,192 vs word 1,076. Overlay 0.30 median 1,174 vs 0.55 960 (0.55 has the 3,379 outlier). Rays 0.30 leads the word backgrounds (1,180 median over 2); night has 1 young post, dawn none yet. No change tonight; test runs to 12-11, tuning file from 12-12.
+- Owner's hand-posted Shorts (14 days): skeleton story 1,779, Amen 1,353, storm 1,342, waiting 1,289, nativity 1,287, self-talk 1,274 (and a 0 duplicate), didn't-stop-loving-God 1,234, Gideon 1,047 (~8 h).
+
 ## 2026-12-06 (owner session) · 16:00 quiz "loop" test (problem -> answer -> bigger problem)
 - Owner idea from retention research: open a loop, close it fast, open a bigger one. Quizzes already loop (question -> answer); the test stretches it.
 - From 2026-12-09, on alternate days (12-09, 12-11, 12-13, ...), the 16:00 quiz gets: "Bet you can't get #4." on the cover and in the caption; questions ordered shortest verse first to longest last; answer slides say "Next one's harder" / "Last one. The hardest". Other days unchanged. No stats or claims invented (a dare, not a number).

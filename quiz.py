@@ -3,6 +3,7 @@
 Formats (one question per line, '#' comments):
   trivia.txt  question | correct | wrong | wrong | wrong | reference | check & check
   finish.txt  reference | missing word | wrong | wrong | wrong
+  christmas.txt  same as finish.txt (Christmas noon quizzes only)
   who.txt     reference | exact quote | speaker | wrong | wrong | wrong | name [@ context reference]
   book.txt    reference
 
@@ -105,7 +106,9 @@ def load():
         return next((i for i, l in enumerate(raw, 1) if l.startswith("#@next-cycle")), None)
 
     f_late = _late_line("finish.txt")
-    for where, p in _lines("finish.txt"):
+    # 2026-12-06 review: christmas.txt = Christmas-story Finish the Verse questions, same format as finish.txt.
+    # Flagged "xmas": gen.py keeps them out of the regular F rotation and uses them only for the Christmas noon quizzes.
+    for where, p in [x for x in _lines("finish.txt")] + [x for x in _lines("christmas.txt")]:
         if len(p) != 5:
             problems.append(f"{where}: needs 5 fields, has {len(p)}"); continue
         ref, word, w1, w2, w3 = p
@@ -125,7 +128,9 @@ def load():
         qid = "F" + format(_h(lab + word), "x")
         opts, a = _order(qid, word, [w1, w2, w3])
         rec = {"f": "F", "q": qtext, "o": opts, "a": a, "r": lab, "p": disp, "hl": word, "hlpos": m.start()}
-        if f_late and int(where.rsplit(":", 1)[1]) > f_late:
+        if where.startswith("christmas.txt"):
+            rec["xmas"] = True
+        elif f_late and int(where.rsplit(":", 1)[1]) > f_late:
             rec["late"] = True
         add(qid, where, rec)
 

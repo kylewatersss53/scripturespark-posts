@@ -587,7 +587,7 @@
     }
     if (post.t === "Q") {
       const ftag = { T: "#bibletrivia", F: "#finishtheverse", W: "#whosaidit", B: "#bookofthebible" }[post.f];
-      return `${post.ti} 🧠\n\n4 questions, with the answer right after each one. No Googling!${post.loop ? " Bet you can't get #4 👀" : ""} Comment your score out of 4 👇\n\nSend this to the friend who thinks they know the Bible best.\n\nWant to know your Bible better? Scripture Spark lets you read the Bible together with a friend or your spouse. Search “Scripture Spark” in the App Store.\n\n${[...new Set([ftag, "#biblequiz", "#bibletrivia", "#bible", "#christian", "#jesus", "#scripturespark", "#christiantiktok"])].join(" ")}`;
+      return `${post.ti} 🧠\n\n4 questions, with the answer right after each one. No Googling!${post.loop ? " Bet you can't get #4 👀" : ""} Comment your score out of 4 👇\n\nSend this to the friend who thinks they know the Bible best.\n\nWant to know your Bible better? Scripture Spark lets you read the Bible together with a friend or your spouse. Search “Scripture Spark” in the App Store.\n\n${[...new Set([ftag, ...(post.xmas ? ["#christmas", "#biblequiz"] : ["#biblequiz", "#bibletrivia"]), "#bible", "#christian", "#jesus", "#scripturespark", "#christiantiktok"])].join(" ")}`;
     }
     if (post.t === "V") body = `${cap} 🔖\n\nSave this so it's here the next time you need it. Which one can you quote without looking? Comment the number.`;
     else if (post.t === "C") body = `${cap} 📖\n\nHow many of these have you already read? Comment your number. Save this for your next quiet time.`;

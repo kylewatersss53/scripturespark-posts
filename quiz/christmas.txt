@@ -1,0 +1,24 @@
+# Christmas Finish the Verse (2026-12-06 nightly review). Same format as finish.txt:
+# reference | missing word (as it appears in the BSB text) | wrong | wrong | wrong
+# Used only by the Christmas noon quizzes (gen.py XMAS_Q2_DAYS); never in the regular rotation.
+
+Luke 2:11 | Savior | King | Shepherd | Prophet
+Luke 2:14 | highest | heavens | world | morning
+Isaiah 9:6 | Peace | Glory | Light | Kings
+Luke 2:7 | manger | stable | cradle | basket
+Luke 2:10 | joy | hope | peace | light
+Matthew 1:23 | Immanuel | Messiah | Redeemer | Wonderful
+Matthew 1:21 | sins | enemies | fears | troubles
+Matthew 2:10 | rejoiced | knelt | wept | sang
+Matthew 2:2 | star | light | sign | angel
+John 1:14 | flesh | light | man | life
+Luke 2:19 | pondered | prayed | whispered | sang
+Isaiah 7:14 | sign | gift | light | word
+Micah 5:2 | Bethlehem | Nazareth | Jerusalem | Galilee
+Luke 2:12 | swaddling | linen | woolen | purple
+Isaiah 9:2 | darkness | silence | sorrow | exile
+John 1:5 | Light | Word | Truth | Spirit
+2 Corinthians 9:15 | indescribable | unfailing | eternal | perfect
+Luke 1:30 | favor | grace | mercy | peace
+Galatians 4:4 | Son | Spirit | Word | angel
+Luke 2:20 | shepherds | angels | wise men | crowds

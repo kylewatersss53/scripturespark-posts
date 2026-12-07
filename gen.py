@@ -423,6 +423,9 @@ LOOP_FROM = "2026-12-09"   # first day of the 16:00 "loop" quiz test (alternate 
 SHORT_FIRST_FROM = "2026-12-01"   # first day Finish the Verse quizzes open with their shortest question
 QUIZ2_FROM = "2026-12-01"   # 2026-11-30 (owner: replicate winners): 12:00 = a second Finish the Verse quiz (Q2:<date>, schedule index 8)
 Q2_VARIANT_FROM = "2026-12-07"   # 2026-12-04 review: noon F quiz leads with the hook + its own kicker (12:00 and 16:00 had identical titles/captions)
+XMAS_FROM = "2026-12-19"   # 2026-12-06 review: Christmas noon quizzes (quiz/christmas.txt) on these month-days each year
+XMAS_Q2_DAYS = {"12-19", "12-21", "12-23", "12-24", "12-25"}
+XMAS_KICKER = "Christmas Bible verses"
 Q2_KICKERS = ["Famous Bible verses", "Bible verses you've heard all your life", "Verses you should know by heart",
               "The Bible verses everyone quotes"]
 DISTINCT_ANSWERS_FROM = "2026-12-06"   # 2026-12-03 review: a topic quiz never repeats an answer word (same first 4 letters)
@@ -472,13 +475,25 @@ def add_quiz(posts, schedule, Qs, hist=()):
     """One quiz post per day. Each style's questions cycle in shuffled order, so a question
     only repeats after its whole pool has been used; no two questions in a post share a verse."""
     rng = random.Random(23)
-    pools = {f: sorted(k for k, q in Qs.items() if q["f"] == f and not q.get("late")) for f in "TFWB"}
+    pools = {f: sorted(k for k, q in Qs.items() if q["f"] == f and not q.get("late") and not q.get("xmas")) for f in "TFWB"}
     # 2026-11-25: questions added later ("late", see quiz.py) join only cycles built from LATE_FROM on,
     # so the cycles already in progress (and every quiz before) keep exactly the same questions.
     late = {f: sorted(k for k, q in Qs.items() if q["f"] == f and q.get("late")) for f in "TFWB"}
     queues = {f: [] for f in pools}
     today = [None]
     q2 = []
+    xmas = sorted(k for k, q in Qs.items() if q.get("xmas"))
+    xq = []
+
+    def take_xmas():
+        out = []
+        while len(out) < 4:
+            if not xq:
+                cyc = xmas[:]; rng.shuffle(cyc); xq.extend(cyc)
+            qid = xq.pop(0)
+            if qid not in out and all(Qs[qid]["r"] != Qs[o]["r"] for o in out):
+                out.append(qid)
+        return out
 
     def take(f):
         out, skipped = [], []
@@ -511,7 +526,14 @@ def add_quiz(posts, schedule, Qs, hist=()):
         pid = f"Q:{d}"
         posts.append({"id": pid, "t": "Q", "date": d, "f": f, "qs": take(f), "ti": ti, "kick": kicker, "head": head})
         day.append(pid)
-        if d >= QUIZ2_FROM:   # noon quiz: always Finish the Verse (every breakout over 3,000 views was F), same F cycle so no repeats
+        if d >= XMAS_FROM and d[5:] in XMAS_Q2_DAYS and xmas:
+            # 2026-12-06 review: every Christmas pin (lists, plans, verses) sits in the unposted index-1 slot since the
+            # noon quiz took over, so the account had no Christmas post at all. These days the noon quiz is a
+            # Christmas Finish the Verse (quiz/christmas.txt) with the winning hook. The F cycle is not consumed.
+            h2 = QUIZ_TITLES["F"][0][1]
+            q2.append({"id": f"Q2:{d}", "t": "Q", "date": d, "f": "F", "qs": take_xmas(), "ti": f"{h2} {XMAS_KICKER}",
+                       "kick": XMAS_KICKER, "head": h2, "xmas": True})
+        elif d >= QUIZ2_FROM:   # noon quiz: always Finish the Verse (every breakout over 3,000 views was F), same F cycle so no repeats
             k2, h2 = pick(QUIZ_TITLES["F"], "Q2" + d)
             ti2 = f"{k2}: {h2}"
             if d >= Q2_VARIANT_FROM:   # 2026-12-04 review: noon no longer repeats the 16:00 caption word for word
