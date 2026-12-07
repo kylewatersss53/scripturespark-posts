@@ -10,6 +10,13 @@ Read `CLAUDE.md` first. It describes the pipeline, the validators and the rules 
 ## App stories (owner, 2026-12-03)
 19:00 is the "my wife and I" app story (`story/app_stories.txt`), the format meant to turn views into downloads. Judge it on downloads as well as views when the owner shares download numbers. You may write new stories in the same honest voice (the owner's real experience; no invented results, numbers or testimonials; only features the app has: reading the same chapter together, a shared streak, Discuss Together, Today's Reflection, 14-day plans) and drop angles that lose.
 
+## Retention lessons (owner, 2026-12-07)
+From the owner's own Shorts on the YouTube channel (YouTube Studio data):
+- **A surprising Bible story hooks hard.** "He touched a skeleton" (2 Kings 13: a dead man touches Elisha's bones and comes back to life), 0:31: about 159% retention at 0:03 (people rewatching the start), over 100% for the first 12 s, about 85% until the end card, 54.8% stayed to watch. Pattern: a shocking hook in the first second, fast pace, problem then answer, a story people already believe and want affirmed.
+- **No "comment Amen" tail on screen.** The big drop came when the video turned to "if you believe this, comment Amen". A call to action as its own closing segment costs the loop and the retention that would have let it spread. Put comment prompts in the caption or a pinned comment, never as an extra ending in the video or slides.
+- **But a simple faith prompt does bring engagement** ("You've said this word your whole life… comment AMEN" got ~1,475 views). Keep the ask; move it off the screen.
+Apply this to our formats: no on-screen CTA endings in videos (our Shorts have none; keep it that way); on carousels the app promo slide stays last (it's the point of the post), but don't add extra "comment below" slides. Consider testing "surprising true Bible story" hooks (always BSB-verified, story told straight from the text) when choosing new formats.
+
 ## 1. Look back
 - `git pull`, then `python3 perf.py report` and read `analytics/REPORT.md`. Also skim `analytics/performance.csv` for the posts behind the numbers.
 - Read `analytics/CHANGELOG.md`. For each change made 1–3 weeks ago, compare the metric it was meant to move (same slot or format, before vs after). Write the verdict under that entry: **kept** (it helped), **reverted** (it hurt; undo it), or **inconclusive** (not enough posts yet; keep watching).
