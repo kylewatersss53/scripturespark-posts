@@ -1,17 +1,17 @@
 # YouTube Shorts report
 
-10 posts. Views keep growing for days; compare medians of 3+ posts.
+12 posts. Views keep growing for days; compare medians of 3+ posts.
 
 ## By video type
 | group | posts | median views | best |
 |---|---|---|---|
-| lift | 5 | 1192 | 3379 |
-| word | 5 | 1076 | 1204 |
+| lift | 6 | 1018 | 3379 |
+| word | 6 | 879 | 1204 |
 
 ## By background (word videos)
 | group | posts | median views | best |
 |---|---|---|---|
-| rays | 2 | 1180 | 1204 |
+| rays | 3 | 1156 | 1204 |
 | night | 1 | 682 | 682 |
 | golden | 2 | 538 | 1076 |
 
@@ -19,7 +19,7 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | 0.3 | 6 | 1174 | 1283 |
-| 0.55 | 4 | 960 | 3379 |
+| 0.55 | 6 | 422 | 3379 |
 
 ## By background + overlay (word videos)
 | group | posts | median views | best |
@@ -27,12 +27,13 @@
 | rays 0.3 | 2 | 1180 | 1204 |
 | night 0.3 | 1 | 682 | 682 |
 | golden 0.55 | 2 | 538 | 1076 |
+| rays 0.55 | 1 | 0 | 0 |
 
 ## By slot
 | group | posts | median views | best |
 |---|---|---|---|
-| lf | 5 | 1192 | 3379 |
-| w1 | 4 | 1116 | 1204 |
+| w1 | 5 | 1076 | 1204 |
+| lf | 6 | 1018 | 3379 |
 | w2 | 1 | 0 | 0 |
 
 ## By posting hour
@@ -41,8 +42,8 @@
 | 16:00 | 4 | 1238 | 3379 |
 | 12:00 | 1 | 1156 | 1156 |
 | 06:00 | 2 | 1140 | 1204 |
-| 07:00 | 1 | 682 | 682 |
-| 17:00 | 1 | 47 | 47 |
+| 07:00 | 2 | 341 | 682 |
+| 17:00 | 2 | 24 | 47 |
 | 14:00 | 1 | 0 | 0 |
 
 ## By weekday
@@ -53,10 +54,13 @@
 | Wed | 3 | 1156 | 1283 |
 | Sat | 2 | 960 | 1076 |
 | Sun | 2 | 364 | 682 |
+| Mon | 2 | 0 | 0 |
 
 ## All posts (newest first)
 | date | time | slot | bg | overlay | title | views | likes | avg watch |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-07 | 17:35 | lf | bible | 0.55 | New week | 0 | 0 |  |
+| 2026-12-07 | 07:30 | w1 | rays | 0.55 | There is a way through this | 0 | 0 |  |
 | 2026-12-06 | 17:15 | lf | bible | 0.3 | Rest day | 47 | 6 |  |
 | 2026-12-06 | 07:10 | w1 | night | 0.3 | God sees your faithfulness | 682 | 54 |  |
 | 2026-12-05 | 16:55 | lf | bible | 0.55 | Small steps | 844 | 84 |  |
