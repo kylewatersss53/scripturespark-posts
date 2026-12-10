@@ -6,6 +6,8 @@
 # @id | hook (cover slide; also the caption's first line and the TikTok title)
 # - one slide of text (3-6 of them)
 # > caption question (one line, ends the caption's first paragraph)
+# A story added later ends its @ line with "| from YYYY-MM-DD": it joins only cycles that start on or after that
+# day, so stories already published never move.
 
 @origin | My wife and I kept saying we'd read the Bible more. Here's what actually worked.
 - We'd do really well for a few days.
@@ -54,3 +56,11 @@
 - If one of you misses a day, the other reads it out loud tomorrow.
 - Scripture Spark keeps you on the same chapter and keeps your streak going.
 > Who are you starting with? Tag them.
+
+@seven_dare | Couples: can you read the Bible together 7 days in a row? | from 2026-12-17
+- Day 1 is easy. The middle of the week is where we used to fall off.
+- The rules: one chapter a day. The same chapter. Both of you.
+- After you read, each answer a question, then unlock each other's answer.
+- Miss a day? Don't quit. Pick it back up together the next day.
+- My wife and I built Scripture Spark to help us keep going.
+> Who are you taking the challenge with? Tag them.

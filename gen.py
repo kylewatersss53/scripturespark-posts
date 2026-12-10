@@ -440,8 +440,10 @@ def load_app_stories():
     for line in open(os.path.join(HERE, "story", "app_stories.txt"), encoding="utf-8"):
         line = line.rstrip("\n")
         if line.startswith("@"):
-            sid, hook = [x.strip() for x in line[1:].split("|", 1)]
-            cur = {"s": sid, "ti": hook, "sl": [], "ask": ""}; out.append(cur)
+            parts = [x.strip() for x in line[1:].split("|")]
+            sid, hook = parts[0], parts[1]
+            frm = next((p[5:].strip() for p in parts[2:] if p.startswith("from ")), "")
+            cur = {"s": sid, "ti": hook, "sl": [], "ask": "", "from": frm}; out.append(cur)
         elif cur and line.startswith("- "):
             cur["sl"].append(line[2:].strip())
         elif cur and line.startswith("> "):
@@ -454,7 +456,8 @@ def load_app_stories():
 
 def add_app_stories(posts, schedule):
     """One app story a day from APP_STORY_FROM, appended as schedule index 9 (days from QUIZ2_FROM have 9 entries).
-    Stories cycle in a shuffled order without repeats; new stories join the next cycle."""
+    Stories cycle in a shuffled order without repeats. A story marked "| from YYYY-MM-DD" joins only cycles that
+    start on or after that day, so adding one never reshuffles a cycle that is already published."""
     stories = load_app_stories()
     rng = random.Random(53); order = []
     for i, day in enumerate(schedule):
@@ -462,7 +465,15 @@ def add_app_stories(posts, schedule):
         if d < APP_STORY_FROM:
             continue
         if not order:
-            order = list(range(len(stories))); rng.shuffle(order)
+            order = [j for j, x in enumerate(stories) if not x["from"]]; rng.shuffle(order)
+            order += [j for j, x in enumerate(stories) if x["from"] and x["from"] <= d]
+            late = order[len([x for x in stories if not x["from"]]):]
+            if late:   # 2026-12-09: dated stories take random places in the cycle (the undated order stays as before)
+                base = order[:len(order) - len(late)]
+                r2 = random.Random(f"{d}-late")
+                for j in late:
+                    base.insert(r2.randint(0, len(base)), j)
+                order = base
         x = stories[order.pop(0)]
         pid = f"A:{d}"
         posts.append({"id": pid, "t": "A", "date": d, "s": x["s"], "ti": x["ti"], "sl": x["sl"], "ask": x["ask"]})
