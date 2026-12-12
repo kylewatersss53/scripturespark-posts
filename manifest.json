@@ -1,0 +1,83 @@
+[
+ {
+  "key": "2026-12-10-w1",
+  "date": "2026-12-10",
+  "time": "08:30",
+  "slot": "w1",
+  "bg": "golden",
+  "overlay": 0.3,
+  "kind": "word",
+  "title": "Slow down and be still",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Psalm 46:10",
+  "opener": "Slow down and be still.",
+  "video": "2026-12-10-w1/video.mp4"
+ },
+ {
+  "key": "2026-12-10-lf",
+  "date": "2026-12-10",
+  "time": "18:35",
+  "slot": "lf",
+  "bg": "bible",
+  "overlay": 0.3,
+  "kind": "lift",
+  "title": "Lay it down",
+  "text": "You weren't made to carry all of this by yourself. Lay it down.",
+  "description": "#shorts #god #jesus #faith #christian #encouragement #hope #godsays #scripturespark",
+  "video": "2026-12-10-lf/video.mp4"
+ },
+ {
+  "key": "2026-12-11-w1",
+  "date": "2026-12-11",
+  "time": "08:50",
+  "slot": "w1",
+  "bg": "dawn",
+  "overlay": 0.55,
+  "kind": "word",
+  "title": "God fights for you",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Exodus 14:14",
+  "opener": "God fights for you.",
+  "video": "2026-12-11-w1/video.mp4"
+ },
+ {
+  "key": "2026-12-11-lf",
+  "date": "2026-12-11",
+  "time": "18:55",
+  "slot": "lf",
+  "bg": "bible",
+  "overlay": 0.55,
+  "kind": "lift",
+  "title": "Light in the dark",
+  "text": "The nights are long this month. The Light still came into the darkness.",
+  "description": "#shorts #god #jesus #faith #christian #encouragement #hope #godsays #scripturespark",
+  "video": "2026-12-11-lf/video.mp4"
+ },
+ {
+  "key": "2026-12-12-w1",
+  "date": "2026-12-12",
+  "time": "09:10",
+  "slot": "w1",
+  "bg": "rays",
+  "overlay": 0.3,
+  "kind": "word",
+  "title": "He will finish what He started in you",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Philippians 1:6",
+  "opener": "He will finish what He started in you.",
+  "video": "2026-12-12-w1/video.mp4"
+ },
+ {
+  "key": "2026-12-12-lf",
+  "date": "2026-12-12",
+  "time": "19:15",
+  "slot": "lf",
+  "bg": "bible",
+  "overlay": 0.3,
+  "kind": "lift",
+  "title": "Breathe",
+  "text": "Breathe. God is bigger than what you're worried about today.",
+  "description": "#shorts #god #jesus #faith #christian #encouragement #hope #godsays #scripturespark",
+  "video": "2026-12-12-lf/video.mp4"
+ }
+]
