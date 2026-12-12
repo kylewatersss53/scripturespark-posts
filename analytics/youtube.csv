@@ -1,19 +1,21 @@
 buffer_id,key,date,time,weekday,slot,kind,bg,overlay,title,views,likes,comments,shares,avg_watch_sec,metrics_updated
-6b105d77bf816da50706eb68,2026-12-02-w1,2026-12-02,12:03,Wed,w1,word,rays,0.3,Your body is not your enemy,1157,81,1,0,,2026-12-10T04:52:01.313Z
+6b105d77bf816da50706eb68,2026-12-02-w1,2026-12-02,12:03,Wed,w1,word,rays,0.3,Your body is not your enemy,1157,81,1,0,,2026-12-11T07:17:25.630Z
 6b105d9831ffad8380f7ecaa,2026-12-02-w2,2026-12-02,14:00,Wed,w2,word,golden,0.55,Keep your eyes on Jesus,0,0,0,0,,2026-12-02T20:03:04.456Z
-6b105d9c7a7c298e2e5bf782,2026-12-02-lf,2026-12-02,16:30,Wed,lf,lift,bible,0.3,Joy is coming,1283,143,4,0,,2026-12-10T04:52:01.313Z
-6b105ec89413c837ec007904,2026-12-03-lf,2026-12-03,16:30,Thu,lf,lift,bible,0.55,He is coming,3362,186,5,0,,2026-12-10T04:52:01.313Z
-6b1227ee2171fcbd6b020a67,2026-12-04-w1,2026-12-04,06:30,Fri,w1,word,rays,0.3,"Today, choose peace over being right",1205,83,2,0,,2026-12-10T04:52:01.313Z
-6b1227ef714919c4a85e6d72,2026-12-04-lf,2026-12-04,16:35,Fri,lf,lift,bible,0.3,Rest well,1193,53,0,0,,2026-12-10T04:52:01.313Z
-6b13795d791eaf0af244ebdf,2026-12-05-w1,2026-12-05,06:50,Sat,w1,word,golden,0.55,God is your refuge,1142,116,1,0,,2026-12-10T04:52:01.313Z
-6b13795deaa13026b631584d,2026-12-05-lf,2026-12-05,16:55,Sat,lf,lift,bible,0.55,Small steps,957,91,0,0,,2026-12-10T04:52:01.313Z
-6b14caec1c202fc1dc47c62c,2026-12-06-w1,2026-12-06,07:10,Sun,w1,word,night,0.3,God sees your faithfulness,1007,67,2,0,,2026-12-10T04:52:01.313Z
-6b14caec6f7991d6c5061530,2026-12-06-lf,2026-12-06,17:15,Sun,lf,lift,bible,0.3,Rest day,975,63,0,0,,2026-12-10T04:52:01.313Z
-6b161cdcc54b0ff2c97832b7,2026-12-07-w1,2026-12-07,07:30,Mon,w1,word,rays,0.55,There is a way through this,1063,79,0,0,,2026-12-10T04:52:01.313Z
-6b161cdd1a952c2c38410d2a,2026-12-07-lf,2026-12-07,17:35,Mon,lf,lift,bible,0.55,New week,1207,114,5,0,,2026-12-10T04:52:01.313Z
-6b176dd2ca111b1e87213104,2026-12-08-w1,2026-12-08,07:50,Tue,w1,word,dawn,0.3,Take your thoughts captive today,203,11,0,0,,2026-12-10T04:52:01.313Z
-6b176dd3ca111b1e87213144,2026-12-08-lf,2026-12-08,17:55,Tue,lf,lift,bible,0.3,Prepare your heart,749,51,1,0,,2026-12-10T04:52:01.313Z
-6b18c01b6c8b830c75ee904c,2026-12-09-w1,2026-12-09,08:10,Wed,w1,word,night,0.55,Forgiveness will set you free,449,28,0,0,,2026-12-10T04:52:01.312Z
-6b18c01c9deff8d778dbf0ba,2026-12-09-lf,2026-12-09,18:15,Wed,lf,lift,bible,0.55,Quiet doesn't mean absent,476,50,0,0,,2026-12-10T04:52:01.312Z
-6b1a114f6ff2a3f273cf1bbc,2026-12-10-w1,2026-12-10,08:30,Thu,w1,word,golden,0.3,Slow down and be still,0,0,0,0,,2026-12-10T14:32:26.147Z
-6b1a11506ff2a3f273cf1bbd,2026-12-10-lf,2026-12-10,18:35,Thu,lf,lift,bible,0.3,Lay it down,0,0,0,0,,2026-12-11T00:36:32.432Z
+6b105d9c7a7c298e2e5bf782,2026-12-02-lf,2026-12-02,16:30,Wed,lf,lift,bible,0.3,Joy is coming,1283,143,4,0,,2026-12-11T07:17:25.630Z
+6b105ec89413c837ec007904,2026-12-03-lf,2026-12-03,16:30,Thu,lf,lift,bible,0.55,He is coming,3362,186,5,0,,2026-12-11T07:17:25.630Z
+6b1227ee2171fcbd6b020a67,2026-12-04-w1,2026-12-04,06:30,Fri,w1,word,rays,0.3,"Today, choose peace over being right",1205,83,2,0,,2026-12-11T07:17:25.630Z
+6b1227ef714919c4a85e6d72,2026-12-04-lf,2026-12-04,16:35,Fri,lf,lift,bible,0.3,Rest well,1193,53,0,0,,2026-12-11T07:17:25.630Z
+6b13795d791eaf0af244ebdf,2026-12-05-w1,2026-12-05,06:50,Sat,w1,word,golden,0.55,God is your refuge,1142,116,1,0,,2026-12-11T07:17:25.630Z
+6b13795deaa13026b631584d,2026-12-05-lf,2026-12-05,16:55,Sat,lf,lift,bible,0.55,Small steps,957,91,0,0,,2026-12-11T07:17:25.630Z
+6b14caec1c202fc1dc47c62c,2026-12-06-w1,2026-12-06,07:10,Sun,w1,word,night,0.3,God sees your faithfulness,1008,67,2,0,,2026-12-11T07:17:25.630Z
+6b14caec6f7991d6c5061530,2026-12-06-lf,2026-12-06,17:15,Sun,lf,lift,bible,0.3,Rest day,976,63,0,0,,2026-12-11T07:17:25.630Z
+6b161cdcc54b0ff2c97832b7,2026-12-07-w1,2026-12-07,07:30,Mon,w1,word,rays,0.55,There is a way through this,1103,79,0,0,,2026-12-11T07:17:25.630Z
+6b161cdd1a952c2c38410d2a,2026-12-07-lf,2026-12-07,17:35,Mon,lf,lift,bible,0.55,New week,1215,114,5,0,,2026-12-11T07:17:25.630Z
+6b176dd2ca111b1e87213104,2026-12-08-w1,2026-12-08,07:50,Tue,w1,word,dawn,0.3,Take your thoughts captive today,221,12,0,0,,2026-12-11T07:17:25.630Z
+6b176dd3ca111b1e87213144,2026-12-08-lf,2026-12-08,17:55,Tue,lf,lift,bible,0.3,Prepare your heart,883,60,1,0,,2026-12-11T07:17:25.629Z
+6b18c01b6c8b830c75ee904c,2026-12-09-w1,2026-12-09,08:10,Wed,w1,word,night,0.55,Forgiveness will set you free,644,41,0,0,,2026-12-11T07:17:25.629Z
+6b18c01c9deff8d778dbf0ba,2026-12-09-lf,2026-12-09,18:15,Wed,lf,lift,bible,0.55,Quiet doesn't mean absent,1041,102,0,0,,2026-12-11T07:17:25.629Z
+6b1a114f6ff2a3f273cf1bbc,2026-12-10-w1,2026-12-10,08:30,Thu,w1,word,golden,0.3,Slow down and be still,115,9,0,0,,2026-12-11T07:17:25.629Z
+6b1a11506ff2a3f273cf1bbd,2026-12-10-lf,2026-12-10,18:35,Thu,lf,lift,bible,0.3,Lay it down,86,5,0,0,,2026-12-11T07:17:25.629Z
+6b1b6260ac1d802c2be9bb88,2026-12-11-w1,2026-12-11,08:50,Fri,w1,word,dawn,0.55,God fights for you,0,0,0,0,,2026-12-11T14:51:33.370Z
+6b1b6261a46e408d2099e3d0,2026-12-11-lf,2026-12-11,18:55,Fri,lf,lift,bible,0.55,Light in the dark,0,0,0,0,,2026-12-12T00:56:26.867Z
