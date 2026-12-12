@@ -7,7 +7,8 @@
 # - one slide of text (3-6 of them)
 # > caption question (one line, ends the caption's first paragraph)
 # A story added later ends its @ line with "| from YYYY-MM-DD": it joins only cycles that start on or after that
-# day, so stories already published never move.
+# day, so stories already published never move. "| until YYYY-MM-DD" retires a story after that day (2026-12-11:
+# the three "explainer" angles drew 69-115 views vs 347-942 for the story/challenge angles).
 
 @origin | My wife and I kept saying we'd read the Bible more. Here's what actually worked.
 - We'd do really well for a few days.
@@ -17,7 +18,7 @@
 - So we built a way to read one chapter a day together, answer a couple of questions, and see each other's answers.
 > Do you read the Bible with your spouse or a friend?
 
-@why_quit | Why couples stop reading the Bible together (and what helped us)
+@why_quit | Why couples stop reading the Bible together (and what helped us) | until 2026-12-13
 - Reason 1: no plan. You open it and don't know where to start.
 - Reason 2: different schedules. One of you reads, the other forgets.
 - Reason 3: nobody notices when you stop.
@@ -25,7 +26,7 @@
 - We built Scripture Spark around those three things.
 > Which one is you? Comment 1, 2 or 3.
 
-@pov | POV: you and your spouse finally have a Bible routine
+@pov | POV: you and your spouse finally have a Bible routine | until 2026-12-13
 - Same chapter. Same day.
 - A streak neither of you wants to break.
 - A couple of questions, then you unlock each other's answers.
@@ -41,7 +42,7 @@
 - That's why my wife and I built Scripture Spark.
 > Are you team alone or team together?
 
-@wish_knew | What my wife and I wish we'd known before reading the Bible together
+@wish_knew | What my wife and I wish we'd known before reading the Bible together | until 2026-12-13
 - Start small. One chapter is plenty.
 - Pick the same time every day.
 - Don't skip the talking part. That's where it sticks.
@@ -64,3 +65,11 @@
 - Miss a day? Don't quit. Pick it back up together the next day.
 - My wife and I built Scripture Spark to help us keep going.
 > Who are you taking the challenge with? Tag them.
+
+@john_dare | Couples: can you read the whole Gospel of John together without missing a day? | from 2026-12-14
+- 21 chapters. One a day. Three weeks.
+- The rules: the same chapter, the same day, both of you.
+- After you read, each answer a question, then unlock each other's answer.
+- The hard part isn't the reading. It's day 9, when life gets busy.
+- That's where my wife and I used to fall off. So we built Scripture Spark to keep us going together.
+> Who are you reading John with? Tag them.

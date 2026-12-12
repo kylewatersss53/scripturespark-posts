@@ -443,7 +443,8 @@ def load_app_stories():
             parts = [x.strip() for x in line[1:].split("|")]
             sid, hook = parts[0], parts[1]
             frm = next((p[5:].strip() for p in parts[2:] if p.startswith("from ")), "")
-            cur = {"s": sid, "ti": hook, "sl": [], "ask": "", "from": frm}; out.append(cur)
+            until = next((p[6:].strip() for p in parts[2:] if p.startswith("until ")), "")
+            cur = {"s": sid, "ti": hook, "sl": [], "ask": "", "from": frm, "until": until}; out.append(cur)
         elif cur and line.startswith("- "):
             cur["sl"].append(line[2:].strip())
         elif cur and line.startswith("> "):
@@ -464,10 +465,17 @@ def add_app_stories(posts, schedule):
         d = (START + dt.timedelta(i)).isoformat()
         if d < APP_STORY_FROM:
             continue
+        # 2026-12-11: a story marked "| until YYYY-MM-DD" is retired after that day (skipped in the running cycle,
+        # left out of new ones); days up to that date keep exactly the order they had.
+        live = lambda x: not x["until"] or d <= x["until"]
+        while order and not live(stories[order[0]]):
+            order.pop(0)
         if not order:
             order = [j for j, x in enumerate(stories) if not x["from"]]; rng.shuffle(order)
-            order += [j for j, x in enumerate(stories) if x["from"] and x["from"] <= d]
-            late = order[len([x for x in stories if not x["from"]]):]
+            order = [j for j in order if live(stories[j])]
+            n_undated = len(order)
+            order += [j for j, x in enumerate(stories) if x["from"] and x["from"] <= d and live(x)]
+            late = order[n_undated:]
             if late:   # 2026-12-09: dated stories take random places in the cycle (the undated order stays as before)
                 base = order[:len(order) - len(late)]
                 r2 = random.Random(f"{d}-late")
