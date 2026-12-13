@@ -444,7 +444,9 @@ def load_app_stories():
             sid, hook = parts[0], parts[1]
             frm = next((p[5:].strip() for p in parts[2:] if p.startswith("from ")), "")
             until = next((p[6:].strip() for p in parts[2:] if p.startswith("until ")), "")
-            cur = {"s": sid, "ti": hook, "sl": [], "ask": "", "from": frm, "until": until}; out.append(cur)
+            cur = {"s": sid, "ti": hook, "sl": [], "ask": "", "from": frm, "until": until, "alts": []}; out.append(cur)
+        elif cur and line.startswith("= "):
+            cur["alts"].append(line[2:].strip())
         elif cur and line.startswith("- "):
             cur["sl"].append(line[2:].strip())
         elif cur and line.startswith("> "):
@@ -455,12 +457,15 @@ def load_app_stories():
     return out
 
 
+ALT_HOOK_FROM = "2026-12-15"
+
+
 def add_app_stories(posts, schedule):
     """One app story a day from APP_STORY_FROM, appended as schedule index 9 (days from QUIZ2_FROM have 9 entries).
     Stories cycle in a shuffled order without repeats. A story marked "| from YYYY-MM-DD" joins only cycles that
     start on or after that day, so adding one never reshuffles a cycle that is already published."""
     stories = load_app_stories()
-    rng = random.Random(53); order = []
+    rng = random.Random(53); order = []; runs = {}
     for i, day in enumerate(schedule):
         d = (START + dt.timedelta(i)).isoformat()
         if d < APP_STORY_FROM:
@@ -482,9 +487,14 @@ def add_app_stories(posts, schedule):
                 for j in late:
                     base.insert(r2.randint(0, len(base)), j)
                 order = base
-        x = stories[order.pop(0)]
+        j = order.pop(0); x = stories[j]
+        n = runs.get(j, 0); runs[j] = n + 1
+        # 2026-12-12: a rerun of the same carousel with the same hook drew 37 views vs 413 the first time (TikTok
+        # holds back near-duplicate posts), so from ALT_HOOK_FROM a rerun takes the story's next "= " hook.
+        hooks = [x["ti"]] + x["alts"]
+        ti = hooks[n % len(hooks)] if d >= ALT_HOOK_FROM else x["ti"]
         pid = f"A:{d}"
-        posts.append({"id": pid, "t": "A", "date": d, "s": x["s"], "ti": x["ti"], "sl": x["sl"], "ask": x["ask"]})
+        posts.append({"id": pid, "t": "A", "date": d, "s": x["s"], "ti": ti, "sl": x["sl"], "ask": x["ask"]})
         while len(day) < 9:   # keep the index fixed even if an earlier index is missing
             day.append(day[-1])
         day.append(pid)
