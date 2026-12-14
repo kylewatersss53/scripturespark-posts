@@ -2,6 +2,21 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-13 (night review) · Noon quiz kickers: keep the two that broke out, drop the two at ~150 (from 2026-12-16)
+- **Data (167 posts tracked, 160 with stats, TikTok metrics as of 12-13 ~20:39 CT; today's four posts not measured yet):** posts from the last 7 days drew **63,356** views (last 24 h: 163 measured, today's posts still at 0), vs 65,260 a night ago. Top 8 days: 12-07 16:00 Finish the Verse **12,540**, 12-12 12:00 noon quiz "...Bible verses you've heard all your life" **12,198**, 12-11 16:00 F 8,266, 12-11 07:00 topic quiz 6,204, 12-10 07:00 topic quiz 5,422. Bottom (1+ day old): 12-12 19:00 app story rerun 20, 12-11 19:00 app story rerun 41, 12-12 07:00 topic quiz 70.
+- **Noon kickers (12-04 entry, judge 12-14; all four have run, 1+ day old):** "Famous Bible verses" 3,620 / 145, "...you've heard all your life" 553 / **12,198**, "Verses you should know by heart" 152 (12-13 not measured), "The Bible verses everyone quotes" 142 (12-14 queued). Noon median since the change 352 vs ~220 before.
+- **Change (gen.py `Q2_KICKERS2`, from 2026-12-16, the first unpublished noon slot):** the noon kicker rotates "Bible verses you've heard all your life", "Famous Bible verses" and a new one in the same familiar family, "Bible verses you grew up hearing". The two at ~150 drop out. Christmas days (12-19, 21, 23, 24, 25) keep "Christmas Bible verses". Checked: library.py and quiz.py 0 problems; gen.py OK; only Q2 titles from 12-16 change; Q2:2026-12-18 cover rendered and checked (kicker fits on one line).
+- **Not changed:** tonight's auto tuning step (from 12-16: KC 3.0, KV 1.5, V/C/P 0.15; F 3.0, B 1.2, T/W 0.15). App stories (12-11 + 12-12 changes, judge 12-21; reruns 41 / 20 so far, new hooks start 12-15), 21:00 stacks (judge 12-17; 3,566 / 3,069 / 726 / 378 / 495 / 163, fading), 16:00 loop test (judge 12-20) are mid-flight.
+- **Research:** none tonight; the decision rests on our own numbers.
+- **Watch:** noon median 12-16..12-29 vs 352; "grew up hearing" vs the other two.
+- **Judge after:** 2026-12-23.
+- **Verdict:** pending.
+- **Past entries:** 2026-12-04 "Noon quiz gets its own title" (judge 12-14): **kept** (noon median 352 over 6 posts vs ~220 before, with a 12,198 breakout).
+
+### YouTube (2026-12-13 night)
+- Buffer's YouTube metrics; 12-13's two Shorts show 0. 12-12 (rays 0.30 word 802, bible lift 952) sit close to the test medians (word 734, lift 966). The first `youtube_tuning.json` takes effect on 12-14 (rays 0.30 word at 09:32, bible 0.55 lift at 19:37, both queued tonight). No change tonight; judge 12-21.
+- Owner's hand-posted Shorts (14 days): skeleton 1,871, Balaam's donkey 1,745, Eutychus (Acts 20) 1,441, Amen 1,359, storm 1,349, nativity 1,315, waiting 1,291, self-talk 1,277, didn't-stop-loving-God 1,247, Gideon 1,224, "Why You Keep Quitting Your Bible Reading" 948, Acts 28 viper 466; 12-13's two (Genesis, forgot-by-lunch) not measured yet.
+
 ## 2026-12-12 (night review) · App-story reruns get a new hook (from 2026-12-15)
 - **Data (162 posts tracked, 159 with stats, TikTok metrics as of 12-12 20:34 CT):** posts from the last 7 days drew **65,260** views (last 24 h: 9,059, mostly the 12:00 quiz), up from 49,939 a night ago. Top 8 days: 12-07 16:00 Finish the Verse **12,455**, 12-12 12:00 noon quiz "...Bible verses you've heard all your life" **8,457** (8 h old), 12-11 16:00 F **7,977**, 12-05 12:00 F 7,673, 12-10/12-11 07:00 topic quizzes 5,407 / 5,368. Bottom (1+ day old): 12-11 19:00 app story (origin rerun) 37, 12-09 16:00 Guess the Book 76, 12-02 noon F 57.
 - **Problem:** the 19:00 app stories rerun as identical carousels (same hook, cover, slides and caption). The first rerun, origin on 12-11, drew 37 views after a day vs 413 the first time (12-05); why_quit's rerun (12-12) has 13 after ~2 h (102 first time). TikTok holds back near-duplicate posts, and with only 5 live stories from 12-14 most 19:00 posts through 12-20 would be reruns (origin 12-17 and 12-19, alone_vs 12-16 and 12-20, seven_days 12-18).
