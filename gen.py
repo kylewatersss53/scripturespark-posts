@@ -432,6 +432,7 @@ Q2_KICKERS2_FROM = "2026-12-16"   # 2026-12-13 review: keep the two noon kickers
 Q2_KICKERS2 = ["Bible verses you've heard all your life", "Famous Bible verses", "Bible verses you grew up hearing"]
 DISTINCT_ANSWERS_FROM = "2026-12-06"   # 2026-12-03 review: a topic quiz never repeats an answer word (same first 4 letters)
 NO_REPEAT_FROM = "2026-12-03"   # 2026-11-30 review: from this day a list post already published (analytics/performance.csv) is never picked again
+LATE2_FROM = "2026-12-17"  # first day a new cycle may include "late2" questions; asked-recently questions also go last in it
 LATE_FROM = "2026-11-26"   # first day a new question cycle may include "late" questions
 
 APP_STORY_FROM = "2026-12-05"   # 2026-11-30 (owner: "the wife and I" story): 19:00 = an app story (A:<date>, schedule index 9)
@@ -506,10 +507,12 @@ def add_quiz(posts, schedule, Qs, hist=()):
     """One quiz post per day. Each style's questions cycle in shuffled order, so a question
     only repeats after its whole pool has been used; no two questions in a post share a verse."""
     rng = random.Random(23)
-    pools = {f: sorted(k for k, q in Qs.items() if q["f"] == f and not q.get("late") and not q.get("xmas")) for f in "TFWB"}
+    pools = {f: sorted(k for k, q in Qs.items() if q["f"] == f and not q.get("late") and not q.get("late2") and not q.get("xmas")) for f in "TFWB"}
     # 2026-11-25: questions added later ("late", see quiz.py) join only cycles built from LATE_FROM on,
     # so the cycles already in progress (and every quiz before) keep exactly the same questions.
     late = {f: sorted(k for k, q in Qs.items() if q["f"] == f and q.get("late")) for f in "TFWB"}
+    late2 = {f: sorted(k for k, q in Qs.items() if q["f"] == f and q.get("late2")) for f in "TFWB"}
+    asked = {}
     queues = {f: [] for f in pools}
     today = [None]
     q2 = []
@@ -530,11 +533,18 @@ def add_quiz(posts, schedule, Qs, hist=()):
         out, skipped = [], []
         while len(out) < 4:
             if not queues[f]:
-                cyc = pools[f][:] + (late[f] if today[0] >= LATE_FROM else []); rng.shuffle(cyc); queues[f] = cyc
+                cyc = pools[f][:] + (late[f] if today[0] >= LATE_FROM else [])
+                if today[0] >= LATE2_FROM:
+                    cyc += late2[f]
+                rng.shuffle(cyc)
+                if today[0] >= LATE2_FROM:   # 2026-12-14: at a cycle boundary a question could come back after 2 days
+                    recent = lambda q: (dt.date.fromisoformat(today[0]) - dt.date.fromisoformat(asked.get(q, "2000-01-01"))).days < 14
+                    cyc.sort(key=recent)
+                queues[f] = cyc
             qid = queues[f].pop(0)
             if qid in out or any(Qs[qid]["r"] == Qs[o]["r"] for o in out):
                 skipped.append(qid); continue
-            out.append(qid)
+            out.append(qid); asked[qid] = today[0]
         queues[f] = skipped + queues[f]
         return out
 

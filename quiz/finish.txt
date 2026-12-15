@@ -158,3 +158,62 @@ James 1:17 | perfect | holy | precious | lasting
 Genesis 50:20 | good | glory | blessing | purpose
 Hebrews 4:16 | confidence | humility | boldness | faith
 1 John 4:8 | know | serve | see | fear
+
+#@next-cycle-2  2026-12-14: questions below join the Finish the Verse rotation from the next cycle built on/after 2026-12-17 (LATE2_FROM in gen.py; earlier quizzes unchanged)
+Psalm 23:6 | goodness | kindness | blessing | favor
+Psalm 90:12 | wisdom | gratitude | praise | gladness
+Psalm 100:4 | thanksgiving | singing | gladness | dancing
+Psalm 107:1 | endures | shines | lives | reigns
+Psalm 119:11 | hidden | written | planted | carried
+Psalm 133:1 | harmony | peace | joy | love
+Psalm 150:6 | breath | life | voice | wings
+Psalm 4:8 | safety | comfort | hope | joy
+Psalm 1:3 | tree | flower | vine | garden
+Psalm 126:5 | tears | sorrow | silence | fear
+Proverbs 1:7 | fear | love | praise | word
+Proverbs 18:21 | tongue | heart | hand | mind
+Proverbs 16:18 | Pride | Anger | Greed | Envy
+Proverbs 11:25 | generous | humble | faithful | patient
+Proverbs 17:22 | medicine | food | treasure | music
+Proverbs 31:30 | beauty | youth | wealth | fame
+Ecclesiastes 4:12 | three | two | seven | ten
+Isaiah 54:17 | weapon | enemy | army | word
+Nahum 1:7 | stronghold | shelter | helper | shepherd
+Ezekiel 36:26 | stone | iron | clay | dust
+Deuteronomy 6:5 | strength | mind | might | life
+Job 19:25 | Redeemer | Savior | Father | Shepherd
+Genesis 1:27 | female | child | angel | beast
+Matthew 7:12 | others | friends | neighbors | enemies
+Mark 10:45 | ransom | gift | sacrifice | price
+Mark 11:24 | prayer | faith | secret | fasting
+Luke 19:10 | lost | weak | poor | sick
+John 13:35 | disciples | children | friends | servants
+John 14:1 | troubled | hardened | afraid | divided
+John 4:24 | truth | song | love | silence
+John 6:35 | bread | light | water | way
+Acts 16:31 | household | friends | neighbors | children
+Romans 3:23 | glory | love | grace | law
+Romans 1:16 | ashamed | afraid | tired | worthy
+1 Corinthians 13:13 | hope | joy | peace | grace
+1 Corinthians 15:57 | victory | peace | strength | glory
+1 Corinthians 6:19 | temple | gift | vessel | home
+2 Corinthians 9:7 | cheerful | humble | faithful | quiet
+2 Corinthians 3:17 | freedom | peace | joy | power
+Galatians 6:2 | burdens | sorrows | secrets | crosses
+Ephesians 2:10 | workmanship | children | servants | treasure
+Ephesians 4:26 | sun | rain | moon | night
+Philippians 1:21 | gain | peace | rest | glory
+Philippians 2:3 | humility | kindness | patience | honesty
+Philippians 2:10 | knee | head | heart | nation
+Colossians 3:13 | Forgive | Love | Serve | Accept
+Colossians 3:14 | unity | peace | joy | harmony
+2 Timothy 4:7 | race | battle | journey | course
+1 Timothy 6:10 | money | power | pleasure | fame
+Hebrews 13:2 | angels | kings | prophets | saints
+James 1:19 | listen | forgive | help | learn
+James 1:22 | doers | readers | lovers | teachers
+James 4:7 | Resist | Fear | Rebuke | Ignore
+James 2:17 | dead | weak | hidden | small
+1 Peter 4:8 | multitude | mountain | lifetime | handful
+1 John 4:4 | greater | stronger | wiser | higher
+Revelation 21:5 | new | good | right | perfect

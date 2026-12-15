@@ -101,11 +101,13 @@ def load():
         hl = checks.split("&")[0].strip()
         add(qid, where, {"f": "T", "q": q, "o": opts, "a": a, "r": lab, "p": bible.display_text(ref), "hl": hl})
 
-    def _late_line(fname):
+    def _late_line(fname, mark="#@next-cycle"):
         raw = open(os.path.join(QDIR, fname), encoding="utf-8").read().splitlines()
-        return next((i for i, l in enumerate(raw, 1) if l.startswith("#@next-cycle")), None)
+        return next((i for i, l in enumerate(raw, 1) if l.split(" ")[0] == mark), None)
 
     f_late = _late_line("finish.txt")
+    # 2026-12-14: a second batch ("#@next-cycle-2") is flagged "late2" and joins cycles built from gen.py LATE2_FROM on
+    f_late2 = _late_line("finish.txt", "#@next-cycle-2")
     # 2026-12-06 review: christmas.txt = Christmas-story Finish the Verse questions, same format as finish.txt.
     # Flagged "xmas": gen.py keeps them out of the regular F rotation and uses them only for the Christmas noon quizzes.
     for where, p in [x for x in _lines("finish.txt")] + [x for x in _lines("christmas.txt")]:
@@ -130,6 +132,8 @@ def load():
         rec = {"f": "F", "q": qtext, "o": opts, "a": a, "r": lab, "p": disp, "hl": word, "hlpos": m.start()}
         if where.startswith("christmas.txt"):
             rec["xmas"] = True
+        elif f_late2 and int(where.rsplit(":", 1)[1]) > f_late2:
+            rec["late2"] = True
         elif f_late and int(where.rsplit(":", 1)[1]) > f_late:
             rec["late"] = True
         add(qid, where, rec)
