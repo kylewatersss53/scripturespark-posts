@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-16 (owner) · YouTube: the dated word video is the one daily Short
+- **Why:** Buffer allows 1 YouTube post a day since 12-15; the owner chose "the one with the day" because it seems to resonate more.
+- **Change (youtube/shorts.py `ONE_FROM`):** from 12-16 the plan lists only the w1 word video, at 19:45, then 3 min later each day to stay over 24 h apart. 12-16's queued yellow-text Short ("The best gift") was replaced with "Lay it at the cross". This supersedes the "queue only lf" and 6-minute notes in the 12-15 entry below.
+- **Baseline:** word median 1,007 (13 posts), yellow-text median 1,092 (14 posts).
+- **Watch:** word Shorts in the evening; until now they only ran between 06:30 and 14:00.
+- **Judge after:** 2026-12-23.
+- **Verdict:** pending.
+
 ## 2026-12-15 (night review) · No TikTok content change (experiments mid-flight)
 - **Data (177 posts tracked, 170 with stats, TikTok metrics as of 12-15 02:00 CT; today's four posts not measured yet):** posts from the last 7 days drew **43,428** views (last 24 h: 290, only the 12-14 21:00 stack is measured), vs 50,357 a night ago. Top 8 days: 12-12 12:00 noon quiz "...heard all your life" **14,885**, 12-11 16:00 F **8,366**, 12-11 07:00 topic quiz **6,702**. Bottom: app stories 12-12 **27**, 12-14 **35**, 12-11 **41**. 12-14 was a quiet day: 135 / 169 / 144 / 35 / 290.
 - **Decision:** no TikTok change. In flight: 21:00 stacks (judge 12-17), 16:00 loop test (12-20), app stories with new hooks (12-21), noon kickers (from 12-16, judge 12-23), Guess the Book retired (from 12-17, judge 12-29). Tonight's auto tuning step (from 12-18: KC 3.0, KV 1.5, V/C/P 0.15; F 3.0, B/T/W 0.15) left as is; it keeps Guess the Book killed.

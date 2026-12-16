@@ -1,4 +1,5 @@
-"""YouTube Shorts for the Scripture Spark channel: two simple videos a day (three on 12-02 and 12-03).
+"""YouTube Shorts for the Scripture Spark channel: one dated word video (w1) a day since 2026-12-16 (two a day
+before that, three on 12-02 and 12-03).
 
   w1 (morning; until 12-03 also w2 in the early afternoon): "God is saying to you today" - big yellow date at the top and a wall of
       text (daily/messages.txt: opener, body, turn, BSB verse, close), 13 s, birdsong.
@@ -24,7 +25,8 @@ import backgrounds  # noqa: E402
 
 START = dt.date(2026, 12, 2)
 TWO_FROM = dt.date(2026, 12, 4)          # owner 2026-12-03: 1 word video + 1 yellow-text video a day (was 2 + 1)
-GAP_FROM = dt.date(2026, 12, 16)         # 6 min later a day instead of 2, a safer margin for the 24 h rule
+ONE_FROM = dt.date(2026, 12, 16)         # Buffer now allows 1 YouTube post a day; owner 2026-12-16: make it the dated word video
+ONE_GAP = 3                              # minutes later each day, so posts are always more than 24 h apart
 TEST_END = dt.date(2026, 12, 11)         # last day of the background/overlay test (1 word video a day from 12-04)
 FONTS = os.path.join(HERE, "fonts")
 BIRDS_SRC = os.path.join(ROOT, "audio", "yt_birds_source.wav")
@@ -141,18 +143,20 @@ def plan(start, days):
             slots = (("w1", t1), ("w2", t2), ("lf", t3))
         else:
             # Buffer's free plan sends at most 2 YouTube posts per channel in any 24 hours, so with 2 posts a day
-            # each slot must go out at least a little later than the same slot the day before (+2 min; +6 from GAP_FROM). Test
+            # each slot must go out at least a little later than the same slot the day before (+2 min). Test
             # weeks sweep the slot later by 20 min a day; afterwards it holds at the tuned time (it can move
             # later at once, but only drifts back earlier never, so pick tuned times with that in mind).
             j = (d - TWO_FROM).days
             want_w = mins(tn["word_time"]) if tn.get("word_time") else min(mins("06:30") + 20 * j, mins("10:30"))
             want_l = mins(tn["lift_time"]) if tn.get("lift_time") else min(mins("16:35") + 20 * j, mins("19:35"))
-            gap = 6 if d >= GAP_FROM else 2
-            tw = max(want_w, prev[0] + gap) if prev[0] is not None else want_w
-            tl = max(want_l, prev[1] + gap) if prev[1] is not None else want_l
+            tw = max(want_w, prev[0] + 2) if prev[0] is not None else want_w
+            tl = max(want_l, prev[1] + 2) if prev[1] is not None else want_l
             tw, tl = min(tw, 13 * 60), min(tl, 23 * 60)
             prev[:] = [tw, tl]
             slots = (("w1", hhmm(tw)), ("lf", hhmm(tl)))
+            if d >= ONE_FROM:   # one post a day: continue from the last evening slot (12-15 19:39)
+                one = mins("19:45") + ONE_GAP * (d - ONE_FROM).days
+                slots = (("w1", hhmm(min(one, 23 * 60))),)
         day = []
         for slot, tm in slots:
             if tn.get("bg") and d > TEST_END and d.isoformat() >= tn.get("from", ""):
