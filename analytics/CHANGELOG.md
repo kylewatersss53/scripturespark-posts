@@ -2,6 +2,26 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-15 (night review) · No TikTok content change (experiments mid-flight)
+- **Data (177 posts tracked, 170 with stats, TikTok metrics as of 12-15 02:00 CT; today's four posts not measured yet):** posts from the last 7 days drew **43,428** views (last 24 h: 290, only the 12-14 21:00 stack is measured), vs 50,357 a night ago. Top 8 days: 12-12 12:00 noon quiz "...heard all your life" **14,885**, 12-11 16:00 F **8,366**, 12-11 07:00 topic quiz **6,702**. Bottom: app stories 12-12 **27**, 12-14 **35**, 12-11 **41**. 12-14 was a quiet day: 135 / 169 / 144 / 35 / 290.
+- **Decision:** no TikTok change. In flight: 21:00 stacks (judge 12-17), 16:00 loop test (12-20), app stories with new hooks (12-21), noon kickers (from 12-16, judge 12-23), Guess the Book retired (from 12-17, judge 12-29). Tonight's auto tuning step (from 12-18: KC 3.0, KV 1.5, V/C/P 0.15; F 3.0, B/T/W 0.15) left as is; it keeps Guess the Book killed.
+- **App stories, early warning:** the identical rerun of seven_days (12-14) has 35 views vs 942 the first time. That makes four identical reruns at 27-102. New hooks start reaching the reruns tomorrow; if 12-16..12-20 stay under ~150, change the slides too or give 19:00 back to a quiz.
+- **Noon kickers:** "Verses you should know by heart" (dropped 12-13 at ~150) ended 12-13 at 1,776. It is the first one to bring back if the new rotation underperforms.
+- **Research:** one search for current Bible-quiz/carousel data; nothing with usable numbers in the results.
+- **Verdict:** n/a (no change).
+
+### YouTube (2026-12-15 night) · Buffer now allows 1 YouTube post a day, not 2
+- **Problem:** the 12-15 09:34 word Short ("You don't have to have everything figured out right now") failed with "daily posting limit reached". Tonight Buffer refused a second Short for 12-16 with "maximum number of posts YouTube allows in a day (1)". Two a day worked through 12-14, so the limit appears to have dropped to 1 since then. Why is unknown.
+- **How it seems to count:** 12-15 09:34 failed about 14 h after the 12-14 19:37 Short, and 12-15 19:39 (24 h after it) went out. That fits 1 post per rolling 24 h. Buffer may accept a too-early post into the queue and only fail it at send time.
+- **Done:** deleted the failed 12-15 post. Took "Lay it at the cross" (12-16 09:36) out of the queue, because it fell within 24 h of the 12-15 19:39 Short and would probably have failed. Queued "The best gift" for 12-16 19:45 instead (lift median 1,092 vs word 1,007).
+- **Until the owner decides:** queue only the yellow-text (lf) Short each day while the limit is 1. Queueing the morning word Short would fail or block it.
+- **Code (youtube/shorts.py `GAP_FROM`):** slots move 6 min later a day from 12-16 instead of 2, so a post is always safely more than 24 h after the last one (posts go out up to ~50 s late). This was made before the new limit showed up; it does not fix the limit. The plan still lists 2 Shorts a day, as the owner asked.
+- **Watch out:** at 6 min a day the slots reach 11:10 / 21:15 on 12-31 and the code's caps (13:00 / 23:00) in mid-January. Reset them before then.
+- **Data (metrics 12-15 10:29 CT):** first day of the tuning: 12-14 rays 0.30 word 1,199, bible 0.55 lift 1,285, both above the test medians (659 / 976). Rays 0.30 now 1,178 median (4 posts). The 19:00 hour holds at 1,035-1,285.
+- **Watch:** whether Buffer's limit goes back to 2; lift median from 12-14.
+- **Judge after:** 2026-12-21.
+- Owner's hand-posted Shorts (14 days): skeleton 1,871, Balaam's donkey 1,767, Eutychus 1,442, Amen 1,359, storm 1,349, nativity 1,315, waiting 1,291, self-talk 1,277, didn't-stop-loving-God 1,247, Gideon 1,224, "Why You Keep Quitting" 1,127, "Why Does God Feel Silent" 1,067, "Don't Start at Genesis" 901, Acts 28 viper 467, "Forgot It by Lunch" 1; "How to Forgive" (12-15) not measured yet.
+
 ## 2026-12-14 (night review) · Guess the Book retired at 16:00 (from 2026-12-17); 57 new Finish the Verse questions
 - **Data (172 posts tracked, 165 with stats, TikTok metrics as of 12-14 02:59 CT; today's four posts not measured yet):** posts from the last 7 days drew **50,357** views (last 24 h: 234, only the 12-13 21:00 stack is measured), vs 63,356 a night ago; the 12-07 16:00 breakout (12,655) left the 7-day window. Top 8 days: 12-12 12:00 noon quiz "...heard all your life" **14,664**, 12-07 16:00 Finish the Verse **12,655**, 12-11 16:00 F **8,328**; the 07:00 topic quiz is now the steadiest slot (668 / 5,242 / 156 / 5,463 / 6,641 / 72 / 1,496, median 1,496). Bottom: app-story reruns 12-12 **26**, 12-13 **31**, 12-11 **41**.
 - **Change 1 (hand tuning step, from 12-17):** Guess the Book 1.2 -> 0.15 (killed), so 16:00 is Finish the Verse every day. Since 11-20 at 16:00: B 202 / 293 / 153 / 80 (0 of 4 over 1,000, mean 182) vs F 6 of 20 over 1,000 (mean 2,409). The medians are close (178 vs 243), so this is a bet on breakouts, on only 4 B posts. 12-15's queued B quiz stays. The 16:00 loop test (judge 12-20) goes on, now F against F, which is a cleaner comparison.
