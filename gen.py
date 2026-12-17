@@ -278,6 +278,7 @@ def build():
         if p:
             posts.append(p); day.append(p["id"])
     add_app_stories(posts, schedule)
+    chapter_stack_nights(schedule, {p["id"]: p for p in posts})
     fresh_stack_titles(schedule, {p["id"]: p for p in posts})
     # 2026-11-28: Finish the Verse quizzes lead with their shortest verse (slide 2 is the first thing
     # read after the cover; the breakouts opened with 12-17 word verses, most flops with 15-31).
@@ -391,6 +392,21 @@ EXTRA_STACK_HOOKS = {
            "family": ["Save these verses for your home"], "faith": ["Save these verses for when God feels quiet"],
            "life": ["Save these verses for the week ahead"], "love": ["Save these verses for your people"]},
 }
+
+KC_NIGHT_FROM = "2026-12-18"   # 2026-12-16 review: the 21:00 stack is a chapter stack (KC median ~3,100 at 21:00) instead of a verse stack (KV ~390)
+
+def chapter_stack_nights(schedule, byid):
+    """From KC_NIGHT_FROM, if the posted 21:00 list is a verse stack, swap in a chapter stack from a list slot that is no longer posted
+    (12:00 / 19:00, schedule index 1 / 2): the same day's if there is one, else the nearest of the next 7 days."""
+    first = (dt.date.fromisoformat(KC_NIGHT_FROM) - START).days
+    for i in range(first, len(schedule)):
+        if byid.get(schedule[i][4], {}).get("t") != "KV":
+            continue
+        spot = next(((j, k) for j in range(i, min(i + 8, len(schedule))) for k in (2, 1)
+                     if byid.get(schedule[j][k], {}).get("t") == "KC"), None)
+        if spot:
+            j, k = spot
+            schedule[i][4], schedule[j][k] = schedule[j][k], schedule[i][4]
 
 def fresh_stack_titles(schedule, byid):
     """Re-title stacks (KC/KV) from FRESH_TITLES_FROM so no stack title repeats within STACK_TITLE_GAP days."""

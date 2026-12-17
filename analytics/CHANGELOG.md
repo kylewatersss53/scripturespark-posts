@@ -2,6 +2,24 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-16 (night review) · 21:00 is a chapter stack every night (from 2026-12-18)
+- **Data (182 posts tracked, 178 with stats, TikTok metrics as of 12-16 17:34 CT):** posts from the last 7 days have **64,973** views, vs 43,428 a night ago (that night was measured at 02:00 and missed 12-15). All tracked posts gained 22,428 views since last night's numbers. Today's posts are young: 105 / 74 / 47, 19:00 not measured. Top 8 days: 12-12 12:00 "...heard all your life" **15,037**, 12-15 12:00 "Famous Bible verses" **13,837**, 12-11 16:00 F **8,467**. Bottom (1+ day old): app stories 12-12 **30**, 12-11 **42**, 12-15 **72**.
+- **Finding:** at 21:00, chapter stacks (KC) drew 4,797 / 1,858 / 181 / 3,566 / 3,122 (median 3,122, 4 of 5 over 1,000) and verse stacks (KV) 526 / 550 / 731 / 389 / 534 / 251 / 342 / 390 / 253 (median 390, 0 of 9 over 1,000). Every stack from 12-10 to 12-17 is a verse stack, which probably explains much of the "fading" noted on 12-13. Tuning already favored KC (3.0 vs 1.5), but the chapter stacks landed in the 12:00 and 19:00 list slots, which are no longer posted.
+- **Change (gen.py `chapter_stack_nights`, `KC_NIGHT_FROM`):** when the 21:00 pick is a verse stack, it swaps with a chapter stack from an unposted slot that day (or the next 7 days). 344 of 1,096 nights change; nothing else in the schedule moves; no stack repeats within 51 days in the first year. 12-18 21:00 was published but not queued, so it was re-rendered: "Save these verses for your anxious days" (KV:39) became "Save these for the season you're in" (KC:47, family chapters), slides checked. 12-16 and 12-17 stay verse stacks (queued).
+- **Caution:** only 5 KC posts at 21:00, all from 11-22 to 12-06, so part of the gap could be timing. KC at 19:00 did 77 / 180 / 131 / 463.
+- **Checked:** library.py and quiz.py 0 problems; gen.py OK; all 182 tracked posts still match.
+- **Not changed:** Guess the Book stays retired from 12-17, but the case is weaker: 12-15's drew **6,872**, so B at 16:00 since 11-20 is now 1 of 5 over 1,000 (mean 1,520) vs F 6 of 21 (mean 2,312). Bring it back about once a week if F at 16:00 has no post over 1,000 by 12-29. App stories (judge 12-21), noon kickers (12-23) and the 16:00 loop test (12-20) are mid-flight. Tonight's auto tuning step (from 12-19) is the same as last night's on formats and quiz styles.
+- **Research:** one search for current Bible-quiz/carousel data; no usable numbers in the result list.
+- **Watch:** 21:00 median views and posts over 1,000 from 12-18 vs the verse-stack median (390).
+- **Judge after:** 2026-12-26.
+- **Verdict:** pending.
+- **Past entries:** 12-10 "21:00 stacks only" (judge 12-17): **kept** (12-10..12-15 median 366 vs 143 for single lists at 21:00 since 11-20), refined tonight. 12-04 distinct topic-quiz answers (judge 12-16): **inconclusive, keep** (07:00 from 12-09 to 12-15: median 209, mean 2,106, 3 of 7 over 1,000; 12-01 to 12-08: median 618, mean 1,264, 3 of 8). App stories with new hooks, early: 12-15 (john_dare, first run) 72; 12-16 not measured.
+
+### YouTube (2026-12-16 night)
+- **No change.** Metrics as of 12-16 13:15 CT. Word (rays 0.30) 12-14 is at 1,362, the best word Short so far; lifts 12-14 "Emmanuel" 1,785 and 12-15 "He sees you" 903. Rays 0.30 median 1,157 over 5 measured posts, against golden 566 (4), night 838 (2), dawn 181 (2). Overlay makes little difference (0.55 1,089, 0.30 1,010, the latter including one unmeasured post).
+- First evening word Short, "Lay it at the cross" (12-16 19:45), went out and is not measured yet. "Stay rooted" queued for 12-17 19:48. One a day, as the owner decided.
+- Owner's hand-posted Shorts, newest: "Who Said It To You First?" 654 (3 h old when measured), "How to Forgive Someone Who Isn't Sorry" **2,287** (the best of the last 14 days), "Why Does God Feel Silent" 1,142, "Why You Keep Quitting" 1,138, "Don't Start at Genesis" 921.
+
 ## 2026-12-16 (owner) · YouTube: the dated word video is the one daily Short
 - **Why:** Buffer allows 1 YouTube post a day since 12-15; the owner chose "the one with the day" because it seems to resonate more.
 - **Change (youtube/shorts.py `ONE_FROM`):** from 12-16 the plan lists only the w1 word video, at 19:45, then 3 min later each day to stay over 24 h apart. 12-16's queued yellow-text Short ("The best gift") was replaced with "Lay it at the cross". This supersedes the "queue only lf" and 6-minute notes in the 12-15 entry below.
