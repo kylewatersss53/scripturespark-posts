@@ -16,7 +16,7 @@ Newest first. Each entry: date · change · why · metric to watch · judge afte
 - **Past entries:** 12-10 "21:00 stacks only" (judge 12-17): **kept** (12-10..12-15 median 366 vs 143 for single lists at 21:00 since 11-20), refined tonight. 12-04 distinct topic-quiz answers (judge 12-16): **inconclusive, keep** (07:00 from 12-09 to 12-15: median 209, mean 2,106, 3 of 7 over 1,000; 12-01 to 12-08: median 618, mean 1,264, 3 of 8). App stories with new hooks, early: 12-15 (john_dare, first run) 72; 12-16 not measured.
 
 ### YouTube (2026-12-16 night)
-- **No change.** Metrics as of 12-16 13:15 CT. Word (rays 0.30) 12-14 is at 1,362, the best word Short so far; lifts 12-14 "Emmanuel" 1,785 and 12-15 "He sees you" 903. Rays 0.30 median 1,157 over 5 measured posts, against golden 566 (4), night 838 (2), dawn 181 (2). Overlay makes little difference (0.55 1,089, 0.30 1,010, the latter including one unmeasured post).
+- **No change.** Metrics as of 12-16 13:15 CT. Word (rays 0.30) 12-14 is at 1,362, the best word Short so far; lifts 12-14 "Emmanuel" 1,785 and 12-15 "He sees you" 903. Rays 0.30 median 1,181 over 4 measured posts, against golden 566 (4), night 838 (2), dawn 181 (2). Overlay makes little difference (0.55 1,089, 0.30 1,010, the latter including one unmeasured post).
 - First evening word Short, "Lay it at the cross" (12-16 19:45), went out and is not measured yet. "Stay rooted" queued for 12-17 19:48. One a day, as the owner decided.
 - Owner's hand-posted Shorts, newest: "Who Said It To You First?" 654 (3 h old when measured), "How to Forgive Someone Who Isn't Sorry" **2,287** (the best of the last 14 days), "Why Does God Feel Silent" 1,142, "Why You Keep Quitting" 1,138, "Don't Start at Genesis" 921.
 
