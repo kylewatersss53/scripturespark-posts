@@ -463,7 +463,9 @@ def load_app_stories():
             sid, hook = parts[0], parts[1]
             frm = next((p[5:].strip() for p in parts[2:] if p.startswith("from ")), "")
             until = next((p[6:].strip() for p in parts[2:] if p.startswith("until ")), "")
-            cur = {"s": sid, "ti": hook, "sl": [], "ask": "", "from": frm, "until": until, "alts": []}; out.append(cur)
+            # 2026-12-17: "| on DATE, DATE" = seasonal: posts only on those days (instead of that day's story), never in the cycle
+            on = next((p[3:].replace(",", " ").split() for p in parts[2:] if p.startswith("on ")), [])
+            cur = {"s": sid, "ti": hook, "sl": [], "ask": "", "from": frm, "until": until, "alts": [], "on": on}; out.append(cur)
         elif cur and line.startswith("= "):
             cur["alts"].append(line[2:].strip())
         elif cur and line.startswith("- "):
@@ -484,6 +486,8 @@ def add_app_stories(posts, schedule):
     Stories cycle in a shuffled order without repeats. A story marked "| from YYYY-MM-DD" joins only cycles that
     start on or after that day, so adding one never reshuffles a cycle that is already published."""
     stories = load_app_stories()
+    pinned = {d: (x, n) for x in stories for n, d in enumerate(x["on"])}   # seasonal stories: nth date uses the nth hook
+    stories = [x for x in stories if not x["on"]]
     rng = random.Random(53); order = []; runs = {}
     for i, day in enumerate(schedule):
         d = (START + dt.timedelta(i)).isoformat()
@@ -512,6 +516,9 @@ def add_app_stories(posts, schedule):
         # holds back near-duplicate posts), so from ALT_HOOK_FROM a rerun takes the story's next "= " hook.
         hooks = [x["ti"]] + x["alts"]
         ti = hooks[n % len(hooks)] if d >= ALT_HOOK_FROM else x["ti"]
+        if d in pinned:
+            x, n = pinned[d]; runs[j] -= 1   # the story it replaces keeps its hook for its next turn
+            hooks = [x["ti"]] + x["alts"]; ti = hooks[n % len(hooks)]
         pid = f"A:{d}"
         posts.append({"id": pid, "t": "A", "date": d, "s": x["s"], "ti": ti, "sl": x["sl"], "ask": x["ask"]})
         while len(day) < 9:   # keep the index fixed even if an earlier index is missing
@@ -627,6 +634,10 @@ def add_redletter(posts, schedule):
 
 # ---------------- topic "without looking" quiz (07:00 since 2026-11-18) ----------------
 
+# 2026-12-17: seasonal 07:00 topic quizzes {date: (topic id, label)}
+TOPIC_QUIZ_PINS = {"2027-01-01": ("newyear", "the New Year")}
+
+
 def add_topic_quiz(posts, schedule, Qs, T):
     """Finish the Verse built from the emotional "When You..." topics (the two things that win: the
     "Can you finish all 4 without looking?" challenge and need-based topics). Blank = the verse's checked
@@ -634,8 +645,9 @@ def add_topic_quiz(posts, schedule, Qs, T):
     import re as _re
     word = lambda w, t: _re.search(r"(?<![\w’'])" + _re.escape(w) + r"(?![\w’'])", t, _re.I)
     by_topic = {}
+    pins = {tid for tid, _ in TOPIC_QUIZ_PINS.values()}
     for t in library.load_topics():
-        if t["id"] not in T or not T[t["id"]].get("when"):
+        if t["id"] not in T or not (T[t["id"]].get("when") or t["id"] in pins):
             continue
         kws = [kw for _, kw, _ in t["verses"] if kw]
         qs = []
@@ -661,7 +673,7 @@ def add_topic_quiz(posts, schedule, Qs, T):
             qs.append(qid)
         if len(qs) >= 4:
             by_topic[t["id"]] = qs
-    order = sorted(by_topic, key=lambda k: h("tq" + k))
+    order = sorted((k for k in by_topic if T[k].get("when")), key=lambda k: h("tq" + k))
     rng = random.Random(41)
     pos = {k: 0 for k in by_topic}
     for i, day in enumerate(schedule):
@@ -670,6 +682,8 @@ def add_topic_quiz(posts, schedule, Qs, T):
             rng.shuffle(order)
         qs = by_topic[tid]
         d = (START + dt.timedelta(i)).isoformat()
+        if d in TOPIC_QUIZ_PINS:
+            tid = TOPIC_QUIZ_PINS[d][0]; qs = by_topic[tid]
         if d >= DISTINCT_ANSWERS_FROM:
             # 2026-12-03: 1 in 4 topic quizzes had the same answer twice (forgotten / forgotten / forget), which
             # gives the later question away. Take the next questions in the cycle whose answers differ.
@@ -683,7 +697,8 @@ def add_topic_quiz(posts, schedule, Qs, T):
         else:
             pick = [qs[(pos[tid] + j) % len(qs)] for j in range(4)]
         pos[tid] = (pos[tid] + 4) % len(qs)
-        label = " ".join(w if w in ("I", "God", "God's", "Jesus", "Christ") else w.lower() for w in T[tid]["when"].split())
+        label = TOPIC_QUIZ_PINS[d][1] if d in TOPIC_QUIZ_PINS else " ".join(
+            w if w in ("I", "God", "God's", "Jesus", "Christ") else w.lower() for w in T[tid]["when"].split())
         posts.append({"id": f"QT:{d}", "t": "Q", "f": "F", "k": tid, "date": d, "qs": pick,
                       "kick": "Verses for " + label, "head": "Can you finish all 4 without looking?",
                       "ti": f"Can you finish all 4 without looking? Bible verses for {label}"})  # 2026-11-17: lead with the exact winning words

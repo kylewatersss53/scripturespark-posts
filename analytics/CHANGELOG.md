@@ -2,6 +2,24 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-17 (night review) · New Year posts for 12-30 to 1-4 (nothing seasonal was in the posted slots)
+- **Data (187 posts tracked, 180 with stats, TikTok metrics as of 12-17 00:02 CT; today's four posts not measured yet):** posts from the last 7 days have **59,574** views, vs 64,973 a night ago. All tracked posts gained 1,017 since last night's numbers, but only about 6.5 h passed between the two refreshes. Top 8 days: 12-12 12:00 "...heard all your life" **15,085**, 12-15 12:00 "Famous Bible verses" **14,233**, 12-11 16:00 F **8,469**. Bottom (1+ day old): app stories 12-12 **30**, 12-11 **42**, then 12-15 and the 12-12 07:00 topic quiz, both **75**.
+- **Finding:** the New Year lists (V/C/P:newyear) are pinned to list slots that are no longer posted, so nothing about the New Year would have gone out.
+- **Change (story/app_stories.txt, gen.py):** a story can now be marked "| on DATE, DATE": it runs only on those days, in place of that day's story, with a different hook each time. `ny_proverbs` (12-30, 1-1): "Proverbs has 31 chapters. January has 31 days. Read it together."; `ny_person` (12-31, 1-4): "Want to read the Bible more in 2027? Don't start alone." Also `TOPIC_QUIZ_PINS`: the 1-1 07:00 topic quiz is "Bible verses for the New Year". Nothing before 12-30 changes. After it, other app stories take their rerun hooks in a shifted order and the "family is hard" quizzes use different questions.
+- **Checked:** library.py and quiz.py 0 problems; Proverbs has 31 chapters in the BSB; schedule identical; both stories, both second hooks and the quiz rendered and looked at.
+- **Not changed:** noon kickers (judge 12-23), app stories with new hooks (12-21), 16:00 loop test (12-20), chapter stacks at 21:00 (first one 12-18, judge 12-26), Guess the Book retired (12-29). Tonight's auto tuning step (from 12-20) has the same format and quiz weights.
+- **App stories, early:** the 12-16 rerun with a new hook ("Why reading the Bible alone keeps fizzling out") had 172 views after 5 h, already above the last five (30-105). One post; judge 12-21.
+- **Loop test, early:** 12-09..12-16 at 16:00, loop days (odd dates) 81 / 8,469 / 152 / 6,986 vs plain days 176 / 118 / 172 / 77 (the last one under a day old). 12-09 and 12-15 were Guess the Book. Judge 12-20 as planned.
+- **Research:** one search; headlines from CHVN Radio and ChurchLeaders report 1 million sign-ups for a Bible plan on a New Year's Day and a Bible-app download record at New Year. Articles not opened.
+- **Watch:** 19:00 views 12-30..1-4 vs the app-story median (110), the 1-1 topic quiz, and downloads if the owner shares them.
+- **Judge after:** 2027-01-08.
+- **Verdict:** pending.
+
+### YouTube (2026-12-17 night)
+- **No change.** Metrics as of 12-17 16:16 CT. The first evening word Short, "Lay it at the cross" (12-16 19:45), has 947 views after about 20 h. 12-14's pair kept growing: "Emmanuel" 1,939, "He goes before you" 1,435 (best word Short so far). Rays median 1,104 (7 posts) vs night 838 (2), golden 568 (4), dawn 182 (2). Overlay 0.55 1,094 vs 0.30 994 (no clear difference).
+- "Stay rooted" (12-17 19:48) went out, not measured yet. "You don't need to fear tomorrow's news" queued for 12-18 19:51. One a day, per the owner's 12-16 decision (judge 12-23).
+- Owner's hand-posted Shorts, newest: "My Best Friend Told Everyone My Secret" not measured, "Too Tired To Pray" 780 (about 3 h old), "Who Said It To You First?" 1,107, "How to Forgive Someone Who Isn't Sorry" **2,932**.
+
 ## 2026-12-16 (night review) · 21:00 is a chapter stack every night (from 2026-12-18)
 - **Data (182 posts tracked, 178 with stats, TikTok metrics as of 12-16 17:34 CT):** posts from the last 7 days have **64,973** views, vs 43,428 a night ago (that night was measured at 02:00 and missed 12-15). All tracked posts gained 22,428 views since last night's numbers. Today's posts are young: 105 / 74 / 47, 19:00 not measured. Top 8 days: 12-12 12:00 "...heard all your life" **15,037**, 12-15 12:00 "Famous Bible verses" **13,837**, 12-11 16:00 F **8,467**. Bottom (1+ day old): app stories 12-12 **30**, 12-11 **42**, 12-15 **72**.
 - **Finding:** at 21:00, chapter stacks (KC) drew 4,797 / 1,858 / 181 / 3,566 / 3,122 (median 3,122, 4 of 5 over 1,000) and verse stacks (KV) 526 / 550 / 731 / 389 / 534 / 251 / 342 / 390 / 253 (median 390, 0 of 9 over 1,000). Every stack from 12-10 to 12-17 is a verse stack, which probably explains much of the "fading" noted on 12-13. Tuning already favored KC (3.0 vs 1.5), but the chapter stacks landed in the 12:00 and 19:00 list slots, which are no longer posted.

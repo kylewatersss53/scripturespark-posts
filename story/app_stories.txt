@@ -11,6 +11,8 @@
 # A story added later ends its @ line with "| from YYYY-MM-DD": it joins only cycles that start on or after that
 # day, so stories already published never move. "| until YYYY-MM-DD" retires a story after that day (2026-12-11:
 # the three "explainer" angles drew 69-115 views vs 347-942 for the story/challenge angles).
+# "| on YYYY-MM-DD, YYYY-MM-DD" marks a seasonal story: it runs only on those days, in place of that day's story, and
+# never joins the cycle. The 1st date uses the main hook, the 2nd the first "= " hook, and so on.
 
 @origin | My wife and I kept saying we'd read the Bible more. Here's what actually worked.
 = We kept falling off reading the Bible. Here's what finally fixed it.
@@ -86,3 +88,21 @@
 - The hard part isn't the reading. It's day 9, when life gets busy.
 - That's where my wife and I used to fall off. So we built Scripture Spark to keep us going together.
 > Who are you reading John with? Tag them.
+
+@ny_proverbs | Proverbs has 31 chapters. January has 31 days. Read it together. | on 2026-12-30, 2027-01-01
+= Today is Proverbs 1. Couples: read all 31 chapters together this January.
+- January 1, read Proverbs 1. January 2, read Proverbs 2. The date tells you the chapter.
+- The rules: the same chapter, the same day, both of you.
+- After you read, each share the one verse that stood out.
+- Miss a day? Don't quit. Pick it back up together the next day.
+- My wife and I kept falling off when we each tried it alone. So we built Scripture Spark to read together.
+> Who are you reading Proverbs with this January? Tag them.
+
+@ny_person | Want to read the Bible more in 2027? Don't start alone. | on 2026-12-31, 2027-01-04
+= If your New Year Bible plan is already slipping, read this.
+- You don't need a huge plan. You need one chapter and one person.
+- Pick your person: your spouse, a friend, your mom or dad.
+- Read the same chapter on the same day. Then talk about it.
+- Miss a day? Start again tomorrow, together.
+- That's why my wife and I built Scripture Spark: one chapter a day, with someone.
+> Who's your one person for 2027? Tag them.
