@@ -2,6 +2,23 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-18 (night review) · Tracking fix: ten stacks were filed under the wrong list; no content change
+- **Data (190 posts tracked, 185 with stats, TikTok metrics as of 12-17 23:03 CT; today's posts not measured yet):** posts from the last 7 days have **53,492** views, vs 59,574 a night ago. All tracked posts gained 9,966 in the ~23 h between the two refreshes, 8,674 of it from one post: 12-17 16:00 F. Top 8 days: 12-12 12:00 "...heard all your life" **15,169**, 12-15 12:00 "Famous Bible verses" **14,385**, 12-17 16:00 F **8,674**. Bottom (1+ day old): app stories 12-12 **30**, 12-11 **42**, 12-17 **58** (4 h old when measured).
+- **Two posts failed in Buffer today:** 16:00 Finish the Verse and 19:00 app story ("A 7-day Bible challenge for couples"), both "An unknown error has occurred". Buffer had copied the images, so they were readable; the cause is unknown. 07:00 and 12:00 went out. Not re-posted (the slots had passed).
+- **Bug:** 21:00 stack titles are re-dealt whenever the schedule changes, and `perf.py` matched sent posts by searching for the title, so it could pick another stack that has the title now. Replaying the git history of the schedule and checking the sent captions (hashtags, 988 line) showed 10 wrong rows: 11-28 19:00, and 21:00 on 12-05, 12-07, 12-10 to 12-13, 12-15 to 12-17. Nine had only the wrong topics; 12-16 was also filed as a chapter stack when it was a verse stack. Posts before about 11-26 could not be replayed (no history), so stack rows from then are unchecked.
+- **Change (perf.py, new `analytics/published.json`):** each night the ingest records which post every published slot holds (from site/manifest.json) and matches sent posts on that first. The 10 rows are corrected, and tonight's tuning step (from 12-21) was made from the corrected data: same format and quiz weights, small changes in topics.
+- **Does it change the 12-16 decision?** No. Corrected, 21:00 chapter stacks stay at 4,797 / 1,858 / 181 / 3,566 / 3,122 (median 3,122, 5 posts) and verse stacks are now 11 posts, median 390, none over 1,000 (the last two 127 and 189, young when measured).
+- **Not changed:** noon kickers (judge 12-23), app stories with new hooks (12-21), 16:00 loop test (12-20), chapter stacks at 21:00 (first one tonight, judge 12-26), Guess the Book retired (12-29).
+- **Loop test, early:** F only, loop days (12-11, 12-13, 12-17) 8,496 / 152 / 8,674 vs plain days (12-10, 12-12, 12-14, 12-16) 176 / 118 / 174 / 115. Leaning loop, still few posts. 12-18 was a plain day and failed, so it adds nothing. Judge 12-20 in time for 12-22, the first plain day not yet published.
+- **App stories, early:** reruns with new hooks 12-16 259, 12-17 58 (4 h old).
+- **Research:** one search for current faith-carousel data (no usable numbers in the result list, articles not opened) and one on the Buffer error (Buffer has had several TikTok publishing incidents; nothing found for today).
+- **Verdict:** n/a (no content change).
+
+### YouTube (2026-12-18 night)
+- **No change.** Metrics as of 12-18 19:24 CT. Evening word Shorts: "Lay it at the cross" (12-16) 1,069, "Stay rooted" (12-17) 916 after a day. "You don't need to fear tomorrow's news" (12-18 19:51) went out, not measured. Queued for 12-19 19:54: "You don't walk through the valley alone". One a day, per the owner's 12-16 decision (judge 12-23).
+- Rays median 1,086 (8 posts, one unmeasured) vs night 838 (2), golden 568 (4), dawn 182 (2). Overlay 0.55 1,104 vs 0.30 1,010 (no clear difference).
+- Owner's hand-posted Shorts, newest: "They Made a Group Chat Without Me" 923 (about 5 h old), "My Best Friend Told Everyone My Secret" 1,482, "Too Tired To Pray" 1,412, "Who Said It To You First?" 1,124, "How to Forgive Someone Who Isn't Sorry" **3,035**.
+
 ## 2026-12-17 (night review) · New Year posts for 12-30 to 1-4 (nothing seasonal was in the posted slots)
 - **Data (187 posts tracked, 180 with stats, TikTok metrics as of 12-17 00:02 CT; today's four posts not measured yet):** posts from the last 7 days have **59,574** views, vs 64,973 a night ago. All tracked posts gained 1,017 since last night's numbers, but only about 6.5 h passed between the two refreshes. Top 8 days: 12-12 12:00 "...heard all your life" **15,085**, 12-15 12:00 "Famous Bible verses" **14,233**, 12-11 16:00 F **8,469**. Bottom (1+ day old): app stories 12-12 **30**, 12-11 **42**, then 12-15 and the 12-12 07:00 topic quiz, both **75**.
 - **Finding:** the New Year lists (V/C/P:newyear) are pinned to list slots that are no longer posted, so nothing about the New Year would have gone out.

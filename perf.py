@@ -24,6 +24,8 @@ ADIR = os.path.join(HERE, "analytics")
 CSV = os.path.join(ADIR, "performance.csv")
 REPORT = os.path.join(ADIR, "REPORT.md")
 TUNING = os.path.join(ADIR, "tuning.json")
+PUBLISHED = os.path.join(ADIR, "published.json")   # slot key -> {"post", "title"}: what each slot really published
+SITE_MANIFEST = os.path.join(HERE, "site", "manifest.json")
 CT = ZoneInfo("America/Chicago")
 SLOT_BY_TIME = {"07:00": 0, "12:00": 1, "16:00": 5, "19:00": 2, "21:00": 4}
 MIN_POSTS, MIN_DAYS = 10, 3
@@ -92,6 +94,33 @@ def _metrics(node):
         v = m.get(k, m.get(col))
         out[col] = "" if v is None else v
     return out
+
+
+def published():
+    """What each slot published. Stack titles are re-dealt whenever the schedule changes, so a title search can find
+    the wrong stack later (2026-12-18: 9 posts were). The nightly run publishes before it ingests, so every slot is
+    recorded here from site/manifest.json before it is posted."""
+    pub = json.load(open(PUBLISHED, encoding="utf-8")) if os.path.exists(PUBLISHED) else {}
+    if os.path.exists(SITE_MANIFEST):
+        for e in json.load(open(SITE_MANIFEST, encoding="utf-8")):
+            pub[e["key"]] = {"post": e["post"], "title": e["title"]}
+    return dict(sorted(pub.items()))
+
+
+def match_published(node, pub, byid):
+    """The slot's recorded post, if the sent post's first line is the recorded title; else None."""
+    when = node.get("dueAt") or node.get("sentAt")
+    if not when:
+        return None, None
+    key = dt.datetime.fromisoformat(when.replace("Z", "+00:00")).astimezone(CT).strftime("%Y-%m-%d-%H%M")
+    e = pub.get(key)
+    first = _norm((node.get("text") or "").split("\n")[0])
+    if not e or e["post"] not in byid or not first.startswith(_norm(e["title"])):
+        return None, None
+    p = dict(byid[e["post"]])
+    if not p.get("vh"):
+        p["ti"] = e["title"]
+    return p, key
 
 
 def match(node, L, byid):
@@ -169,9 +198,13 @@ def ingest(path):
     L = library()
     byid = {p["id"]: p for p in L["posts"]}
     rows = load_rows()
+    pub = published()
+    json.dump(pub, open(PUBLISHED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     added = updated = skipped = 0
     for node in _nodes(json.load(open(path, encoding="utf-8"))):
-        post, key = match(node, L, byid)
+        post, key = match_published(node, pub, byid)
+        if not post:
+            post, key = match(node, L, byid)
         if not post and node["id"] in rows:
             # already tracked (matched when it was sent): just refresh its numbers
             rows[node["id"]].update({**_metrics(node), "metrics_updated": node.get("metricsUpdatedAt") or "",
