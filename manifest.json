@@ -1,0 +1,44 @@
+[
+ {
+  "key": "2026-12-17-w1",
+  "date": "2026-12-17",
+  "time": "19:48",
+  "slot": "w1",
+  "bg": "rays",
+  "overlay": 0.3,
+  "kind": "word",
+  "title": "Stay rooted",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Jeremiah 17:7",
+  "opener": "Stay rooted.",
+  "video": "2026-12-17-w1/video.mp4"
+ },
+ {
+  "key": "2026-12-18-w1",
+  "date": "2026-12-18",
+  "time": "19:51",
+  "slot": "w1",
+  "bg": "rays",
+  "overlay": 0.3,
+  "kind": "word",
+  "title": "You don't need to fear tomorrow's news",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Psalm 112:7",
+  "opener": "You don't need to fear tomorrow's news.",
+  "video": "2026-12-18-w1/video.mp4"
+ },
+ {
+  "key": "2026-12-19-w1",
+  "date": "2026-12-19",
+  "time": "19:54",
+  "slot": "w1",
+  "bg": "rays",
+  "overlay": 0.3,
+  "kind": "word",
+  "title": "You don't walk through the valley alone",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Psalm 23:4",
+  "opener": "You don't walk through the valley alone.",
+  "video": "2026-12-19-w1/video.mp4"
+ }
+]
