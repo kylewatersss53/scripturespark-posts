@@ -13,11 +13,14 @@ def serve():
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd
 
-def render(post_ids, outdir, handle=None, extra=None):
+def render(post_ids, outdir, handle=None, extra=None, video=False):
     """extra: optional {post_id: {opts}} merged into the render options for that post (e.g. verse video episode number)."""
     httpd = serve()
     port = httpd.server_address[1]
     results = []
+    opts = {"handle": handle} if handle else {}
+    if video:   # 1080x1920 frames for a slideshow video instead of 1080x1440 slides
+        opts.update(tall=True, video=True)
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         page = b.new_page()
@@ -25,7 +28,7 @@ def render(post_ids, outdir, handle=None, extra=None):
         page.goto(f"http://127.0.0.1:{port}/harness.html")
         page.evaluate("window.ready")
         for pid in post_ids:
-            r = page.evaluate("([id, o]) => window.renderPost(id, o)", [pid, {"handle": handle} if handle else {}])
+            r = page.evaluate("([id, o]) => window.renderPost(id, o)", [pid, opts])
             safe = pid.replace(":", "-")
             d = os.path.join(outdir, safe) if len(post_ids) > 1 else outdir
             os.makedirs(d, exist_ok=True)

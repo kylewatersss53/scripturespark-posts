@@ -184,7 +184,9 @@
     font(ctx, SERIF, 34, 400); ctx.fillStyle = hexA(pal.ink, 0.62);
     spaced(ctx, opts.handle, W / 2, 92, 3, "center");
   }
+  let VIDEO = false;   // slideshow-video frames: nothing to swipe, so footers change
   function footer(ctx, pal, text) {
+    if (VIDEO) { if (!/ANSWER/.test(text)) return; text = "ANSWER COMING UP"; }
     font(ctx, SANS, 24, 500); ctx.fillStyle = hexA(pal.ink, 0.42);
     spaced(ctx, text, W / 2, FOOT_Y, 3, "center");
   }
@@ -713,12 +715,14 @@
     return PALETTES[hash(post.id + ":" + index) % PALETTES.length];                 // every slide different
   }
 
+  // opts.tall + opts.video: any carousel slide as a 1080x1920 slideshow-video frame (see make_video.make_slideshow).
   // opts.tall (daily word only): 1080x1920 frame for the daily video. The background is
   // stretched to fill the full height and the normal 1080x1440 layout sits TALL_Y px down,
   // clear of TikTok's top tabs and bottom caption overlay.
   const TALL_H = 1920, TALL_Y = 170;
   function renderSlide(slide, post, index, opts = {}) {
-    const tall = !!opts.tall && slide.kind === "daily";
+    const tall = !!opts.tall && (slide.kind === "daily" || !!opts.video);
+    VIDEO = !!opts.video;
     const c = document.createElement("canvas"); c.width = W; c.height = tall ? TALL_H : H;
     const ctx = c.getContext("2d");
     const pal = opts.palette != null ? PALETTES[opts.palette] : (post.t === "Q" || post.t === "A") ? paletteFor(post) : paletteForSlide(post, index);
@@ -732,7 +736,16 @@
       night ? drawDaily(ctx, p, slide, opts) : drawDailyLight(ctx, p, slide, opts);
       return c;
     }
+    if (tall && (slide.kind === "promo" || slide.kind === "image")) {
+      // full-bleed image slide: sit it on the bottom edge and stretch its top row up over the rest
+      const t = document.createElement("canvas"); t.width = W; t.height = H;
+      slide.kind === "promo" ? drawPromo(t.getContext("2d"), pal) : drawImage(t.getContext("2d"), pal, slide);
+      ctx.drawImage(t, 0, 0, W, 2, 0, 0, W, TALL_H - H + 2); ctx.drawImage(t, 0, TALL_H - H);
+      return c;
+    }
+    if (tall) { ctx.save(); ctx.scale(1, TALL_H / H); }
     background(ctx, pal, hash(post.id) + index * 7919);
+    if (tall) { ctx.restore(); ctx.translate(0, TALL_Y); }
     if (slide.kind !== "cta" && slide.kind !== "promo") header(ctx, pal, opts);
     if (slide.kind === "list") drawList(ctx, pal, slide, opts);
     else if (slide.kind === "pairs") drawPairs(ctx, pal, slide, opts);

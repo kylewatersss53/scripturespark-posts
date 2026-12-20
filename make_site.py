@@ -8,7 +8,7 @@ everything, or FRESH_KEYS=key,key to re-render specific slots (only for slots no
 """
 import json, os, shutil, sys, datetime as dt
 import render_batch
-from make_video import make_daily_video, make_verse_video
+from make_video import make_daily_video, make_slideshow, make_verse_video
 HERE = os.path.dirname(os.path.abspath(__file__))
 start_day = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today()
 days = int(sys.argv[2]) if len(sys.argv) > 2 else 5
@@ -45,11 +45,28 @@ tmp = os.path.join(HERE, "_render"); shutil.rmtree(tmp, ignore_errors=True)
 # verse videos are a nightly series: episode number = days since launch + 1
 extra = {pid: {"ep": (d - VERSE_LAUNCH).days + 1} for d, hhmm, pid, key in jobs if pid.startswith("S:") and key not in prev}
 res = {r["id"]: r for r in render_batch.render(todo, tmp, handle="@scripturesparkapp", extra=extra)} if todo else {}
+vkeys = {key: pid for d, hhmm, pid, key in jobs if key in set(os.environ.get("VIDEO_KEYS", "").split(",")) and not prev.get(key, {}).get("video")}
+for key in list(vkeys):   # a slot already published keeps its recorded post
+    if key in prev:
+        vkeys[key] = prev[key]["post"]
+vres = {}
+if vkeys:
+    vtmp = os.path.join(HERE, "_render_v"); shutil.rmtree(vtmp, ignore_errors=True)
+    vres = {r["id"]: r for r in render_batch.render(sorted(set(vkeys.values())), vtmp, handle="@scripturesparkapp", video=True)}
+def add_video(entry):
+    """VIDEO_KEYS=key,key: also publish the slot as a slideshow video (for when TikTok photo posts are failing)."""
+    if entry["key"] in vkeys:
+        pid = vkeys[entry["key"]]
+        if vres[pid]["title"] != entry["title"] and not pid.startswith(("KC:", "KV:")):   # stack titles are caption-only (re-dealt)
+            print("VIDEO_KEYS: title changed since publishing, skipped", entry["key"]); return entry
+        make_slideshow(vres[pid]["files"][:10], os.path.join(site, entry["key"], "video.mp4"), pid.split(":")[0], key=pid)
+        entry = dict(entry, video=f"{entry['key']}/video.mp4", caption=entry["caption"].replace("Swipe through and save", "Pause and save"))
+    return entry
 manifest, kept = [], 0
 for d, hhmm, pid, key in jobs:
     if key in prev:   # already published: keep it exactly as it is
         shutil.copytree(os.path.join(prev_dir, key), os.path.join(site, key))
-        manifest.append(prev[key]); kept += 1
+        manifest.append(add_video(prev[key])); kept += 1
         continue
     r = res[pid]
     os.makedirs(os.path.join(site, key))
@@ -63,8 +80,9 @@ for d, hhmm, pid, key in jobs:
     if r.get("verse_video"):   # 9pm single verse -> short verse video (hook, then the verse phrase by phrase, worship music)
         make_verse_video(r["verse_video"], os.path.join(site, key, "video.mp4"), key=pid)
         entry["video"] = f"{key}/video.mp4"
-    manifest.append(entry)
+    manifest.append(add_video(entry))
 json.dump(manifest, open(os.path.join(site, "manifest.json"), "w"), ensure_ascii=False, indent=1)
 open(os.path.join(site, "index.html"), "w").write("<!doctype html><title>Scripture Spark posts</title><p>Image host for scheduled posts.</p>")
 shutil.rmtree(tmp, ignore_errors=True)
+shutil.rmtree(os.path.join(HERE, "_render_v"), ignore_errors=True)
 print(len(manifest), "posts ->", site, f"({kept} already published and kept, {len(manifest) - kept} rendered)")

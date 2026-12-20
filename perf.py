@@ -33,7 +33,7 @@ LIST_TYPES = ["V", "C", "P", "KC", "KV"]
 QUIZ_STYLES = ["T", "F", "W", "B"]
 QUIZ_LABELS = [("finish the verse", "F"), ("bible trivia", "T"), ("who said it", "W"), ("guess the book", "B"), ("can you finish", "F")]
 TYPE_NAME = {"D": "Daily word video", "V": "10 verses", "C": "10 chapters", "P": "7-day plan", "KC": "Chapter list stack",
-             "KV": "Verse list stack", "S": "Verse video (9pm)", "Q": "Bible quiz", "R": "Red Letter video (7am)"}
+             "KV": "Verse list stack", "S": "Verse video (9pm)", "Q": "Bible quiz", "R": "Red Letter video (7am)", "A": "App story", "VID": "Slideshow video (photo outage)"}
 STYLE_NAME = {"T": "Bible Trivia", "F": "Finish the Verse", "W": "Who Said It?", "B": "Guess the Book"}
 FIELDS = ["buffer_id", "key", "date", "time", "weekday", "post", "type", "style", "topics", "category", "title", "title_style",
           "views", "likes", "comments", "shares", "reach", "eng_rate", "avg_watch_sec", "metrics_updated", "ingested"]
@@ -103,7 +103,7 @@ def published():
     pub = json.load(open(PUBLISHED, encoding="utf-8")) if os.path.exists(PUBLISHED) else {}
     if os.path.exists(SITE_MANIFEST):
         for e in json.load(open(SITE_MANIFEST, encoding="utf-8")):
-            pub[e["key"]] = {"post": e["post"], "title": e["title"]}
+            pub[e["key"]] = {"post": e["post"], "title": e["title"], **({"video": True} if e.get("video") else {})}
     return dict(sorted(pub.items()))
 
 
@@ -222,6 +222,8 @@ def ingest(path):
                "style": post.get("f", ""), "topics": " ".join(ks), "category": cat, "title": post.get("vh") or post.get("ti", ""),
                "title_style": title_style(post), **_metrics(node), "metrics_updated": node.get("metricsUpdatedAt") or "",
                "ingested": dt.datetime.now(CT).isoformat(timespec="minutes")}
+        if pub.get(key, {}).get("video") and post["t"] not in ("D", "S", "R"):
+            row["type"] = "VID"   # carousel posted as a slideshow video (photo outage): keep it out of the photo-format medians and tuning
         if node["id"] in rows:
             updated += 1
         else:

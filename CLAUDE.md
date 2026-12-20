@@ -20,6 +20,7 @@ Most eyeballs on the Scripture Spark brand (views first), then shares, comments 
 - Videos start on the message itself (no fade from black): the first frame is TikTok's default cover.
 - `make_site.py START DAYS` → `site/` + `manifest.json` (per slot: key, date, time, post, title, caption, images; daily-word and verse-video slots also have `video` = `<key>/video.mp4`).
 - `publish_images.sh START DAYS`: force-pushes `site/` to the orphan `images` branch. Public URLs: `https://raw.githubusercontent.com/kylewatersss53/scripturespark-posts/images/<key>/<NN>.jpg`.
+- **When TikTok photo posts are failing in Buffer** (status "error", "issues with publishing photo posts"; first seen 12-18): `VIDEO_KEYS=<slot key>,<slot key> ./publish_images.sh <today> 3` also publishes those slots as `<key>/video.mp4` (slideshow of the same slides with a worship bed; the manifest entry gets `video`, and "Swipe through" in the caption becomes "Pause"). Works on slots already published as photos. Post them as videos (the `video` rule under Buffer) and replace any queued photo version. Go back to photos once they publish again.
 - `build_app.py` → `build/app/` (Post Studio web app, published as a claude.ai artifact: manual daily view, library search, save slides, copy captions).
 
 ## YouTube Shorts (since 2026-12-02, channel "Scripture Spark" `6b105a688541f09ecb20188d`)

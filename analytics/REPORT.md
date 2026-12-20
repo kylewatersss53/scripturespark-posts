@@ -1,6 +1,6 @@
 # TikTok performance report
 
-Updated 2026-12-18 20:42 Central. 190 posts tracked, 185 with stats so far.
+Updated 2026-12-19 20:42 Central. 190 posts tracked, 187 with stats so far.
 Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked against this account's own posts (0 to 1). Buffer does not report saves; check TikTok Studio for those.
 
 ### By format
@@ -8,32 +8,32 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
 | Daily word video | 6 | 412 | 5.6 | 0.4 | 1.2 | 5.3s | 0.67 |
+| Verse list stack | 11 | 390 | 6.6 | 0.0 | 13.2 | 5.7s | 0.66 |
 | Chapter list stack | 9 | 463 | 7.5 | 0.1 | 24.3 | 7.6s | 0.64 |
-| Verse list stack | 11 | 390 | 6.4 | 0.0 | 13.1 | 5.6s | 0.64 |
-| Bible quiz | 83 | 210 | 1.0 | 0.1 | 0.5 | 14.1s | 0.53 |
+| Bible quiz | 85 | 207 | 1.0 | 0.1 | 0.5 | 14.1s | 0.53 |
 | Verse video (9pm) | 3 | 254 | 3.5 | 0.0 | 0.0 | 2.2s | 0.48 |
 | Red Letter video (7am) | 2 | 184 | 1.4 | 0.0 | 0.0 | 1.5s | 0.45 |
 | 10 chapters | 28 | 129 | 5.9 | 0.2 | 15.3 | 4.8s | 0.44 |
 | 10 verses | 27 | 130 | 6.1 | 0.3 | 13.4 | 7.2s | 0.43 |
+| App story | 13 | 105 | 3.6 | 0.0 | 13.7 | 4.5s | 0.34 |
 | 7-day plan | 3 | 87 | 2.7 | 0.0 | 8.3 | 3.7s | 0.34 |
-| A | 13 | 105 | 3.7 | 0.0 | 13.9 | 4.4s | 0.34 |
 
 ### By time slot
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
 | 14:33 | 1 | 424 | 5.4 | 0.0 | 2.4 | 4.6s | 0.69 |
-| 21:00 | 38 | 292 | 6.9 | 0.1 | 19.6 | 5.7s | 0.57 |
-| 16:00 | 37 | 210 | 1.0 | 0.2 | 0.6 | 13.6s | 0.54 |
-| 07:00 | 36 | 246 | 1.5 | 0.2 | 0.4 | 12.8s | 0.53 |
-| 12:00 | 35 | 148 | 1.1 | 0.1 | 0.9 | 9.4s | 0.45 |
-| 19:00 | 38 | 126 | 5.6 | 0.1 | 15.3 | 5.9s | 0.41 |
+| 21:00 | 38 | 318 | 6.9 | 0.1 | 19.6 | 5.7s | 0.57 |
+| 16:00 | 37 | 210 | 1.0 | 0.1 | 0.6 | 13.7s | 0.54 |
+| 07:00 | 37 | 241 | 1.5 | 0.2 | 0.4 | 12.8s | 0.53 |
+| 12:00 | 36 | 152 | 1.1 | 0.1 | 0.9 | 9.4s | 0.44 |
+| 19:00 | 38 | 126 | 5.6 | 0.1 | 15.2 | 5.9s | 0.41 |
 
 ### Quiz styles
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
-| Finish the Verse | 75 | 221 | 1.0 | 0.1 | 0.5 | 14.1s | 0.54 |
+| Finish the Verse | 77 | 210 | 1.0 | 0.1 | 0.5 | 14.0s | 0.53 |
 | Guess the Book | 6 | 248 | 1.1 | 0.1 | 1.1 | 16.2s | 0.53 |
 | Who Said It? | 1 | 164 | 1.8 | 0.0 | 0.0 | 10.7s | 0.42 |
 | Bible Trivia | 1 | 82 | 0.0 | 0.0 | 0.0 | 6.9s | 0.15 |
@@ -42,7 +42,7 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
-| other | 29 | 312 | 6.9 | 0.0 | 20.4 | 5.8s | 0.57 |
+| other | 29 | 324 | 6.9 | 0.0 | 20.4 | 5.9s | 0.57 |
 | about | 3 | 188 | 4.9 | 0.0 | 11.1 | 5.1s | 0.55 |
 | 10-number | 3 | 188 | 3.9 | 0.0 | 1.7 | 14.9s | 0.48 |
 | read-this | 2 | 603 | 7.0 | 0.0 | 5.0 | 3.8s | 0.46 |
@@ -53,13 +53,13 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
-| life | 10 | 478 | 6.4 | 0.0 | 15.1 | 9.3s | 0.64 |
-| any | 6 | 279 | 7.4 | 0.0 | 30.3 | 6.0s | 0.58 |
-| heart | 31 | 221 | 3.5 | 0.2 | 8.3 | 10.2s | 0.51 |
-| mind | 38 | 148 | 4.9 | 0.3 | 9.8 | 8.0s | 0.48 |
-| family | 10 | 200 | 2.0 | 0.1 | 4.3 | 7.9s | 0.46 |
+| life | 10 | 478 | 6.4 | 0.0 | 15.1 | 9.3s | 0.65 |
+| any | 6 | 282 | 7.4 | 0.0 | 30.3 | 6.0s | 0.59 |
+| heart | 32 | 236 | 3.5 | 0.2 | 8.3 | 10.2s | 0.51 |
+| mind | 38 | 152 | 4.9 | 0.3 | 9.8 | 8.0s | 0.48 |
+| family | 10 | 200 | 2.0 | 0.1 | 4.2 | 8.0s | 0.46 |
 | faith | 6 | 170 | 5.0 | 0.0 | 0.9 | 6.5s | 0.45 |
-| love | 4 | 173 | 2.5 | 0.0 | 3.2 | 5.8s | 0.41 |
+| love | 4 | 173 | 2.5 | 0.0 | 3.2 | 5.8s | 0.40 |
 | study | 1 | 150 | 0.7 | 0.0 | 0.0 | 2.2s | 0.35 |
 | seasons | 4 | 113 | 2.7 | 0.0 | 0.0 | 3.5s | 0.26 |
 
@@ -67,7 +67,7 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
-| dads | 2 | 1,126 | 5.8 | 0.0 | 18.2 | 6.1s | 0.57 |
+| dads | 2 | 1,126 | 5.8 | 0.0 | 18.2 | 6.1s | 0.56 |
 | lonely | 2 | 323 | 6.8 | 0.0 | 24.8 | 6.0s | 0.56 |
 | sickness | 2 | 870 | 5.1 | 1.1 | 29.3 | 16.2s | 0.55 |
 | depression | 2 | 818 | 8.6 | 0.0 | 26.9 | 7.8s | 0.54 |
@@ -83,13 +83,13 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
-| Tue | 28 | 280 | 1.5 | 0.2 | 1.4 | 9.6s | 0.55 |
-| Sun | 25 | 343 | 4.6 | 0.1 | 12.8 | 9.5s | 0.55 |
+| Tue | 28 | 284 | 1.6 | 0.2 | 1.4 | 9.6s | 0.55 |
+| Sun | 25 | 343 | 4.5 | 0.1 | 12.7 | 9.5s | 0.55 |
 | Sat | 24 | 264 | 1.3 | 0.1 | 3.4 | 9.9s | 0.54 |
 | Mon | 23 | 197 | 2.2 | 0.1 | 2.7 | 8.9s | 0.52 |
-| Fri | 25 | 188 | 1.8 | 0.2 | 3.7 | 10.5s | 0.51 |
-| Thu | 30 | 156 | 2.4 | 0.0 | 3.0 | 9.0s | 0.46 |
-| Wed | 30 | 144 | 2.8 | 0.2 | 2.3 | 8.7s | 0.40 |
+| Fri | 27 | 181 | 1.8 | 0.2 | 3.6 | 10.5s | 0.50 |
+| Thu | 30 | 162 | 2.3 | 0.0 | 2.9 | 9.0s | 0.47 |
+| Wed | 30 | 144 | 2.8 | 0.2 | 2.3 | 8.7s | 0.41 |
 
 Daily word videos (12 s): people watch 44% of the video on average (over 100% means rewatches).
 
@@ -97,21 +97,21 @@ Daily word videos (12 s): people watch 44% of the video on average (over 100% me
 
 - 2026-12-06 21:00 · Chapter list stack · “Save these for your next Bible study” · 3,122 views, 226 likes, 1 comments, 70 shares
 - 2026-11-24 16:00 · Bible quiz · “Finish the Verse: Can you finish all 4 without looking?” · 19,609 views, 314 likes, 3 comments, 13 shares
-- 2026-12-15 12:00 · Bible quiz · “Can you finish all 4 without looking? Famous Bible verses” · 14,385 views, 185 likes, 2 comments, 14 shares
+- 2026-12-15 12:00 · Bible quiz · “Can you finish all 4 without looking? Famous Bible verses” · 14,464 views, 189 likes, 2 comments, 14 shares
 - 2026-12-05 21:00 · Chapter list stack · “Save these for a heavy week” · 3,566 views, 292 likes, 0 comments, 136 shares
 - 2026-11-22 21:00 · Chapter list stack · “Save these for your hardest days” · 4,797 views, 363 likes, 0 comments, 92 shares
 
 ### Weakest posts
 
-- 2026-12-12 19:00 · A · “Why couples stop reading the Bible together (and what helped us)” · 30 views, 0 likes, 0 comments, 0 shares
+- 2026-12-12 19:00 · App story · “Why couples stop reading the Bible together (and what helped us)” · 30 views, 0 likes, 0 comments, 0 shares
 - 2026-11-21 21:00 · 10 verses · “Bible Verses to Read When You're a Tired Mom” · 39 views, 0 likes, 0 comments, 0 shares
-- 2026-12-11 19:00 · A · “My wife and I kept saying we'd read the Bible more. Here's what actually worked.” · 42 views, 0 likes, 0 comments, 0 shares
+- 2026-12-11 19:00 · App story · “My wife and I kept saying we'd read the Bible more. Here's what actually worked.” · 42 views, 0 likes, 0 comments, 0 shares
 - 2026-12-02 12:00 · Bible quiz · “Finish the Verse: Can you finish all 4 without looking?” · 57 views, 0 likes, 0 comments, 0 shares
 - 2026-11-22 07:00 · Bible quiz · “Can you finish all 4 without looking? Bible verses for when you're suffering” · 64 views, 0 likes, 0 comments, 0 shares
 
 ### Current tuning
 
-Applies from 2026-12-20 (made 2026-12-17 from 180 posts).
+Applies from 2026-12-22 (made 2026-12-19 from 187 posts).
 
 List formats: 10 verses ×0.15, 10 chapters ×0.15, 7-day plan ×0.15, Chapter list stack ×3.00, Verse list stack ×1.50
 

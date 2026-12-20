@@ -1,17 +1,17 @@
 # YouTube Shorts report
 
-30 posts. Views keep growing for days; compare medians of 3+ posts.
+31 posts. Views keep growing for days; compare medians of 3+ posts.
 
 ## By video type
 | group | posts | median views | best |
 |---|---|---|---|
 | lift | 14 | 1136 | 3362 |
-| word | 16 | 1012 | 1439 |
+| word | 17 | 1010 | 1439 |
 
 ## By background (word videos)
 | group | posts | median views | best |
 |---|---|---|---|
-| rays | 8 | 1086 | 1439 |
+| rays | 9 | 1069 | 1439 |
 | night | 2 | 838 | 1010 |
 | golden | 4 | 568 | 1142 |
 | dawn | 2 | 182 | 222 |
@@ -20,13 +20,13 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | 0.55 | 15 | 1104 | 3362 |
-| 0.3 | 15 | 1010 | 1439 |
+| 0.3 | 16 | 994 | 1439 |
 
 ## By background + overlay (word videos)
 | group | posts | median views | best |
 |---|---|---|---|
 | rays 0.55 | 1 | 1104 | 1104 |
-| rays 0.3 | 7 | 1069 | 1439 |
+| rays 0.3 | 8 | 1044 | 1439 |
 | golden 0.55 | 3 | 1015 | 1142 |
 | night 0.3 | 1 | 1010 | 1010 |
 | night 0.55 | 1 | 665 | 665 |
@@ -38,7 +38,7 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | lf | 14 | 1136 | 3362 |
-| w1 | 15 | 1015 | 1439 |
+| w1 | 16 | 1012 | 1439 |
 | w2 | 1 | 0 | 0 |
 
 ## By posting hour
@@ -47,7 +47,7 @@
 | 16:00 | 4 | 1238 | 3362 |
 | 06:00 | 2 | 1174 | 1205 |
 | 12:00 | 1 | 1157 | 1157 |
-| 19:00 | 7 | 1097 | 1984 |
+| 19:00 | 8 | 1083 | 1984 |
 | 09:00 | 3 | 1018 | 1439 |
 | 07:00 | 3 | 1010 | 1104 |
 | 17:00 | 3 | 978 | 1224 |
@@ -60,7 +60,7 @@
 |---|---|---|---|
 | Mon | 4 | 1332 | 1984 |
 | Wed | 6 | 1113 | 1288 |
-| Sat | 4 | 1080 | 1165 |
+| Sat | 5 | 1018 | 1165 |
 | Sun | 4 | 1012 | 1097 |
 | Fri | 5 | 962 | 1205 |
 | Tue | 3 | 897 | 1106 |
@@ -69,6 +69,7 @@
 ## All posts (newest first)
 | date | time | slot | bg | overlay | title | views | likes | avg watch |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | 19:54 | w1 | rays | 0.3 | You don't walk through the valley alone | 0 | 0 |  |
 | 2026-12-18 | 19:51 | w1 | rays | 0.3 | You don't need to fear tomorrow's news | 0 | 0 |  |
 | 2026-12-17 | 19:48 | w1 | rays | 0.3 | Stay rooted | 916 | 91 |  |
 | 2026-12-16 | 19:45 | w1 | rays | 0.3 | Lay it at the cross | 1069 | 89 |  |

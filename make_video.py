@@ -68,5 +68,30 @@ def make_verse_video(spec, out, music=None, key=""):
     subprocess.run(cmd, check=True)
     return out
 
+def slide_seconds(n, post_type):
+    """Seconds per slide for a slideshow video."""
+    if post_type in ("Q", "Q2", "QT"):   # cover, 4 x (question, answer), promo
+        return [2.5] + [5.0 if i % 2 else 3.0 for i in range(1, n - 1)] + [3.0]
+    if post_type == "A":
+        return [3.0] + [4.5] * (n - 2) + [3.0]
+    return [5.0] * (n - 1) + [3.0]
+
+def make_slideshow(frames, out, post_type, music=None, key=""):
+    """Carousel slides (1080x1920 frames) as one video with a worship bed, for when photo posts can't be published."""
+    secs = slide_seconds(len(frames), post_type); total = sum(secs)
+    cmd = ["ffmpeg", "-loglevel", "error", "-y"]
+    for f, s in zip(frames, secs):
+        cmd += ["-loop", "1", "-framerate", "30", "-t", f"{s:.2f}", "-i", f]
+    cmd += ["-stream_loop", "-1", "-i", music or pick_bed(key or out)]
+    n = len(frames)
+    fc = [f"[{i}:v]scale=1080:1920,setsar=1,fps=30,format=yuv420p[s{i}]" for i in range(n)]
+    fc.append("".join(f"[s{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v]")
+    fc.append(f"[{n}:a]atrim=0:{total:.2f},afade=t=in:st=0:d=0.5,afade=t=out:st={total - 1.5:.2f}:d=1.5,asetpts=PTS-STARTPTS[a]")
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-t", f"{total:.2f}", "-movflags", "+faststart", out]
+    subprocess.run(cmd, check=True)
+    return out
+
 if __name__ == "__main__":
     print(make_daily_video(sys.argv[2], sys.argv[1]))
