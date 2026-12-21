@@ -101,26 +101,57 @@
  },
  "2026-12-20-2100": {
   "post": "KC:88",
-  "title": "Save these for a heavy week"
+  "title": "Save these for a heavy week",
+  "video": true
  },
  "2026-12-21-0700": {
   "post": "QT:2026-12-21",
-  "title": "Can you finish all 4 without looking? Bible verses for when you're starting over"
+  "title": "Can you finish all 4 without looking? Bible verses for when you're starting over",
+  "video": true
  },
  "2026-12-21-1200": {
   "post": "Q2:2026-12-21",
-  "title": "Can you finish all 4 without looking? Christmas Bible verses"
+  "title": "Can you finish all 4 without looking? Christmas Bible verses",
+  "video": true
  },
  "2026-12-21-1600": {
   "post": "Q:2026-12-21",
-  "title": "Finish the Verse: Can you finish all 4 without looking?"
+  "title": "Finish the Verse: Can you finish all 4 without looking?",
+  "video": true
  },
  "2026-12-21-1900": {
   "post": "A:2026-12-21",
-  "title": "Couples: can you read the Bible together 7 days in a row?"
+  "title": "Couples: can you read the Bible together 7 days in a row?",
+  "video": true
  },
  "2026-12-21-2100": {
   "post": "KC:9",
-  "title": "Save these for every season of family life"
+  "title": "Save these for every season of family life",
+  "video": true
+ },
+ "2026-12-22-0700": {
+  "post": "QT:2026-12-22",
+  "title": "Can you finish all 4 without looking? Bible verses for when you're doubting",
+  "video": true
+ },
+ "2026-12-22-1200": {
+  "post": "Q2:2026-12-22",
+  "title": "Can you finish all 4 without looking? Bible verses you've heard all your life",
+  "video": true
+ },
+ "2026-12-22-1600": {
+  "post": "Q:2026-12-22",
+  "title": "Finish the Verse: Can you finish all 4 without looking?",
+  "video": true
+ },
+ "2026-12-22-1900": {
+  "post": "A:2026-12-22",
+  "title": "21 days, 21 chapters: read John together with your spouse",
+  "video": true
+ },
+ "2026-12-22-2100": {
+  "post": "KC:17",
+  "title": "Save these for when life gets hard",
+  "video": true
  }
 }
