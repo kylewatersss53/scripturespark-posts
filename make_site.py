@@ -45,7 +45,15 @@ tmp = os.path.join(HERE, "_render"); shutil.rmtree(tmp, ignore_errors=True)
 # verse videos are a nightly series: episode number = days since launch + 1
 extra = {pid: {"ep": (d - VERSE_LAUNCH).days + 1} for d, hhmm, pid, key in jobs if pid.startswith("S:") and key not in prev}
 res = {r["id"]: r for r in render_batch.render(todo, tmp, handle="@scripturesparkapp", extra=extra)} if todo else {}
-vkeys = {key: pid for d, hhmm, pid, key in jobs if key in set(os.environ.get("VIDEO_KEYS", "").split(",")) and not prev.get(key, {}).get("video")}
+want_video = set(os.environ.get("VIDEO_KEYS", "").split(","))
+# analytics/video_mode.json {"from": "YYYY-MM-DD", "until": "YYYY-MM-DD" or null}: while TikTok photo posts are failing,
+# every carousel slot dated from..until (until exclusive) is also published as a slideshow video, with no VIDEO_KEYS needed.
+_vm_path = os.path.join(HERE, "analytics", "video_mode.json")
+if os.path.exists(_vm_path):
+    _vm = json.load(open(_vm_path))
+    _vf = dt.date.fromisoformat(_vm["from"]); _vu = dt.date.fromisoformat(_vm["until"]) if _vm.get("until") else None
+    want_video |= {key for d, hhmm, pid, key in jobs if d >= _vf and (_vu is None or d < _vu)}
+vkeys = {key: pid for d, hhmm, pid, key in jobs if key in want_video and not prev.get(key, {}).get("video")}
 for key in list(vkeys):   # a slot already published keeps its recorded post
     if key in prev:
         vkeys[key] = prev[key]["post"]
