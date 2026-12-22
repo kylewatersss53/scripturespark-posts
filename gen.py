@@ -636,7 +636,7 @@ def add_redletter(posts, schedule):
 # ---------------- topic "without looking" quiz (07:00 since 2026-11-18) ----------------
 
 # 2026-12-17: seasonal 07:00 topic quizzes {date: (topic id, label)}
-TOPIC_QUIZ_PINS = {"2027-01-01": ("newyear", "the New Year")}
+TOPIC_QUIZ_PINS = {"2026-12-25": ("lonely", "a lonely Christmas"), "2027-01-01": ("newyear", "the New Year")}   # 12-21 review: Christmas morning, for people alone on the day
 
 
 def add_topic_quiz(posts, schedule, Qs, T):

@@ -2,6 +2,22 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-21 (night review) · Christmas morning quiz for people alone on the day
+- **Data (199 posts tracked, 196 with stats, TikTok metrics as of 12-21 19:07 CT; today's 19:00 was 7 minutes old):** posts from the last 7 days have **42,258** views (40,777 two nights ago). Top 8 days: 12-15 12:00 "Famous Bible verses" **14,578**, 12-17 16:00 F **11,467**, 12-15 16:00 Guess the Book **7,215**, 12-19 21:00 stack video **3,585 (103 shares)**. Bottom (1+ day old): 12-15 19:00 app story **78**, 12-14 19:00 app story **82**, 12-17 19:00 **104**. Photo posts: no new failure, because nothing has been queued as a photo since 12-20 21:00 (12-20 19:00 was the last photo and failed).
+- **Slideshow videos so far (judge 12-23):** 12-20 07:00 263, 12:00 679, 16:00 538, 21:00 281; 12-21 07:00 308, 12:00 172, 16:00 184 (under 12 h old). Same-slot photo medians: 07:00 250, 12:00 157, 16:00 210, 21:00 326. At par or ahead, with far more shares on stacks. Keep video mode.
+- **Change (gen.py `TOPIC_QUIZ_PINS`):** 12-25 07:00 is "Can you finish all 4 without looking? Bible verses for a lonely Christmas" (lonely topic, was "for when you feel stuck"). Hypothesis: on Christmas morning a need-based seasonal title finds more people (search and For You) than a generic one; the loneliness topic is above the list median (323, 2 posts). Only future lonely quizzes take different questions; the schedule is otherwise identical. 12-24 07:00 is already "for when you're grieving", and both noon quizzes are Christmas quizzes.
+- **Checked:** library.py and quiz.py 0 problems; gen.py OK; the 12-25 quiz rendered and looked at (kicker fits on one line).
+- **Verdict, app stories with new hooks (12-15 entry, judge 12-21): inconclusive, no lift.** Reruns with new hooks 78 / 273 / 104 (median 104) vs the app-story median 105; 12-19 and 12-20 failed as photos; 12-21 is the first one as a video. Keep the format (the owner's download format) and judge it on downloads if the owner shares them.
+- **Not changed:** noon kickers (judge 12-23), slideshow videos (12-23), chapter stacks at 21:00 (12-26), Guess the Book retired (12-29), daily loop quiz at 16:00 from 12-22 (12-31). Tonight's auto tuning step (from 12-24) is the same as last night's on formats and quiz styles.
+- **Research:** none tonight; the decision rests on the season and our own numbers.
+- **Watch:** 12-25 07:00 views vs the 07:00 median (250).
+- **Judge after:** 2026-12-29.
+- **Verdict:** pending.
+
+### YouTube (2026-12-21 night)
+- **No change.** Metrics as of 12-21 02:08 CT. "Grace covers today too" (12-20) 924 after about 6 h; "You don't need to fear tomorrow's news" 1,134; "Stay rooted" 951; "Lay it at the cross" 1,102. **"You don't walk through the valley alone" (12-19) has 2 views**, and two of the owner's hand-posted Shorts also sit at 1-3 views ("Read Your Bible and Forgot It by Lunch?", "Nobody From Church Asked Why I Left"), so YouTube sometimes doesn't distribute a post at all; nothing in our settings differs for those. "He makes beauty from ashes" went out at 20:00 tonight. Queued for 12-22 20:03: "He is working behind the scenes". One a day, per the owner's 12-16 decision (judge 12-23).
+- Owner's hand-posted Shorts, newest: "He Quit His Bible Plan on Day 3, So She Lit a Fuse" (not measured), "They Made a Group Chat Without Me" 1,361, "My Best Friend Told Everyone My Secret" 1,607, "Too Tired To Pray" 1,523, "How to Forgive Someone Who Isn't Sorry" **3,039**.
+
 ## 2026-12-20 (night review) · Every TikTok slot goes out as a slideshow video until photo posts recover
 - **Photos still failing:** tonight's 19:00 photo (app story "Team alone or team together?") failed with the same "TikTok is currently experiencing issues with publishing photo posts" error, the 8th photo failure in a row since 12-18 16:00. Leave it out of every comparison.
 - **Done tonight (the 12-19 plan):** the queued 21:00 photo (KC:88 "Save these for a heavy week") was replaced by its slideshow video, and every slot for 12-21 and 12-22 was published as video too. All 6 queued TikTok posts are videos.
