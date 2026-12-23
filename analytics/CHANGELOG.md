@@ -2,6 +2,22 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-22 (night review) · Noon kicker: "Verses you should know by heart" back in place of "grew up hearing" (from 2026-12-25)
+- **Data (204 posts tracked, 200 with stats, TikTok metrics as of the 12-22 evening refresh):** posts from the last 7 days have **21,571** views (42,258 last night): 12-15's two breakouts (14,603 and 7,220) left the window and nothing since 12-17 16:00 F (11,512) has broken 1,000 except the 12-19 21:00 stack video (**4,012, 118 shares**). Last 24 h: 736 from 5 posts (19:00 not measured yet). Bottom (1+ day old): 12-16 19:00 app story **78**, 12-18 19:00 **104**, 12-16 12:00 **118**.
+- **Verdict, slideshow videos (12-19 entry, judge 12-23; judged a day early, every slot has 2+ posts): kept.** 07:00 274 / 367 (photo median 250), 12:00 689 / 320 (157), 16:00 588 / 332 (210), 21:00 4,012 / 302 (326); 12-22 posts still young (198 / 94 / 143). At or above every slot's photo median, and stacks share far more. Stay on video on purpose even after Buffer fixes photo posts; leave `video_mode.json` `until` at null.
+- **Verdict, noon kickers (12-13 entry, judge 12-23): reverted in part.** Since 12-16 the noon quiz drew 118 / 170 / 153 / 689 (video) / 320 (Christmas) / 94 (young), median about 160, against 352 for 12-07..12-15. "Bible verses you grew up hearing" (the new one) got 153 on its only run. "Verses you should know by heart" was cut on 12-13 at 152 but then grew to 1,776.
+- **Change (gen.py `Q2_KICKERS3`, from 2026-12-25, first unpublished noon slot):** the rotation is "...heard all your life", "Famous Bible verses", "Verses you should know by heart" (same rotation slot as "grew up hearing", so other days keep their kicker). Christmas days keep "Christmas Bible verses". Only Q2 titles change (first one 12-27); schedule identical. Checked: library.py and quiz.py 0 problems; gen.py OK; Q2:2026-12-27 video cover rendered and looked at (kicker fits on one line).
+- **Not changed:** chapter stacks at 21:00 (judge 12-26), 12-25 lonely-Christmas quiz (12-29), Guess the Book retired (12-29), daily loop quiz at 16:00 (12-31). Tonight's auto tuning step (from 12-25) has the same format and quiz weights (KC 3.0, KV 1.5; F 3.0).
+- **Research:** none tonight.
+- **Watch:** noon median from 12-26 vs about 160 since 12-16.
+- **Judge after:** 2027-01-02.
+- **Verdict:** pending.
+
+### YouTube (2026-12-22 night)
+- **Verdict, one dated word Short a day in the evening (12-16 owner entry, judge 12-23): kept.** Evening word Shorts 1,103 / 961 / 1,172 / 5 / 1,110, plus "He makes beauty from ashes" 423 at about a day; median about 1,030 vs the 1,007 word baseline. Same reach with one post instead of two.
+- **No change.** "He is working behind the scenes" went out at 20:03 tonight (not measured). Queued for 12-23 20:06: "Your prayers are being heard". `youtube_tuning.json` stays (rays, 0.30).
+- Owner's hand-posted Shorts, newest: "He Quit His Bible Plan on Day 3, So She Lit a Fuse" 227, "Nobody From Church Asked Why I Left" 3, "They Made a Group Chat Without Me" 1,371, "My Best Friend Told Everyone My Secret" 1,617, "How to Forgive Someone Who Isn't Sorry" **3,041**.
+
 ## 2026-12-21 (night review) · Christmas morning quiz for people alone on the day
 - **Data (199 posts tracked, 196 with stats, TikTok metrics as of 12-21 19:07 CT; today's 19:00 was 7 minutes old):** posts from the last 7 days have **42,258** views (40,777 two nights ago). Top 8 days: 12-15 12:00 "Famous Bible verses" **14,578**, 12-17 16:00 F **11,467**, 12-15 16:00 Guess the Book **7,215**, 12-19 21:00 stack video **3,585 (103 shares)**. Bottom (1+ day old): 12-15 19:00 app story **78**, 12-14 19:00 app story **82**, 12-17 19:00 **104**. Photo posts: no new failure, because nothing has been queued as a photo since 12-20 21:00 (12-20 19:00 was the last photo and failed).
 - **Slideshow videos so far (judge 12-23):** 12-20 07:00 263, 12:00 679, 16:00 538, 21:00 281; 12-21 07:00 308, 12:00 172, 16:00 184 (under 12 h old). Same-slot photo medians: 07:00 250, 12:00 157, 16:00 210, 21:00 326. At par or ahead, with far more shares on stacks. Keep video mode.
