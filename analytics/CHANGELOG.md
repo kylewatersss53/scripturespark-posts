@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date · change · why · metric to watch · judge after · verdict (kept / reverted / inconclusive).
 
+## 2026-12-23 (night review) · App-story videos cut faster: hook 2.0 s (was 3.0), story slides 3.5 s (was 4.5) (from 2026-12-26)
+- **Data (209 posts tracked, 205 with stats, TikTok metrics as of 12-23 17:09 CT):** posts from the last 7 days have **22,189** views (21,571 last night); last 24 h **814** from 4 measured posts (19:00 not measured yet). Top 8 days: 12-17 16:00 F **11,555**, 12-19 21:00 stack video **4,220 (128 shares)**, 12-20 12:00 Famous verses **690**. Bottom (1+ day old): 12-18 19:00 app story **104**, 12-16 12:00 **118**, 12-16 16:00 **127**.
+- **Why:** the 19:00 app stories as slideshow videos hold people for **2.3-2.5 s** on average (12-21 21-day John 2.32 s / 159 views, 12-21 couples 7 days 2.48 s / 159), the shortest watch on the account, and their hook slide stays up for 3.0 s, so most viewers scroll before the first cut. In the same videos, quizzes cut at 2.5 s and hold 7-8 s; stacks hold the 5 s cover for about 4 s. Hypothesis: an earlier first cut (2.0 s) and a quicker story pace keep more people past the hook. Story slides are one short sentence, readable in 3.5 s.
+- **Change (make_video.py `slide_seconds`, type A):** [2.0] + [3.5] x story slides + [3.0] promo (an 8-slide story is now 26 s, was 33 s). First affected post: 12-26 19:00 (12-24 and 12-25 are published and frozen). Checked: library.py and quiz.py 0 problems, gen.py OK, a test slideshow rendered and looked at (second slide on screen at 2.3 s, 26.0 s long).
+- **Not changed:** chapter stacks at 21:00 (judge 12-26; since 12-20 4,220 / 304 / 343 / 322, median now about 340), 12-25 lonely-Christmas quiz (12-29), Guess the Book retired (12-29), daily loop quiz at 16:00 (12-31; 285 and 117 so far), noon kickers (01-02). Tonight's auto tuning step (from 12-26) has the same format and quiz weights (KC 3.0, KV 1.5; F 3.0).
+- **Research:** none tonight.
+- **Watch:** 19:00 average watch and views from 12-26 vs 2.3-2.5 s / median 159 (videos 12-21..12-23).
+- **Judge after:** 2026-12-31.
+- **Verdict:** pending.
+
+### YouTube (2026-12-23 night)
+- **No change.** Metrics as of 12-23 09:34 CT. "He is working behind the scenes" (12-22) **951** after about 13 h; "He makes beauty from ashes" 438; "Grace covers today too" 1,229; "You don't need to fear tomorrow's news" 1,179. "Your prayers are being heard" went out at 20:06 tonight (not measured). Queued for 12-24 20:09: "He leaves the ninety-nine for you". `youtube_tuning.json` stays (rays, 0.30).
+- Owner's hand-posted Shorts, newest: "He Quit His Bible Plan on Day 3, So She Lit a Fuse" 229, "Nobody From Church Asked Why I Left" 3, "They Made a Group Chat Without Me" 1,374, "My Best Friend Told Everyone My Secret" 1,618, "How to Forgive Someone Who Isn't Sorry" **3,041**.
+
 ## 2026-12-22 (night review) · Noon kicker: "Verses you should know by heart" back in place of "grew up hearing" (from 2026-12-25)
 - **Data (204 posts tracked, 200 with stats, TikTok metrics as of the 12-22 evening refresh):** posts from the last 7 days have **21,571** views (42,258 last night): 12-15's two breakouts (14,603 and 7,220) left the window and nothing since 12-17 16:00 F (11,512) has broken 1,000 except the 12-19 21:00 stack video (**4,012, 118 shares**). Last 24 h: 736 from 5 posts (19:00 not measured yet). Bottom (1+ day old): 12-16 19:00 app story **78**, 12-18 19:00 **104**, 12-16 12:00 **118**.
 - **Verdict, slideshow videos (12-19 entry, judge 12-23; judged a day early, every slot has 2+ posts): kept.** 07:00 274 / 367 (photo median 250), 12:00 689 / 320 (157), 16:00 588 / 332 (210), 21:00 4,012 / 302 (326); 12-22 posts still young (198 / 94 / 143). At or above every slot's photo median, and stacks share far more. Stay on video on purpose even after Buffer fixes photo posts; leave `video_mode.json` `until` at null.

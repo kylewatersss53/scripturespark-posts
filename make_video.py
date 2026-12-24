@@ -72,8 +72,8 @@ def slide_seconds(n, post_type):
     """Seconds per slide for a slideshow video."""
     if post_type in ("Q", "Q2", "QT"):   # cover, 4 x (question, answer), promo
         return [2.5] + [5.0 if i % 2 else 3.0 for i in range(1, n - 1)] + [3.0]
-    if post_type == "A":
-        return [3.0] + [4.5] * (n - 2) + [3.0]
+    if post_type == "A":   # app story: hook, story slides, promo. Faster cuts since 2026-12-26 (avg watch 2.3-2.5 s on a 3 s hook)
+        return [2.0] + [3.5] * (n - 2) + [3.0]
     return [5.0] * (n - 1) + [3.0]
 
 def make_slideshow(frames, out, post_type, music=None, key=""):
