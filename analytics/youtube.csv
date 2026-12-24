@@ -15,21 +15,22 @@ buffer_id,key,date,time,weekday,slot,kind,bg,overlay,title,views,likes,comments,
 6b176dd3ca111b1e87213144,2026-12-08-lf,2026-12-08,17:55,Tue,lf,lift,bible,0.3,Prepare your heart,897,63,1,0,,2026-12-21T08:08:34.199Z
 6b18c01b6c8b830c75ee904c,2026-12-09-w1,2026-12-09,08:10,Wed,w1,word,night,0.55,Forgiveness will set you free,666,44,0,0,,2026-12-22T11:45:07.109Z
 6b18c01c9deff8d778dbf0ba,2026-12-09-lf,2026-12-09,18:15,Wed,lf,lift,bible,0.55,Quiet doesn't mean absent,1289,138,0,0,,2026-12-22T11:45:07.109Z
-6b1a114f6ff2a3f273cf1bbc,2026-12-10-w1,2026-12-10,08:30,Thu,w1,word,golden,0.3,Slow down and be still,123,9,0,0,,2026-12-22T11:45:07.109Z
-6b1a11506ff2a3f273cf1bbd,2026-12-10-lf,2026-12-10,18:35,Thu,lf,lift,bible,0.3,Lay it down,91,5,0,0,,2026-12-22T11:45:07.109Z
-6b1b6260ac1d802c2be9bb88,2026-12-11-w1,2026-12-11,08:50,Fri,w1,word,dawn,0.55,God fights for you,143,11,1,0,,2026-12-22T11:45:07.109Z
-6b1b6261a46e408d2099e3d0,2026-12-11-lf,2026-12-11,18:55,Fri,lf,lift,bible,0.55,Light in the dark,963,34,1,0,,2026-12-22T11:45:07.109Z
-6b1cb3e0eb81417f37e65c70,2026-12-12-w1,2026-12-12,09:10,Sat,w1,word,rays,0.3,He will finish what He started in you,1020,87,3,0,,2026-12-22T11:45:07.109Z
-6b1cb3e1669944ad5fad9e01,2026-12-12-lf,2026-12-12,19:15,Sat,lf,lift,bible,0.55,Breathe,1167,126,2,0,,2026-12-22T11:45:07.109Z
-6b1e05682efac0defcf031f5,2026-12-13-w1,2026-12-13,09:30,Sun,w1,word,golden,0.55,Peace is possible today,1016,63,2,0,,2026-12-22T11:45:07.109Z
-6b1e05695764005428508cf7,2026-12-13-lf,2026-12-13,19:35,Sun,lf,lift,bible,0.55,Sunday,1098,70,1,0,,2026-12-22T11:45:07.109Z
-6b1f56d85764005428b5965e,2026-12-14-w1,2026-12-14,09:32,Mon,w1,word,rays,0.3,He goes before you,1440,99,4,0,,2026-12-22T11:45:07.108Z
-6b1f56d94e5641fbccfc5bce,2026-12-14-lf,2026-12-14,19:37,Mon,lf,lift,bible,0.55,Emmanuel,1991,194,0,0,,2026-12-22T11:45:07.108Z
-6b20a85d8f61f5c2da49631b,2026-12-15-lf,2026-12-15,19:39,Tue,lf,lift,bible,0.55,He sees you,1123,96,2,0,,2026-12-22T11:45:07.108Z
-6b21fa553bd148c2c9a3370d,2026-12-16-w1,2026-12-16,19:45,Wed,w1,word,rays,0.3,Lay it at the cross,1103,90,0,0,,2026-12-22T11:45:07.108Z
-6b234b14f2e4ce8c6e552111,2026-12-17-w1,2026-12-17,19:48,Thu,w1,word,rays,0.3,Stay rooted,961,95,4,0,,2026-12-22T11:45:07.108Z
-6b249c9e9ad967ec1ee82db8,2026-12-18-w1,2026-12-18,19:51,Fri,w1,word,rays,0.3,You don't need to fear tomorrow's news,1172,66,0,0,,2026-12-22T11:45:07.108Z
-6b25ee1df769fff11520db36,2026-12-19-w1,2026-12-19,19:54,Sat,w1,word,rays,0.3,You don't walk through the valley alone,5,0,0,0,,2026-12-22T11:45:07.108Z
-6b273faaba690c34a1156525,2026-12-20-w1,2026-12-20,19:57,Sun,w1,word,rays,0.3,Grace covers today too,1110,56,2,0,,2026-12-22T11:45:07.108Z
-6b2891dcf2c012c1b79abafd,2026-12-21-w1,2026-12-21,20:00,Mon,w1,word,rays,0.3,He makes beauty from ashes,423,28,0,0,,2026-12-22T11:45:07.107Z
-6b29e2f5b73269c56616a93f,2026-12-22-w1,2026-12-22,20:03,Tue,w1,word,rays,0.3,He is working behind the scenes,0,0,0,0,,2026-12-23T02:04:25.786Z
+6b1a114f6ff2a3f273cf1bbc,2026-12-10-w1,2026-12-10,08:30,Thu,w1,word,golden,0.3,Slow down and be still,123,9,0,0,,2026-12-23T15:34:03.888Z
+6b1a11506ff2a3f273cf1bbd,2026-12-10-lf,2026-12-10,18:35,Thu,lf,lift,bible,0.3,Lay it down,91,5,0,0,,2026-12-23T15:34:03.888Z
+6b1b6260ac1d802c2be9bb88,2026-12-11-w1,2026-12-11,08:50,Fri,w1,word,dawn,0.55,God fights for you,143,11,1,0,,2026-12-23T15:34:03.888Z
+6b1b6261a46e408d2099e3d0,2026-12-11-lf,2026-12-11,18:55,Fri,lf,lift,bible,0.55,Light in the dark,963,34,1,0,,2026-12-23T15:34:03.887Z
+6b1cb3e0eb81417f37e65c70,2026-12-12-w1,2026-12-12,09:10,Sat,w1,word,rays,0.3,He will finish what He started in you,1022,87,3,0,,2026-12-23T15:34:03.887Z
+6b1cb3e1669944ad5fad9e01,2026-12-12-lf,2026-12-12,19:15,Sat,lf,lift,bible,0.55,Breathe,1167,126,2,0,,2026-12-23T15:34:03.887Z
+6b1e05682efac0defcf031f5,2026-12-13-w1,2026-12-13,09:30,Sun,w1,word,golden,0.55,Peace is possible today,1016,63,2,0,,2026-12-23T15:34:03.887Z
+6b1e05695764005428508cf7,2026-12-13-lf,2026-12-13,19:35,Sun,lf,lift,bible,0.55,Sunday,1098,70,1,0,,2026-12-23T15:34:03.887Z
+6b1f56d85764005428b5965e,2026-12-14-w1,2026-12-14,09:32,Mon,w1,word,rays,0.3,He goes before you,1440,99,4,0,,2026-12-23T15:34:03.887Z
+6b1f56d94e5641fbccfc5bce,2026-12-14-lf,2026-12-14,19:37,Mon,lf,lift,bible,0.55,Emmanuel,1991,194,0,0,,2026-12-23T15:34:03.887Z
+6b20a85d8f61f5c2da49631b,2026-12-15-lf,2026-12-15,19:39,Tue,lf,lift,bible,0.55,He sees you,1123,96,2,0,,2026-12-23T15:34:03.887Z
+6b21fa553bd148c2c9a3370d,2026-12-16-w1,2026-12-16,19:45,Wed,w1,word,rays,0.3,Lay it at the cross,1103,90,0,0,,2026-12-23T15:34:03.887Z
+6b234b14f2e4ce8c6e552111,2026-12-17-w1,2026-12-17,19:48,Thu,w1,word,rays,0.3,Stay rooted,961,95,4,0,,2026-12-23T15:34:03.887Z
+6b249c9e9ad967ec1ee82db8,2026-12-18-w1,2026-12-18,19:51,Fri,w1,word,rays,0.3,You don't need to fear tomorrow's news,1179,67,0,0,,2026-12-23T15:34:03.886Z
+6b25ee1df769fff11520db36,2026-12-19-w1,2026-12-19,19:54,Sat,w1,word,rays,0.3,You don't walk through the valley alone,5,0,0,0,,2026-12-23T15:34:03.886Z
+6b273faaba690c34a1156525,2026-12-20-w1,2026-12-20,19:57,Sun,w1,word,rays,0.3,Grace covers today too,1229,61,2,0,,2026-12-23T15:34:03.886Z
+6b2891dcf2c012c1b79abafd,2026-12-21-w1,2026-12-21,20:00,Mon,w1,word,rays,0.3,He makes beauty from ashes,438,29,0,0,,2026-12-23T15:34:03.886Z
+6b29e2f5b73269c56616a93f,2026-12-22-w1,2026-12-22,20:03,Tue,w1,word,rays,0.3,He is working behind the scenes,951,60,2,0,,2026-12-23T15:34:03.886Z
+6b2b3496c966e5f43c0014b3,2026-12-23-w1,2026-12-23,20:06,Wed,w1,word,rays,0.3,Your prayers are being heard,0,0,0,0,,2026-12-24T02:07:25.579Z
