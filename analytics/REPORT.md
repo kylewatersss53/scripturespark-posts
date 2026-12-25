@@ -1,6 +1,6 @@
 # TikTok performance report
 
-Updated 2026-12-23 20:40 Central. 209 posts tracked, 205 with stats so far.
+Updated 2026-12-24 20:41 Central. 214 posts tracked, 210 with stats so far.
 Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked against this account's own posts (0 to 1). Buffer does not report saves; check TikTok Studio for those.
 
 ### By format
@@ -10,25 +10,25 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 | Daily word video | 6 | 412 | 5.6 | 0.4 | 1.2 | 5.3s | 0.68 |
 | Verse list stack | 11 | 390 | 6.5 | 0.0 | 13.0 | 5.8s | 0.66 |
 | Chapter list stack | 9 | 463 | 7.5 | 0.1 | 24.3 | 7.6s | 0.63 |
-| Slideshow video (photo outage) | 18 | 294 | 3.9 | 0.1 | 14.8 | 6.3s | 0.54 |
+| Slideshow video (photo outage) | 23 | 304 | 3.7 | 0.1 | 13.5 | 6.3s | 0.55 |
 | Bible quiz | 85 | 210 | 1.0 | 0.1 | 0.5 | 14.1s | 0.52 |
 | Verse video (9pm) | 3 | 254 | 3.5 | 0.0 | 0.0 | 2.2s | 0.47 |
-| Red Letter video (7am) | 2 | 184 | 1.4 | 0.0 | 0.0 | 1.5s | 0.43 |
 | 10 chapters | 28 | 129 | 5.9 | 0.2 | 15.3 | 4.8s | 0.43 |
+| Red Letter video (7am) | 2 | 184 | 1.4 | 0.0 | 0.0 | 1.5s | 0.43 |
 | 10 verses | 27 | 130 | 6.1 | 0.3 | 13.4 | 7.2s | 0.42 |
 | App story | 13 | 105 | 3.6 | 0.0 | 13.6 | 4.5s | 0.34 |
-| 7-day plan | 3 | 87 | 2.7 | 0.0 | 8.3 | 3.7s | 0.33 |
+| 7-day plan | 3 | 87 | 2.7 | 0.0 | 8.3 | 3.7s | 0.34 |
 
 ### By time slot
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
 | 14:33 | 1 | 424 | 5.4 | 0.0 | 2.4 | 4.6s | 0.70 |
-| 21:00 | 42 | 328 | 6.7 | 0.2 | 20.6 | 5.7s | 0.59 |
-| 16:00 | 41 | 231 | 1.1 | 0.1 | 0.6 | 13.1s | 0.53 |
-| 07:00 | 41 | 241 | 1.5 | 0.2 | 0.4 | 12.3s | 0.53 |
-| 12:00 | 40 | 154 | 1.1 | 0.1 | 0.9 | 9.2s | 0.44 |
-| 19:00 | 40 | 131 | 5.5 | 0.1 | 14.7 | 5.7s | 0.40 |
+| 21:00 | 43 | 344 | 6.6 | 0.2 | 20.6 | 5.7s | 0.59 |
+| 07:00 | 42 | 262 | 1.5 | 0.2 | 0.4 | 12.2s | 0.53 |
+| 16:00 | 42 | 243 | 1.1 | 0.1 | 0.6 | 13.0s | 0.53 |
+| 12:00 | 41 | 170 | 1.1 | 0.1 | 0.9 | 9.1s | 0.44 |
+| 19:00 | 41 | 131 | 5.5 | 0.1 | 14.5 | 5.6s | 0.40 |
 
 ### Quiz styles
 
@@ -36,8 +36,8 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 |---|---|---|---|---|---|---|---|
 | Finish the Verse | 77 | 215 | 1.0 | 0.1 | 0.5 | 14.0s | 0.53 |
 | Guess the Book | 6 | 248 | 1.2 | 0.1 | 1.1 | 16.2s | 0.52 |
-| Who Said It? | 1 | 164 | 1.8 | 0.0 | 0.0 | 10.7s | 0.40 |
-| Bible Trivia | 1 | 82 | 0.0 | 0.0 | 0.0 | 6.9s | 0.14 |
+| Who Said It? | 1 | 164 | 1.8 | 0.0 | 0.0 | 10.7s | 0.39 |
+| Bible Trivia | 1 | 82 | 0.0 | 0.0 | 0.0 | 6.9s | 0.15 |
 
 ### List title styles
 
@@ -45,7 +45,7 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 |---|---|---|---|---|---|---|---|
 | other | 29 | 344 | 6.9 | 0.0 | 20.3 | 5.9s | 0.57 |
 | about | 3 | 188 | 4.9 | 0.0 | 11.1 | 5.1s | 0.54 |
-| read-this | 2 | 603 | 7.0 | 0.0 | 5.0 | 3.8s | 0.46 |
+| read-this | 2 | 603 | 7.0 | 0.0 | 5.0 | 3.8s | 0.47 |
 | 10-number | 3 | 188 | 3.9 | 0.0 | 1.7 | 14.9s | 0.46 |
 | dare | 3 | 118 | 4.6 | 1.6 | 4.9 | 4.1s | 0.42 |
 | when-you | 38 | 124 | 6.2 | 0.2 | 17.0 | 5.8s | 0.41 |
@@ -54,15 +54,15 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
-| life | 11 | 399 | 6.2 | 0.0 | 14.3 | 9.2s | 0.64 |
-| any | 8 | 311 | 6.3 | 0.0 | 29.6 | 6.1s | 0.63 |
-| heart | 34 | 262 | 3.5 | 0.2 | 8.2 | 10.0s | 0.52 |
+| life | 12 | 398 | 6.2 | 0.0 | 13.8 | 8.8s | 0.64 |
+| any | 8 | 312 | 6.3 | 0.0 | 29.9 | 6.1s | 0.63 |
+| heart | 35 | 274 | 3.5 | 0.2 | 8.3 | 9.9s | 0.52 |
 | family | 11 | 254 | 2.2 | 0.1 | 4.2 | 7.6s | 0.48 |
-| mind | 39 | 160 | 4.8 | 0.3 | 9.6 | 8.0s | 0.47 |
-| faith | 7 | 181 | 4.5 | 0.0 | 0.7 | 6.7s | 0.45 |
+| mind | 39 | 161 | 4.8 | 0.3 | 9.5 | 8.0s | 0.47 |
+| faith | 7 | 181 | 4.4 | 0.0 | 0.7 | 6.7s | 0.44 |
 | love | 4 | 173 | 2.5 | 0.0 | 3.2 | 5.8s | 0.39 |
-| study | 1 | 150 | 0.7 | 0.0 | 0.0 | 2.2s | 0.33 |
-| seasons | 4 | 113 | 2.7 | 0.0 | 0.0 | 3.5s | 0.25 |
+| study | 1 | 150 | 0.7 | 0.0 | 0.0 | 2.2s | 0.32 |
+| seasons | 4 | 113 | 2.7 | 0.0 | 0.0 | 3.5s | 0.24 |
 
 ### Topics (2+ posts)
 
@@ -71,26 +71,26 @@ Score = 70% views, 12% share rate, 10% comment rate, 8% like rate, each ranked a
 | dads | 2 | 1,126 | 5.8 | 0.0 | 18.2 | 6.1s | 0.56 |
 | lonely | 2 | 323 | 6.8 | 0.0 | 24.8 | 6.0s | 0.55 |
 | sickness | 2 | 870 | 5.1 | 1.1 | 29.3 | 16.2s | 0.55 |
-| depression | 2 | 818 | 8.6 | 0.0 | 26.9 | 7.8s | 0.53 |
+| depression | 2 | 818 | 8.6 | 0.0 | 26.9 | 7.8s | 0.54 |
 | panic | 2 | 535 | 5.1 | 0.0 | 14.0 | 8.0s | 0.53 |
-| trauma | 2 | 416 | 7.6 | 1.2 | 24.1 | 6.9s | 0.51 |
+| trauma | 2 | 416 | 7.6 | 1.2 | 24.1 | 6.9s | 0.52 |
+| brokenheart | 2 | 326 | 5.4 | 0.0 | 3.1 | 4.9s | 0.50 |
 | faith | 2 | 216 | 4.8 | 0.0 | 2.3 | 10.4s | 0.50 |
-| brokenheart | 2 | 326 | 5.4 | 0.0 | 3.1 | 4.9s | 0.49 |
 | strength | 2 | 291 | 7.0 | 0.0 | 30.9 | 8.0s | 0.49 |
-| peace | 2 | 162 | 4.3 | 0.0 | 6.2 | 4.8s | 0.43 |
+| peace | 2 | 162 | 4.3 | 0.0 | 6.2 | 4.8s | 0.42 |
 | thanksgiving | 3 | 119 | 3.3 | 0.0 | 0.0 | 3.9s | 0.26 |
 
 ### Weekday
 
 | | posts | median views | likes % | comments / 1k views | shares / 1k views | avg watch (videos) | score |
 |---|---|---|---|---|---|---|---|
-| Sun | 29 | 344 | 4.4 | 0.1 | 11.9 | 9.1s | 0.56 |
-| Sat | 25 | 276 | 1.6 | 0.1 | 5.5 | 9.8s | 0.55 |
-| Tue | 33 | 254 | 1.6 | 0.2 | 1.4 | 9.0s | 0.54 |
-| Mon | 28 | 204 | 2.3 | 0.1 | 2.7 | 8.4s | 0.53 |
-| Fri | 27 | 188 | 1.8 | 0.2 | 3.6 | 10.6s | 0.50 |
-| Thu | 30 | 162 | 2.3 | 0.0 | 2.8 | 9.0s | 0.46 |
-| Wed | 33 | 141 | 2.7 | 0.2 | 2.1 | 8.5s | 0.39 |
+| Sun | 29 | 344 | 4.4 | 0.1 | 11.8 | 9.1s | 0.56 |
+| Sat | 25 | 276 | 1.6 | 0.1 | 5.6 | 9.8s | 0.55 |
+| Tue | 33 | 254 | 1.6 | 0.2 | 1.5 | 9.1s | 0.54 |
+| Mon | 28 | 204 | 2.3 | 0.1 | 2.7 | 8.4s | 0.52 |
+| Fri | 27 | 188 | 1.8 | 0.2 | 3.6 | 10.6s | 0.49 |
+| Thu | 33 | 164 | 2.3 | 0.0 | 2.7 | 8.9s | 0.45 |
+| Wed | 35 | 158 | 2.8 | 0.2 | 2.1 | 8.3s | 0.41 |
 
 Daily word videos (12 s): people watch 44% of the video on average (over 100% means rewatches).
 
@@ -112,7 +112,7 @@ Daily word videos (12 s): people watch 44% of the video on average (over 100% me
 
 ### Current tuning
 
-Applies from 2026-12-25 (made 2026-12-22 from 200 posts).
+Applies from 2026-12-26 (made 2026-12-23 from 205 posts).
 
 List formats: 10 verses ×0.15, 10 chapters ×0.15, 7-day plan ×0.15, Chapter list stack ×3.00, Verse list stack ×1.50
 

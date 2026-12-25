@@ -1,17 +1,17 @@
 # YouTube Shorts report
 
-35 posts. Views keep growing for days; compare medians of 3+ posts.
+36 posts. Views keep growing for days; compare medians of 3+ posts.
 
 ## By video type
 | group | posts | median views | best |
 |---|---|---|---|
 | lift | 14 | 1145 | 3362 |
-| word | 21 | 1010 | 1440 |
+| word | 22 | 1013 | 1440 |
 
 ## By background (word videos)
 | group | posts | median views | best |
 |---|---|---|---|
-| rays | 13 | 1103 | 1440 |
+| rays | 14 | 1063 | 1440 |
 | night | 2 | 838 | 1010 |
 | golden | 4 | 570 | 1142 |
 | dawn | 2 | 182 | 222 |
@@ -20,13 +20,13 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | 0.55 | 15 | 1104 | 3362 |
-| 0.3 | 20 | 994 | 1440 |
+| 0.3 | 21 | 1010 | 1440 |
 
 ## By background + overlay (word videos)
 | group | posts | median views | best |
 |---|---|---|---|
 | rays 0.55 | 1 | 1104 | 1104 |
-| rays 0.3 | 12 | 1062 | 1440 |
+| rays 0.3 | 13 | 1023 | 1440 |
 | golden 0.55 | 3 | 1016 | 1142 |
 | night 0.3 | 1 | 1010 | 1010 |
 | night 0.55 | 1 | 666 | 666 |
@@ -38,7 +38,7 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | lf | 14 | 1145 | 3362 |
-| w1 | 20 | 1013 | 1440 |
+| w1 | 21 | 1016 | 1440 |
 | w2 | 1 | 0 | 0 |
 
 ## By posting hour
@@ -48,11 +48,11 @@
 | 06:00 | 2 | 1174 | 1205 |
 | 12:00 | 1 | 1157 | 1157 |
 | 19:00 | 9 | 1123 | 1991 |
-| 09:00 | 3 | 1022 | 1440 |
+| 09:00 | 3 | 1023 | 1440 |
 | 07:00 | 3 | 1010 | 1104 |
 | 17:00 | 3 | 978 | 1224 |
 | 18:00 | 3 | 963 | 1289 |
-| 20:00 | 3 | 438 | 951 |
+| 20:00 | 4 | 680 | 1022 |
 | 08:00 | 3 | 143 | 666 |
 | 14:00 | 1 | 0 | 0 |
 
@@ -62,18 +62,19 @@
 | Mon | 5 | 1224 | 1991 |
 | Fri | 5 | 1179 | 1205 |
 | Wed | 7 | 1103 | 1289 |
-| Sat | 5 | 1022 | 1167 |
-| Sun | 5 | 1016 | 1229 |
-| Tue | 4 | 924 | 1123 |
-| Thu | 4 | 542 | 3362 |
+| Sat | 5 | 1023 | 1167 |
+| Sun | 5 | 1016 | 1249 |
+| Tue | 4 | 960 | 1123 |
+| Thu | 5 | 123 | 3362 |
 
 ## All posts (newest first)
 | date | time | slot | bg | overlay | title | views | likes | avg watch |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 | 20:06 | w1 | rays | 0.3 | Your prayers are being heard | 0 | 0 |  |
-| 2026-12-22 | 20:03 | w1 | rays | 0.3 | He is working behind the scenes | 951 | 60 |  |
-| 2026-12-21 | 20:00 | w1 | rays | 0.3 | He makes beauty from ashes | 438 | 29 |  |
-| 2026-12-20 | 19:57 | w1 | rays | 0.3 | Grace covers today too | 1229 | 61 |  |
+| 2026-12-24 | 20:09 | w1 | rays | 0.3 | He leaves the ninety-nine for you | 0 | 0 |  |
+| 2026-12-23 | 20:06 | w1 | rays | 0.3 | Your prayers are being heard | 922 | 48 |  |
+| 2026-12-22 | 20:03 | w1 | rays | 0.3 | He is working behind the scenes | 1022 | 63 |  |
+| 2026-12-21 | 20:00 | w1 | rays | 0.3 | He makes beauty from ashes | 439 | 29 |  |
+| 2026-12-20 | 19:57 | w1 | rays | 0.3 | Grace covers today too | 1249 | 61 |  |
 | 2026-12-19 | 19:54 | w1 | rays | 0.3 | You don't walk through the valley alone | 5 | 0 |  |
 | 2026-12-18 | 19:51 | w1 | rays | 0.3 | You don't need to fear tomorrow's news | 1179 | 67 |  |
 | 2026-12-17 | 19:48 | w1 | rays | 0.3 | Stay rooted | 961 | 95 |  |
@@ -84,7 +85,7 @@
 | 2026-12-13 | 19:35 | lf | bible | 0.55 | Sunday | 1098 | 70 |  |
 | 2026-12-13 | 09:30 | w1 | golden | 0.55 | Peace is possible today | 1016 | 63 |  |
 | 2026-12-12 | 19:15 | lf | bible | 0.55 | Breathe | 1167 | 126 |  |
-| 2026-12-12 | 09:10 | w1 | rays | 0.3 | He will finish what He started in you | 1022 | 87 |  |
+| 2026-12-12 | 09:10 | w1 | rays | 0.3 | He will finish what He started in you | 1023 | 87 |  |
 | 2026-12-11 | 18:55 | lf | bible | 0.55 | Light in the dark | 963 | 34 |  |
 | 2026-12-11 | 08:50 | w1 | dawn | 0.55 | God fights for you | 143 | 11 |  |
 | 2026-12-10 | 18:35 | lf | bible | 0.3 | Lay it down | 91 | 5 |  |
