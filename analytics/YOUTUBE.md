@@ -1,17 +1,17 @@
 # YouTube Shorts report
 
-37 posts. Views keep growing for days; compare medians of 3+ posts.
+38 posts. Views keep growing for days; compare medians of 3+ posts.
 
 ## By video type
 | group | posts | median views | best |
 |---|---|---|---|
 | lift | 14 | 1145 | 3362 |
-| word | 23 | 1010 | 1440 |
+| word | 24 | 995 | 1440 |
 
 ## By background (word videos)
 | group | posts | median views | best |
 |---|---|---|---|
-| rays | 15 | 1026 | 1440 |
+| rays | 16 | 1025 | 1440 |
 | night | 2 | 838 | 1010 |
 | golden | 4 | 570 | 1142 |
 | dawn | 2 | 182 | 222 |
@@ -20,13 +20,13 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | 0.55 | 15 | 1104 | 3362 |
-| 0.3 | 22 | 995 | 1440 |
+| 0.3 | 23 | 980 | 1440 |
 
 ## By background + overlay (word videos)
 | group | posts | median views | best |
 |---|---|---|---|
 | rays 0.55 | 1 | 1104 | 1104 |
-| rays 0.3 | 14 | 1025 | 1440 |
+| rays 0.3 | 15 | 1024 | 1440 |
 | golden 0.55 | 3 | 1016 | 1142 |
 | night 0.3 | 1 | 1010 | 1010 |
 | night 0.55 | 1 | 666 | 666 |
@@ -38,7 +38,7 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | lf | 14 | 1145 | 3362 |
-| w1 | 22 | 1013 | 1440 |
+| w1 | 23 | 1010 | 1440 |
 | w2 | 1 | 0 | 0 |
 
 ## By posting hour
@@ -52,7 +52,7 @@
 | 07:00 | 3 | 1010 | 1104 |
 | 17:00 | 3 | 978 | 1224 |
 | 18:00 | 3 | 963 | 1289 |
-| 20:00 | 5 | 936 | 1026 |
+| 20:00 | 6 | 688 | 1026 |
 | 08:00 | 3 | 143 | 666 |
 | 14:00 | 1 | 0 | 0 |
 
@@ -62,14 +62,15 @@
 | Mon | 5 | 1224 | 1991 |
 | Wed | 7 | 1103 | 1289 |
 | Fri | 6 | 1071 | 1205 |
-| Sat | 5 | 1024 | 1167 |
 | Sun | 5 | 1016 | 1249 |
+| Sat | 6 | 990 | 1167 |
 | Tue | 4 | 962 | 1123 |
 | Thu | 5 | 936 | 3362 |
 
 ## All posts (newest first)
 | date | time | slot | bg | overlay | title | views | likes | avg watch |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-26 | 20:15 | w1 | rays | 0.3 | God is bigger than your anxiety | 0 | 0 |  |
 | 2026-12-25 | 20:12 | w1 | rays | 0.3 | His love never quits | 0 | 0 |  |
 | 2026-12-24 | 20:09 | w1 | rays | 0.3 | He leaves the ninety-nine for you | 936 | 67 |  |
 | 2026-12-23 | 20:06 | w1 | rays | 0.3 | Your prayers are being heard | 980 | 49 |  |

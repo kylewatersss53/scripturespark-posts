@@ -449,6 +449,9 @@ Q2_KICKERS2_FROM = "2026-12-16"   # 2026-12-13 review: keep the two noon kickers
 Q2_KICKERS2 = ["Bible verses you've heard all your life", "Famous Bible verses", "Bible verses you grew up hearing"]
 Q2_KICKERS3_FROM = "2026-12-25"   # 2026-12-22 review: "grew up hearing" (153) out, "Verses you should know by heart" (152, then 1,776) back; same rotation slot
 Q2_KICKERS3 = ["Bible verses you've heard all your life", "Famous Bible verses", "Verses you should know by heart"]
+NY_Q2_FROM = "2026-12-30"   # 2026-12-26 review: seasonal noon kicker (Christmas noon quizzes median 317 vs ~160 for the plain kickers); 01-01 skipped (07:00 is the New Year quiz)
+NY_Q2_DAYS = {"12-31", "01-02"}
+NY_KICKER = "Bible verses to carry into the new year"
 DISTINCT_ANSWERS_FROM = "2026-12-06"   # 2026-12-03 review: a topic quiz never repeats an answer word (same first 4 letters)
 NO_REPEAT_FROM = "2026-12-03"   # 2026-11-30 review: from this day a list post already published (analytics/performance.csv) is never picked again
 LATE2_FROM = "2026-12-17"  # first day a new cycle may include "late2" questions; asked-recently questions also go last in it
@@ -607,6 +610,8 @@ def add_quiz(posts, schedule, Qs, hist=()):
                 k2 = Q2_KICKERS[(dt.date.fromisoformat(d) - dt.date.fromisoformat(Q2_VARIANT_FROM)).days % len(Q2_KICKERS)]
                 if d >= Q2_KICKERS2_FROM:
                     k2 = (Q2_KICKERS3 if d >= Q2_KICKERS3_FROM else Q2_KICKERS2)[(dt.date.fromisoformat(d) - dt.date.fromisoformat(Q2_KICKERS2_FROM)).days % len(Q2_KICKERS2)]
+                if d >= NY_Q2_FROM and d[5:] in NY_Q2_DAYS:
+                    k2 = NY_KICKER
                 ti2 = f"{h2} {k2}"
             q2.append({"id": f"Q2:{d}", "t": "Q", "date": d, "f": "F", "qs": take("F"), "ti": ti2, "kick": k2, "head": h2})
         else:
