@@ -50,8 +50,8 @@
 | 19:00 | 9 | 1123 | 1991 |
 | 09:00 | 3 | 1024 | 1440 |
 | 07:00 | 3 | 1010 | 1104 |
+| 20:00 | 7 | 989 | 1175 |
 | 17:00 | 3 | 978 | 1224 |
-| 20:00 | 7 | 964 | 1072 |
 | 18:00 | 3 | 963 | 1289 |
 | 08:00 | 3 | 143 | 666 |
 | 14:00 | 1 | 0 | 0 |
@@ -60,7 +60,7 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | Mon | 5 | 1224 | 1991 |
-| Fri | 6 | 1126 | 1205 |
+| Fri | 6 | 1177 | 1205 |
 | Wed | 7 | 1103 | 1289 |
 | Sun | 6 | 1013 | 1249 |
 | Sat | 6 | 990 | 1167 |
@@ -70,11 +70,11 @@
 ## All posts (newest first)
 | date | time | slot | bg | overlay | title | views | likes | avg watch |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-27 | 20:18 | w1 | rays | 0.3 | It's time to come back | 0 | 0 |  |
-| 2026-12-26 | 20:15 | w1 | rays | 0.3 | God is bigger than your anxiety | 349 | 34 |  |
-| 2026-12-25 | 20:12 | w1 | rays | 0.3 | His love never quits | 1072 | 86 |  |
-| 2026-12-24 | 20:09 | w1 | rays | 0.3 | He leaves the ninety-nine for you | 964 | 69 |  |
-| 2026-12-23 | 20:06 | w1 | rays | 0.3 | Your prayers are being heard | 1001 | 50 |  |
+| 2026-12-27 | 20:18 | w1 | rays | 0.3 | It's time to come back | 667 | 53 |  |
+| 2026-12-26 | 20:15 | w1 | rays | 0.3 | God is bigger than your anxiety | 944 | 72 |  |
+| 2026-12-25 | 20:12 | w1 | rays | 0.3 | His love never quits | 1175 | 89 |  |
+| 2026-12-24 | 20:09 | w1 | rays | 0.3 | He leaves the ninety-nine for you | 989 | 70 |  |
+| 2026-12-23 | 20:06 | w1 | rays | 0.3 | Your prayers are being heard | 1003 | 50 |  |
 | 2026-12-22 | 20:03 | w1 | rays | 0.3 | He is working behind the scenes | 1031 | 64 |  |
 | 2026-12-21 | 20:00 | w1 | rays | 0.3 | He makes beauty from ashes | 441 | 29 |  |
 | 2026-12-20 | 19:57 | w1 | rays | 0.3 | Grace covers today too | 1249 | 61 |  |
