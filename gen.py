@@ -408,21 +408,49 @@ def chapter_stack_nights(schedule, byid):
             j, k = spot
             schedule[i][4], schedule[j][k] = schedule[j][k], schedule[i][4]
 
+# 2026-12-29 review: at 21:00, stack titles that name a hard moment ("a heavy week", "whatever you're going through",
+# "when your faith feels weak", "when life gets hard") drew a median 1,281 views over 7 chapter stacks (14,735 / 4,539 /
+# 3,566 / 1,281 / 762 / 461 / 309) against 364 for neutral ones over 5 ("your next Bible study", "the day you need
+# them", "when life happens", "every season of family life"). From STRUGGLE_FROM the 21:00 stack only takes a struggle
+# title (category ones first), still never one that ran in the last STACK_TITLE_GAP days.
+STRUGGLE_FROM = "2027-01-01"
+STRUGGLE_TITLES = {
+    "KC": ["Save these for a heavy week", "Save these for whatever you're going through",
+           "Save these for when your faith feels weak", "Save these for when life gets hard",
+           "Save these Bible chapters for when life gets hard", "Save these for your hardest days",
+           "Save these Bible chapters for the hard weeks", "Save these chapters for the hard seasons",
+           "Save these for when your heart is heavy", "Save these for when your thoughts get loud",
+           "Save these chapters for your anxious nights", "Save these for when your mind won't rest",
+           "Save these for your anxious days", "Save these for when God feels quiet"],
+    "KV": ["Save these verses for a heavy week", "Save these verses for whatever you're going through",
+           "Save these verses for when your faith feels weak", "Save these verses for your hardest days",
+           "Save these for the hard weeks", "Save these verses for the hard seasons",
+           "Save these verses for when your heart is heavy", "Save these verses for when your thoughts get loud",
+           "Save these verses for your anxious nights", "Save these verses for your anxious days",
+           "Save these for when life breaks your heart", "Save these verses for when God feels quiet"],
+}
+
 def fresh_stack_titles(schedule, byid):
-    """Re-title stacks (KC/KV) from FRESH_TITLES_FROM so no stack title repeats within STACK_TITLE_GAP days."""
+    """Re-title stacks (KC/KV) from FRESH_TITLES_FROM so no stack title repeats within STACK_TITLE_GAP days.
+    From STRUGGLE_FROM the 21:00 stack (schedule index 4) only takes a title from STRUGGLE_TITLES."""
     seen = {}   # title -> last day index it ran
     early = set()   # ids that ran before FRESH_TITLES_FROM keep their title
+    fixed = set()   # ids already titled at 21:00 from STRUGGLE_FROM
     first = (dt.date.fromisoformat(FRESH_TITLES_FROM) - START).days
+    struggle = (dt.date.fromisoformat(STRUGGLE_FROM) - START).days
     for i, day in enumerate(schedule):
         for idx in LIST_SLOTS:
-            if idx >= len(day):
+            if idx >= len(day) or (idx != 4 and i >= struggle):   # 19:00 (index 2) is an app story, not a list
                 continue
             p = byid.get(day[idx])
             if not p or p["t"] not in ("KC", "KV"):
                 continue
             if i < first:
                 early.add(p["id"])
-            elif p["id"] not in early and seen.get(p["ti"], -99) > i - STACK_TITLE_GAP:
+            elif i >= struggle and p["id"] in fixed:
+                pass   # a stack recurs over the 3-year schedule; its first 21:00 run from STRUGGLE_FROM decides its title
+            elif p["id"] not in early and (seen.get(p["ti"], -99) > i - STACK_TITLE_GAP
+                                           or (idx == 4 and i >= struggle and p["ti"] not in STRUGGLE_TITLES[p["t"]])):
                 base = STACK_CHAPTER_HOOKS if p["t"] == "KC" else STACK_VERSE_HOOKS
                 cat = p.get("cat", "any")
                 opts = (base.get(cat, []) + EXTRA_STACK_HOOKS[p["t"]].get(cat, [])
@@ -430,10 +458,16 @@ def fresh_stack_titles(schedule, byid):
                 opts = list(dict.fromkeys(opts))
                 k = h(p["id"]) % len(opts)
                 opts = opts[k:] + opts[:k]
+                if idx == 4 and i >= struggle:
+                    sl = STRUGGLE_TITLES[p["t"]]
+                    k2 = h(p["id"]) % len(sl)
+                    opts = [o for o in opts if o in sl] + [o for o in sl[k2:] + sl[:k2] if o not in opts]
                 free = [o for o in opts if seen.get(o, -99) <= i - STACK_TITLE_GAP]
                 if free:
                     p["ti"] = free[0]
             seen[p["ti"]] = i
+            if i >= struggle:
+                fixed.add(p["id"])
 
 LOOP_FROM = "2026-12-09"   # first day of the 16:00 "loop" quiz test (alternate days)
 LOOP_DAILY_FROM = "2026-12-22"   # every 16:00 quiz is a loop quiz (loop days 3 of 5 over 7,000 views, plain days 0 of 4)
