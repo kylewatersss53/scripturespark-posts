@@ -27,14 +27,14 @@ buffer_id,key,date,time,weekday,slot,kind,bg,overlay,title,views,likes,comments,
 6b1f56d94e5641fbccfc5bce,2026-12-14-lf,2026-12-14,19:37,Mon,lf,lift,bible,0.55,Emmanuel,1991,193,0,0,,2026-12-27T05:05:06.947Z
 6b20a85d8f61f5c2da49631b,2026-12-15-lf,2026-12-15,19:39,Tue,lf,lift,bible,0.55,He sees you,1123,96,2,0,,2026-12-28T10:18:18.904Z
 6b21fa553bd148c2c9a3370d,2026-12-16-w1,2026-12-16,19:45,Wed,w1,word,rays,0.3,Lay it at the cross,1103,90,0,0,,2026-12-29T16:00:15.149Z
-6b234b14f2e4ce8c6e552111,2026-12-17-w1,2026-12-17,19:48,Thu,w1,word,rays,0.3,Stay rooted,962,95,4,0,,2026-12-29T16:00:15.149Z
-6b249c9e9ad967ec1ee82db8,2026-12-18-w1,2026-12-18,19:51,Fri,w1,word,rays,0.3,You don't need to fear tomorrow's news,1179,67,0,0,,2026-12-29T16:00:15.149Z
-6b25ee1df769fff11520db36,2026-12-19-w1,2026-12-19,19:54,Sat,w1,word,rays,0.3,You don't walk through the valley alone,5,0,0,0,,2026-12-29T16:00:15.149Z
-6b273faaba690c34a1156525,2026-12-20-w1,2026-12-20,19:57,Sun,w1,word,rays,0.3,Grace covers today too,1249,61,2,0,,2026-12-29T16:00:15.149Z
-6b2891dcf2c012c1b79abafd,2026-12-21-w1,2026-12-21,20:00,Mon,w1,word,rays,0.3,He makes beauty from ashes,441,29,0,0,,2026-12-29T16:00:15.149Z
-6b29e2f5b73269c56616a93f,2026-12-22-w1,2026-12-22,20:03,Tue,w1,word,rays,0.3,He is working behind the scenes,1031,64,2,0,,2026-12-29T16:00:15.149Z
-6b2b3496c966e5f43c0014b3,2026-12-23-w1,2026-12-23,20:06,Wed,w1,word,rays,0.3,Your prayers are being heard,1003,50,1,0,,2026-12-29T16:00:15.149Z
-6b2c861c19ced2050a88d6de,2026-12-24-w1,2026-12-24,20:09,Thu,w1,word,rays,0.3,He leaves the ninety-nine for you,989,70,1,0,,2026-12-29T16:00:15.149Z
-6b2dd7ac2b0a871074a53395,2026-12-25-w1,2026-12-25,20:12,Fri,w1,word,rays,0.3,His love never quits,1208,91,4,0,,2026-12-29T16:00:15.149Z
-6b2f292f1190b2fe84d8020f,2026-12-26-w1,2026-12-26,20:15,Sat,w1,word,rays,0.3,God is bigger than your anxiety,988,74,2,0,,2026-12-29T16:00:15.149Z
-6b307a8feecc05c0d3c710b2,2026-12-27-w1,2026-12-27,20:18,Sun,w1,word,rays,0.3,It's time to come back,994,71,3,0,,2026-12-29T16:00:15.148Z
+6b234b14f2e4ce8c6e552111,2026-12-17-w1,2026-12-17,19:48,Thu,w1,word,rays,0.3,Stay rooted,962,95,4,0,,2026-12-30T22:05:05.231Z
+6b249c9e9ad967ec1ee82db8,2026-12-18-w1,2026-12-18,19:51,Fri,w1,word,rays,0.3,You don't need to fear tomorrow's news,1179,67,0,0,,2026-12-30T22:05:05.231Z
+6b25ee1df769fff11520db36,2026-12-19-w1,2026-12-19,19:54,Sat,w1,word,rays,0.3,You don't walk through the valley alone,5,0,0,0,,2026-12-30T22:05:05.231Z
+6b273faaba690c34a1156525,2026-12-20-w1,2026-12-20,19:57,Sun,w1,word,rays,0.3,Grace covers today too,1250,61,2,0,,2026-12-30T22:05:05.231Z
+6b2891dcf2c012c1b79abafd,2026-12-21-w1,2026-12-21,20:00,Mon,w1,word,rays,0.3,He makes beauty from ashes,441,29,0,0,,2026-12-30T22:05:05.231Z
+6b29e2f5b73269c56616a93f,2026-12-22-w1,2026-12-22,20:03,Tue,w1,word,rays,0.3,He is working behind the scenes,1031,64,2,0,,2026-12-30T22:05:05.231Z
+6b2b3496c966e5f43c0014b3,2026-12-23-w1,2026-12-23,20:06,Wed,w1,word,rays,0.3,Your prayers are being heard,1004,50,1,0,,2026-12-30T22:05:05.231Z
+6b2c861c19ced2050a88d6de,2026-12-24-w1,2026-12-24,20:09,Thu,w1,word,rays,0.3,He leaves the ninety-nine for you,989,70,1,0,,2026-12-30T22:05:05.231Z
+6b2dd7ac2b0a871074a53395,2026-12-25-w1,2026-12-25,20:12,Fri,w1,word,rays,0.3,His love never quits,1208,91,4,0,,2026-12-30T22:05:05.231Z
+6b2f292f1190b2fe84d8020f,2026-12-26-w1,2026-12-26,20:15,Sat,w1,word,rays,0.3,God is bigger than your anxiety,994,74,2,0,,2026-12-30T22:05:05.231Z
+6b307a8feecc05c0d3c710b2,2026-12-27-w1,2026-12-27,20:18,Sun,w1,word,rays,0.3,It's time to come back,1001,70,3,0,,2026-12-30T22:05:05.231Z

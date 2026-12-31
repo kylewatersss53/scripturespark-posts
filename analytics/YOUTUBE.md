@@ -20,7 +20,7 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | 0.55 | 15 | 1104 | 3362 |
-| 0.3 | 24 | 1006 | 1440 |
+| 0.3 | 24 | 1007 | 1440 |
 
 ## By background + overlay (word videos)
 | group | posts | median views | best |
@@ -50,7 +50,7 @@
 | 19:00 | 9 | 1123 | 1991 |
 | 09:00 | 3 | 1024 | 1440 |
 | 07:00 | 3 | 1010 | 1104 |
-| 20:00 | 7 | 994 | 1208 |
+| 20:00 | 7 | 1001 | 1208 |
 | 17:00 | 3 | 978 | 1224 |
 | 18:00 | 3 | 963 | 1289 |
 | 08:00 | 3 | 143 | 666 |
@@ -62,22 +62,22 @@
 | Mon | 5 | 1224 | 1991 |
 | Fri | 6 | 1186 | 1208 |
 | Wed | 7 | 1103 | 1289 |
-| Sun | 6 | 1013 | 1249 |
-| Sat | 6 | 1006 | 1167 |
+| Sun | 6 | 1013 | 1250 |
+| Sat | 6 | 1009 | 1167 |
 | Tue | 4 | 964 | 1123 |
 | Thu | 5 | 962 | 3362 |
 
 ## All posts (newest first)
 | date | time | slot | bg | overlay | title | views | likes | avg watch |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-27 | 20:18 | w1 | rays | 0.3 | It's time to come back | 994 | 71 |  |
-| 2026-12-26 | 20:15 | w1 | rays | 0.3 | God is bigger than your anxiety | 988 | 74 |  |
+| 2026-12-27 | 20:18 | w1 | rays | 0.3 | It's time to come back | 1001 | 70 |  |
+| 2026-12-26 | 20:15 | w1 | rays | 0.3 | God is bigger than your anxiety | 994 | 74 |  |
 | 2026-12-25 | 20:12 | w1 | rays | 0.3 | His love never quits | 1208 | 91 |  |
 | 2026-12-24 | 20:09 | w1 | rays | 0.3 | He leaves the ninety-nine for you | 989 | 70 |  |
-| 2026-12-23 | 20:06 | w1 | rays | 0.3 | Your prayers are being heard | 1003 | 50 |  |
+| 2026-12-23 | 20:06 | w1 | rays | 0.3 | Your prayers are being heard | 1004 | 50 |  |
 | 2026-12-22 | 20:03 | w1 | rays | 0.3 | He is working behind the scenes | 1031 | 64 |  |
 | 2026-12-21 | 20:00 | w1 | rays | 0.3 | He makes beauty from ashes | 441 | 29 |  |
-| 2026-12-20 | 19:57 | w1 | rays | 0.3 | Grace covers today too | 1249 | 61 |  |
+| 2026-12-20 | 19:57 | w1 | rays | 0.3 | Grace covers today too | 1250 | 61 |  |
 | 2026-12-19 | 19:54 | w1 | rays | 0.3 | You don't walk through the valley alone | 5 | 0 |  |
 | 2026-12-18 | 19:51 | w1 | rays | 0.3 | You don't need to fear tomorrow's news | 1179 | 67 |  |
 | 2026-12-17 | 19:48 | w1 | rays | 0.3 | Stay rooted | 962 | 95 |  |
