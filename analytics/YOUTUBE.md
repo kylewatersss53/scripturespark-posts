@@ -20,7 +20,7 @@
 | group | posts | median views | best |
 |---|---|---|---|
 | 0.55 | 15 | 1104 | 3362 |
-| 0.3 | 24 | 1007 | 1440 |
+| 0.3 | 24 | 1008 | 1440 |
 
 ## By background + overlay (word videos)
 | group | posts | median views | best |
@@ -50,7 +50,7 @@
 | 19:00 | 9 | 1123 | 1991 |
 | 09:00 | 3 | 1024 | 1440 |
 | 07:00 | 3 | 1010 | 1104 |
-| 20:00 | 7 | 1001 | 1208 |
+| 20:00 | 7 | 1004 | 1208 |
 | 17:00 | 3 | 978 | 1224 |
 | 18:00 | 3 | 963 | 1289 |
 | 08:00 | 3 | 143 | 666 |
@@ -63,15 +63,15 @@
 | Fri | 6 | 1186 | 1208 |
 | Wed | 7 | 1103 | 1289 |
 | Sun | 6 | 1013 | 1250 |
-| Sat | 6 | 1009 | 1167 |
+| Sat | 6 | 1010 | 1167 |
 | Tue | 4 | 964 | 1123 |
 | Thu | 5 | 962 | 3362 |
 
 ## All posts (newest first)
 | date | time | slot | bg | overlay | title | views | likes | avg watch |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-27 | 20:18 | w1 | rays | 0.3 | It's time to come back | 1001 | 70 |  |
-| 2026-12-26 | 20:15 | w1 | rays | 0.3 | God is bigger than your anxiety | 994 | 74 |  |
+| 2026-12-27 | 20:18 | w1 | rays | 0.3 | It's time to come back | 1006 | 70 |  |
+| 2026-12-26 | 20:15 | w1 | rays | 0.3 | God is bigger than your anxiety | 995 | 73 |  |
 | 2026-12-25 | 20:12 | w1 | rays | 0.3 | His love never quits | 1208 | 91 |  |
 | 2026-12-24 | 20:09 | w1 | rays | 0.3 | He leaves the ninety-nine for you | 989 | 70 |  |
 | 2026-12-23 | 20:06 | w1 | rays | 0.3 | Your prayers are being heard | 1004 | 50 |  |
