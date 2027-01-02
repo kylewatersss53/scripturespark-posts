@@ -1,0 +1,44 @@
+[
+ {
+  "key": "2026-12-31-w1",
+  "date": "2026-12-31",
+  "time": "20:30",
+  "slot": "w1",
+  "bg": "rays",
+  "overlay": 0.3,
+  "kind": "word",
+  "title": "You can be honest with God",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Psalm 62:8",
+  "opener": "You can be honest with God.",
+  "video": "2026-12-31-w1/video.mp4"
+ },
+ {
+  "key": "2027-01-01-w1",
+  "date": "2027-01-01",
+  "time": "20:33",
+  "slot": "w1",
+  "bg": "rays",
+  "overlay": 0.3,
+  "kind": "word",
+  "title": "You were made on purpose",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Ephesians 2:10",
+  "opener": "You were made on purpose.",
+  "video": "2027-01-01-w1/video.mp4"
+ },
+ {
+  "key": "2027-01-02-w1",
+  "date": "2027-01-02",
+  "time": "20:36",
+  "slot": "w1",
+  "bg": "rays",
+  "overlay": 0.3,
+  "kind": "word",
+  "title": "The light is coming",
+  "description": "#shorts #god #jesus #bible #faith #christian #godmessage #bibleverse #scripturespark",
+  "ref": "Psalm 30:5",
+  "opener": "The light is coming.",
+  "video": "2027-01-02-w1/video.mp4"
+ }
+]
